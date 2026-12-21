@@ -1,0 +1,1 @@
+{"name":"gis-imperialgarden","private":true,"version":"1.0.0","description":"Qionghua / ImperialGarden voxel world to 3D Tiles pipeline and viewer","dependencies":{"cesium":"1.148.1"},"devDependencies":{"playwright-core":"^1.66.1"}}

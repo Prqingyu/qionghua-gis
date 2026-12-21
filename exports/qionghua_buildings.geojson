@@ -1,0 +1,1151 @@
+{
+ "type": "FeatureCollection",
+ "name": "qionghua_buildings",
+ "crs_note": "WGS84 geographic, virtual anchor (see data/georef.json); not a survey location",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40253358,
+     39.91882162,
+     83.022
+    ]
+   },
+   "properties": {
+    "number": 1,
+    "name": "照水门",
+    "style": "gate",
+    "levels": 1,
+    "size_ew_blocks": 59,
+    "size_ns_blocks": 22,
+    "mc_world_x": 0,
+    "mc_world_y_base": 19,
+    "mc_world_z": 176,
+    "local_east_m": 456,
+    "local_north_m": 280,
+    "local_up_m": 83,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40253364,
+     39.91966819,
+     93.027
+    ]
+   },
+   "properties": {
+    "number": 2,
+    "name": "承天门",
+    "style": "gate",
+    "levels": 2,
+    "size_ew_blocks": 82,
+    "size_ns_blocks": 32,
+    "mc_world_x": 0,
+    "mc_world_y_base": 29,
+    "mc_world_z": 82,
+    "local_east_m": 456,
+    "local_north_m": 374,
+    "local_up_m": 93,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40338749,
+     39.91965915,
+     93.033
+    ]
+   },
+   "properties": {
+    "number": 3,
+    "name": "朝日楼",
+    "style": "jade",
+    "levels": 2,
+    "size_ew_blocks": 29,
+    "size_ns_blocks": 29,
+    "mc_world_x": 73,
+    "mc_world_y_base": 29,
+    "mc_world_z": 83,
+    "local_east_m": 529,
+    "local_north_m": 373,
+    "local_up_m": 93,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40167979,
+     39.91965922,
+     93.022
+    ]
+   },
+   "properties": {
+    "number": 4,
+    "name": "夕月楼",
+    "style": "jade",
+    "levels": 2,
+    "size_ew_blocks": 29,
+    "size_ns_blocks": 29,
+    "mc_world_x": -73,
+    "mc_world_y_base": 29,
+    "mc_world_z": 83,
+    "local_east_m": 383,
+    "local_north_m": 373,
+    "local_up_m": 93,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40253367,
+     39.9204337,
+     129.033
+    ]
+   },
+   "properties": {
+    "number": 5,
+    "name": "太仪殿",
+    "style": "gold",
+    "levels": 1,
+    "size_ew_blocks": 92,
+    "size_ns_blocks": 39,
+    "mc_world_x": 0,
+    "mc_world_y_base": 65,
+    "mc_world_z": -3,
+    "local_east_m": 456,
+    "local_north_m": 459,
+    "local_up_m": 129,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.4034928,
+     39.92029857,
+     114.038
+    ]
+   },
+   "properties": {
+    "number": 6,
+    "name": "东序",
+    "style": "jade",
+    "levels": 1,
+    "size_ew_blocks": 29,
+    "size_ns_blocks": 62,
+    "mc_world_x": 82,
+    "mc_world_y_base": 50,
+    "mc_world_z": 12,
+    "local_east_m": 538,
+    "local_north_m": 444,
+    "local_up_m": 114,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40158624,
+     39.92029865,
+     114.027
+    ]
+   },
+   "properties": {
+    "number": 7,
+    "name": "西序",
+    "style": "jade",
+    "levels": 1,
+    "size_ew_blocks": 29,
+    "size_ns_blocks": 62,
+    "mc_world_x": -81,
+    "mc_world_y_base": 50,
+    "mc_world_z": 12,
+    "local_east_m": 375,
+    "local_north_m": 444,
+    "local_up_m": 114,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40253372,
+     39.92137032,
+     152.041
+    ]
+   },
+   "properties": {
+    "number": 8,
+    "name": "琼华宫",
+    "style": "gold",
+    "levels": 2,
+    "size_ew_blocks": 122,
+    "size_ns_blocks": 52,
+    "mc_world_x": 0,
+    "mc_world_y_base": 88,
+    "mc_world_z": -107,
+    "local_east_m": 456,
+    "local_north_m": 563,
+    "local_up_m": 152,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40159797,
+     39.9211362,
+     146.034
+    ]
+   },
+   "properties": {
+    "number": 9,
+    "name": "司辰阁",
+    "style": "jade",
+    "levels": 1,
+    "size_ew_blocks": 29,
+    "size_ns_blocks": 29,
+    "mc_world_x": -80,
+    "mc_world_y_base": 82,
+    "mc_world_z": -81,
+    "local_east_m": 376,
+    "local_north_m": 537,
+    "local_up_m": 146,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40346945,
+     39.92113612,
+     146.045
+    ]
+   },
+   "properties": {
+    "number": 10,
+    "name": "司命阁",
+    "style": "jade",
+    "levels": 1,
+    "size_ew_blocks": 29,
+    "size_ns_blocks": 29,
+    "mc_world_x": 80,
+    "mc_world_y_base": 82,
+    "mc_world_z": -81,
+    "local_east_m": 536,
+    "local_north_m": 537,
+    "local_up_m": 146,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40253376,
+     39.92205477,
+     170.048
+    ]
+   },
+   "properties": {
+    "number": 11,
+    "name": "天枢阁",
+    "style": "tower",
+    "levels": 3,
+    "size_ew_blocks": 39,
+    "size_ns_blocks": 39,
+    "mc_world_x": 0,
+    "mc_world_y_base": 106,
+    "mc_world_z": -183,
+    "local_east_m": 456,
+    "local_north_m": 639,
+    "local_up_m": 170,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40062709,
+     39.91945212,
+     81.016
+    ]
+   },
+   "properties": {
+    "number": 12,
+    "name": "听泉榭",
+    "style": "jade",
+    "levels": 1,
+    "size_ew_blocks": 49,
+    "size_ns_blocks": 22,
+    "mc_world_x": -163,
+    "mc_world_y_base": 17,
+    "mc_world_z": 106,
+    "local_east_m": 293,
+    "local_north_m": 350,
+    "local_up_m": 81,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.39945746,
+     39.92031675,
+     86.019
+    ]
+   },
+   "properties": {
+    "number": 13,
+    "name": "漱玉亭",
+    "style": "open",
+    "levels": 1,
+    "size_ew_blocks": 22,
+    "size_ns_blocks": 22,
+    "mc_world_x": -263,
+    "mc_world_y_base": 22,
+    "mc_world_z": 10,
+    "local_east_m": 193,
+    "local_north_m": 446,
+    "local_up_m": 86,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.4045571,
+     39.91906467,
+     81.038
+    ]
+   },
+   "properties": {
+    "number": 14,
+    "name": "芙蓉馆",
+    "style": "jade",
+    "levels": 1,
+    "size_ew_blocks": 56,
+    "size_ns_blocks": 26,
+    "mc_world_x": 173,
+    "mc_world_y_base": 17,
+    "mc_world_z": 149,
+    "local_east_m": 629,
+    "local_north_m": 307,
+    "local_up_m": 81,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40600754,
+     39.919695,
+     86.056
+    ]
+   },
+   "properties": {
+    "number": 15,
+    "name": "绣云楼",
+    "style": "tower",
+    "levels": 3,
+    "size_ew_blocks": 36,
+    "size_ns_blocks": 36,
+    "mc_world_x": 297,
+    "mc_world_y_base": 22,
+    "mc_world_z": 79,
+    "local_east_m": 753,
+    "local_north_m": 377,
+    "local_up_m": 86,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40470924,
+     39.91993827,
+     83.045
+    ]
+   },
+   "properties": {
+    "number": 16,
+    "name": "镜心亭",
+    "style": "open",
+    "levels": 1,
+    "size_ew_blocks": 26,
+    "size_ns_blocks": 26,
+    "mc_world_x": 186,
+    "mc_world_y_base": 19,
+    "mc_world_z": 52,
+    "local_east_m": 642,
+    "local_north_m": 404,
+    "local_up_m": 83,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40053354,
+     39.92122625,
+     210.03
+    ]
+   },
+   "properties": {
+    "number": 17,
+    "name": "引仙台",
+    "style": "open",
+    "levels": 1,
+    "size_ew_blocks": 32,
+    "size_ns_blocks": 32,
+    "mc_world_x": -171,
+    "mc_world_y_base": 146,
+    "mc_world_z": -91,
+    "local_east_m": 285,
+    "local_north_m": 547,
+    "local_up_m": 210,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40470935,
+     39.92241484,
+     221.068
+    ]
+   },
+   "properties": {
+    "number": 18,
+    "name": "望舒台",
+    "style": "open",
+    "levels": 1,
+    "size_ew_blocks": 29,
+    "size_ns_blocks": 29,
+    "mc_world_x": 186,
+    "mc_world_y_base": 157,
+    "mc_world_z": -223,
+    "local_east_m": 642,
+    "local_north_m": 679,
+    "local_up_m": 221,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40495502,
+     39.92176646,
+     134.063
+    ]
+   },
+   "properties": {
+    "number": 19,
+    "name": "栖霞寝堂",
+    "style": "home",
+    "levels": 1,
+    "size_ew_blocks": 56,
+    "size_ns_blocks": 29,
+    "mc_world_x": 207,
+    "mc_world_y_base": 70,
+    "mc_world_z": -151,
+    "local_east_m": 663,
+    "local_north_m": 607,
+    "local_up_m": 134,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40425319,
+     39.92155937,
+     134.055
+    ]
+   },
+   "properties": {
+    "number": 20,
+    "name": "松窗书斋",
+    "style": "home",
+    "levels": 1,
+    "size_ew_blocks": 29,
+    "size_ns_blocks": 39,
+    "mc_world_x": 147,
+    "mc_world_y_base": 70,
+    "mc_world_z": -128,
+    "local_east_m": 603,
+    "local_north_m": 584,
+    "local_up_m": 134,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40568021,
+     39.92161331,
+     134.069
+    ]
+   },
+   "properties": {
+    "number": 21,
+    "name": "引泉浴室",
+    "style": "home",
+    "levels": 1,
+    "size_ew_blocks": 32,
+    "size_ns_blocks": 26,
+    "mc_world_x": 269,
+    "mc_world_y_base": 70,
+    "mc_world_z": -134,
+    "local_east_m": 725,
+    "local_north_m": 590,
+    "local_up_m": 134,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40432332,
+     39.92106403,
+     127.051
+    ]
+   },
+   "properties": {
+    "number": 22,
+    "name": "小膳堂",
+    "style": "home",
+    "levels": 1,
+    "size_ew_blocks": 32,
+    "size_ns_blocks": 22,
+    "mc_world_x": 153,
+    "mc_world_y_base": 63,
+    "mc_world_z": -73,
+    "local_east_m": 609,
+    "local_north_m": 529,
+    "local_up_m": 127,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40513039,
+     39.92095591,
+     127.057
+    ]
+   },
+   "properties": {
+    "number": 23,
+    "name": "临池茶榭",
+    "style": "open",
+    "levels": 1,
+    "size_ew_blocks": 32,
+    "size_ns_blocks": 22,
+    "mc_world_x": 222,
+    "mc_world_y_base": 63,
+    "mc_world_z": -61,
+    "local_east_m": 678,
+    "local_north_m": 517,
+    "local_up_m": 127,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40584389,
+     39.92098287,
+     127.064
+    ]
+   },
+   "properties": {
+    "number": 24,
+    "name": "药圃暖房",
+    "style": "home",
+    "levels": 1,
+    "size_ew_blocks": 32,
+    "size_ns_blocks": 22,
+    "mc_world_x": 283,
+    "mc_world_y_base": 63,
+    "mc_world_z": -64,
+    "local_east_m": 739,
+    "local_north_m": 520,
+    "local_up_m": 127,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.39917675,
+     39.92128938,
+     140.026
+    ]
+   },
+   "properties": {
+    "number": 25,
+    "name": "听瀑楼",
+    "style": "jade",
+    "levels": 2,
+    "size_ew_blocks": 36,
+    "size_ns_blocks": 32,
+    "mc_world_x": -287,
+    "mc_world_y_base": 76,
+    "mc_world_z": -98,
+    "local_east_m": 169,
+    "local_north_m": 554,
+    "local_up_m": 140,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40065052,
+     39.92050583,
+     114.024
+    ]
+   },
+   "properties": {
+    "number": 26,
+    "name": "渡云亭",
+    "style": "open",
+    "levels": 1,
+    "size_ew_blocks": 26,
+    "size_ns_blocks": 26,
+    "mc_world_x": -161,
+    "mc_world_y_base": 50,
+    "mc_world_z": -11,
+    "local_east_m": 295,
+    "local_north_m": 467,
+    "local_up_m": 114,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.39875563,
+     39.9190649,
+     80.009
+    ]
+   },
+   "properties": {
+    "number": 27,
+    "name": "归舟坞",
+    "style": "home",
+    "levels": 1,
+    "size_ew_blocks": 42,
+    "size_ns_blocks": 22,
+    "mc_world_x": -323,
+    "mc_world_y_base": 16,
+    "mc_world_z": 149,
+    "local_east_m": 133,
+    "local_north_m": 307,
+    "local_up_m": 80,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40658074,
+     39.92038843,
+     101.067
+    ]
+   },
+   "properties": {
+    "number": 28,
+    "name": "山月台",
+    "style": "open",
+    "levels": 1,
+    "size_ew_blocks": 22,
+    "size_ns_blocks": 22,
+    "mc_world_x": 346,
+    "mc_world_y_base": 37,
+    "mc_world_z": 2,
+    "local_east_m": 802,
+    "local_north_m": 454,
+    "local_up_m": 101,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40482624,
+     39.92053265,
+     114.051
+    ]
+   },
+   "properties": {
+    "number": 29,
+    "name": "听松琴室",
+    "style": "home",
+    "levels": 1,
+    "size_ew_blocks": 36,
+    "size_ns_blocks": 22,
+    "mc_world_x": 196,
+    "mc_world_y_base": 50,
+    "mc_world_z": -14,
+    "local_east_m": 652,
+    "local_north_m": 470,
+    "local_up_m": 114,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40630013,
+     39.9216943,
+     150.076
+    ]
+   },
+   "properties": {
+    "number": 30,
+    "name": "万卷楼",
+    "style": "library",
+    "levels": 2,
+    "size_ew_blocks": 36,
+    "size_ns_blocks": 29,
+    "mc_world_x": 322,
+    "mc_world_y_base": 86,
+    "mc_world_z": -143,
+    "local_east_m": 778,
+    "local_north_m": 599,
+    "local_up_m": 150,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40104822,
+     39.92088406,
+     130.029
+    ]
+   },
+   "properties": {
+    "number": 31,
+    "name": "观澜轩",
+    "style": "jade",
+    "levels": 1,
+    "size_ew_blocks": 32,
+    "size_ns_blocks": 22,
+    "mc_world_x": -127,
+    "mc_world_y_base": 66,
+    "mc_world_z": -53,
+    "local_east_m": 329,
+    "local_north_m": 509,
+    "local_up_m": 130,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40393731,
+     39.92088393,
+     130.046
+    ]
+   },
+   "properties": {
+    "number": 32,
+    "name": "含章轩",
+    "style": "jade",
+    "levels": 1,
+    "size_ew_blocks": 26,
+    "size_ns_blocks": 22,
+    "mc_world_x": 120,
+    "mc_world_y_base": 66,
+    "mc_world_z": -53,
+    "local_east_m": 576,
+    "local_north_m": 509,
+    "local_up_m": 130,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.39960954,
+     39.92106425,
+     96.025
+    ]
+   },
+   "properties": {
+    "number": 33,
+    "name": "石室",
+    "style": "cave",
+    "levels": 1,
+    "size_ew_blocks": 19,
+    "size_ns_blocks": 19,
+    "mc_world_x": -250,
+    "mc_world_y_base": 32,
+    "mc_world_z": -73,
+    "local_east_m": 206,
+    "local_north_m": 529,
+    "local_up_m": 96,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40661592,
+     39.92238767,
+     230.087
+    ]
+   },
+   "properties": {
+    "number": 34,
+    "name": "栖云别殿",
+    "style": "jade",
+    "levels": 1,
+    "size_ew_blocks": 59,
+    "size_ns_blocks": 29,
+    "mc_world_x": 349,
+    "mc_world_y_base": 166,
+    "mc_world_z": -220,
+    "local_east_m": 805,
+    "local_north_m": 676,
+    "local_up_m": 230,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40622989,
+     39.92212653,
+     230.08
+    ]
+   },
+   "properties": {
+    "number": 35,
+    "name": "晚晴书屋",
+    "style": "home",
+    "levels": 1,
+    "size_ew_blocks": 22,
+    "size_ns_blocks": 32,
+    "mc_world_x": 316,
+    "mc_world_y_base": 166,
+    "mc_world_z": -191,
+    "local_east_m": 772,
+    "local_north_m": 647,
+    "local_up_m": 230,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40700187,
+     39.92212647,
+     230.088
+    ]
+   },
+   "properties": {
+    "number": 36,
+    "name": "听雨轩",
+    "style": "home",
+    "levels": 1,
+    "size_ew_blocks": 22,
+    "size_ns_blocks": 32,
+    "mc_world_x": 382,
+    "mc_world_y_base": 166,
+    "mc_world_z": -191,
+    "local_east_m": 838,
+    "local_north_m": 647,
+    "local_up_m": 230,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40661587,
+     39.92191036,
+     220.081
+    ]
+   },
+   "properties": {
+    "number": 37,
+    "name": "抱月榭",
+    "style": "open",
+    "levels": 1,
+    "size_ew_blocks": 32,
+    "size_ns_blocks": 22,
+    "mc_world_x": 349,
+    "mc_world_y_base": 156,
+    "mc_world_z": -167,
+    "local_east_m": 805,
+    "local_north_m": 623,
+    "local_up_m": 220,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.39894283,
+     39.92254115,
+     220.039
+    ]
+   },
+   "properties": {
+    "number": 38,
+    "name": "玉岫塔",
+    "style": "tower",
+    "levels": 7,
+    "size_ew_blocks": 49,
+    "size_ns_blocks": 49,
+    "mc_world_x": -307,
+    "mc_world_y_base": 156,
+    "mc_world_z": -237,
+    "local_east_m": 149,
+    "local_north_m": 693,
+    "local_up_m": 220,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.39897792,
+     39.9220999,
+     177.034
+    ]
+   },
+   "properties": {
+    "number": 39,
+    "name": "流觞堂",
+    "style": "home",
+    "levels": 1,
+    "size_ew_blocks": 42,
+    "size_ns_blocks": 26,
+    "mc_world_x": -304,
+    "mc_world_y_base": 113,
+    "mc_world_z": -188,
+    "local_east_m": 152,
+    "local_north_m": 644,
+    "local_up_m": 177,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.39963294,
+     39.92205485,
+     181.035
+    ]
+   },
+   "properties": {
+    "number": 40,
+    "name": "观瀑台",
+    "style": "open",
+    "levels": 1,
+    "size_ew_blocks": 22,
+    "size_ns_blocks": 22,
+    "mc_world_x": -248,
+    "mc_world_y_base": 117,
+    "mc_world_z": -183,
+    "local_east_m": 208,
+    "local_north_m": 639,
+    "local_up_m": 181,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.3982761,
+     39.92184772,
+     191.03
+    ]
+   },
+   "properties": {
+    "number": 41,
+    "name": "隐真龛",
+    "style": "jade",
+    "levels": 1,
+    "size_ew_blocks": 26,
+    "size_ns_blocks": 22,
+    "mc_world_x": -364,
+    "mc_world_y_base": 127,
+    "mc_world_z": -160,
+    "local_east_m": 92,
+    "local_north_m": 616,
+    "local_up_m": 191,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40170328,
+     39.92260412,
+     221.05
+    ]
+   },
+   "properties": {
+    "number": 42,
+    "name": "披霞亭",
+    "style": "open",
+    "levels": 1,
+    "size_ew_blocks": 29,
+    "size_ns_blocks": 29,
+    "mc_world_x": -71,
+    "mc_world_y_base": 157,
+    "mc_world_z": -244,
+    "local_east_m": 385,
+    "local_north_m": 700,
+    "local_up_m": 221,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40362158,
+     39.92261305,
+     207.062
+    ]
+   },
+   "properties": {
+    "number": 43,
+    "name": "留云斋",
+    "style": "home",
+    "levels": 1,
+    "size_ew_blocks": 39,
+    "size_ns_blocks": 22,
+    "mc_world_x": 93,
+    "mc_world_y_base": 143,
+    "mc_world_z": -245,
+    "local_east_m": 549,
+    "local_north_m": 701,
+    "local_up_m": 207,
+    "nominal_m_per_block": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40580885,
+     39.92194649,
+     181.073
+    ]
+   },
+   "properties": {
+    "number": 44,
+    "name": "倚翠楼",
+    "style": "jade",
+    "levels": 2,
+    "size_ew_blocks": 29,
+    "size_ns_blocks": 22,
+    "mc_world_x": 280,
+    "mc_world_y_base": 117,
+    "mc_world_z": -171,
+    "local_east_m": 736,
+    "local_north_m": 627,
+    "local_up_m": 181,
+    "nominal_m_per_block": 1.0
+   }
+  }
+ ]
+}

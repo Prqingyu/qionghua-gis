@@ -1,0 +1,2721 @@
+{
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "tile_px": 64,
+ "gutter": 32,
+ "textures": {
+  "minecraft:block/andesite": [
+   0.015625,
+   0.015625,
+   0.046875,
+   0.046875
+  ],
+  "minecraft:block/azalea_leaves": [
+   0.078125,
+   0.015625,
+   0.109375,
+   0.046875
+  ],
+  "minecraft:block/azalea_plant": [
+   0.140625,
+   0.015625,
+   0.171875,
+   0.046875
+  ],
+  "minecraft:block/azalea_side": [
+   0.203125,
+   0.015625,
+   0.234375,
+   0.046875
+  ],
+  "minecraft:block/azalea_top": [
+   0.265625,
+   0.015625,
+   0.296875,
+   0.046875
+  ],
+  "minecraft:block/azure_bluet": [
+   0.328125,
+   0.015625,
+   0.359375,
+   0.046875
+  ],
+  "minecraft:block/bamboo_large_leaves": [
+   0.390625,
+   0.015625,
+   0.421875,
+   0.046875
+  ],
+  "minecraft:block/bamboo_mosaic": [
+   0.453125,
+   0.015625,
+   0.484375,
+   0.046875
+  ],
+  "minecraft:block/bamboo_planks": [
+   0.515625,
+   0.015625,
+   0.546875,
+   0.046875
+  ],
+  "minecraft:block/bamboo_small_leaves": [
+   0.578125,
+   0.015625,
+   0.609375,
+   0.046875
+  ],
+  "minecraft:block/bamboo_stalk": [
+   0.640625,
+   0.015625,
+   0.671875,
+   0.046875
+  ],
+  "minecraft:block/bamboo_trapdoor": [
+   0.703125,
+   0.015625,
+   0.734375,
+   0.046875
+  ],
+  "minecraft:block/beacon": [
+   0.765625,
+   0.015625,
+   0.796875,
+   0.046875
+  ],
+  "minecraft:block/birch_planks": [
+   0.828125,
+   0.015625,
+   0.859375,
+   0.046875
+  ],
+  "minecraft:block/black_concrete": [
+   0.890625,
+   0.015625,
+   0.921875,
+   0.046875
+  ],
+  "minecraft:block/blue_glazed_terracotta": [
+   0.953125,
+   0.015625,
+   0.984375,
+   0.046875
+  ],
+  "minecraft:block/bookshelf": [
+   0.015625,
+   0.078125,
+   0.046875,
+   0.109375
+  ],
+  "minecraft:block/brown_stained_glass": [
+   0.078125,
+   0.078125,
+   0.109375,
+   0.109375
+  ],
+  "minecraft:block/calcite": [
+   0.140625,
+   0.078125,
+   0.171875,
+   0.109375
+  ],
+  "minecraft:block/cave_vines": [
+   0.203125,
+   0.078125,
+   0.234375,
+   0.109375
+  ],
+  "minecraft:block/cave_vines_lit": [
+   0.265625,
+   0.078125,
+   0.296875,
+   0.109375
+  ],
+  "minecraft:block/cave_vines_plant": [
+   0.328125,
+   0.078125,
+   0.359375,
+   0.109375
+  ],
+  "minecraft:block/cave_vines_plant_lit": [
+   0.390625,
+   0.078125,
+   0.421875,
+   0.109375
+  ],
+  "minecraft:block/chain": [
+   0.453125,
+   0.078125,
+   0.484375,
+   0.109375
+  ],
+  "minecraft:block/cherry_leaves": [
+   0.515625,
+   0.078125,
+   0.546875,
+   0.109375
+  ],
+  "minecraft:block/cherry_log": [
+   0.578125,
+   0.078125,
+   0.609375,
+   0.109375
+  ],
+  "minecraft:block/cherry_log_top": [
+   0.640625,
+   0.078125,
+   0.671875,
+   0.109375
+  ],
+  "minecraft:block/chiseled_sandstone": [
+   0.703125,
+   0.078125,
+   0.734375,
+   0.109375
+  ],
+  "minecraft:block/chiseled_stone_bricks": [
+   0.765625,
+   0.078125,
+   0.796875,
+   0.109375
+  ],
+  "minecraft:block/chiseled_tuff": [
+   0.828125,
+   0.078125,
+   0.859375,
+   0.109375
+  ],
+  "minecraft:block/chiseled_tuff_bricks": [
+   0.890625,
+   0.078125,
+   0.921875,
+   0.109375
+  ],
+  "minecraft:block/chiseled_tuff_bricks_top": [
+   0.953125,
+   0.078125,
+   0.984375,
+   0.109375
+  ],
+  "minecraft:block/chiseled_tuff_top": [
+   0.015625,
+   0.140625,
+   0.046875,
+   0.171875
+  ],
+  "minecraft:block/cobblestone": [
+   0.078125,
+   0.140625,
+   0.109375,
+   0.171875
+  ],
+  "minecraft:block/cut_sandstone": [
+   0.140625,
+   0.140625,
+   0.171875,
+   0.171875
+  ],
+  "minecraft:block/cyan_stained_glass": [
+   0.203125,
+   0.140625,
+   0.234375,
+   0.171875
+  ],
+  "minecraft:block/cyan_wool": [
+   0.265625,
+   0.140625,
+   0.296875,
+   0.171875
+  ],
+  "minecraft:block/dark_oak_planks": [
+   0.328125,
+   0.140625,
+   0.359375,
+   0.171875
+  ],
+  "minecraft:block/dark_oak_trapdoor": [
+   0.390625,
+   0.140625,
+   0.421875,
+   0.171875
+  ],
+  "minecraft:block/dark_prismarine": [
+   0.453125,
+   0.140625,
+   0.484375,
+   0.171875
+  ],
+  "minecraft:block/dead_brain_coral_fan": [
+   0.515625,
+   0.140625,
+   0.546875,
+   0.171875
+  ],
+  "minecraft:block/dead_horn_coral_fan": [
+   0.578125,
+   0.140625,
+   0.609375,
+   0.171875
+  ],
+  "minecraft:block/deepslate": [
+   0.640625,
+   0.140625,
+   0.671875,
+   0.171875
+  ],
+  "minecraft:block/deepslate_top": [
+   0.703125,
+   0.140625,
+   0.734375,
+   0.171875
+  ],
+  "minecraft:block/diamond_block": [
+   0.765625,
+   0.140625,
+   0.796875,
+   0.171875
+  ],
+  "minecraft:block/dirt": [
+   0.828125,
+   0.140625,
+   0.859375,
+   0.171875
+  ],
+  "minecraft:block/end_rod": [
+   0.890625,
+   0.140625,
+   0.921875,
+   0.171875
+  ],
+  "minecraft:block/fern": [
+   0.953125,
+   0.140625,
+   0.984375,
+   0.171875
+  ],
+  "minecraft:block/flower_pot": [
+   0.015625,
+   0.203125,
+   0.046875,
+   0.234375
+  ],
+  "minecraft:block/flowering_azalea_leaves": [
+   0.078125,
+   0.203125,
+   0.109375,
+   0.234375
+  ],
+  "minecraft:block/flowering_azalea_side": [
+   0.140625,
+   0.203125,
+   0.171875,
+   0.234375
+  ],
+  "minecraft:block/flowering_azalea_top": [
+   0.203125,
+   0.203125,
+   0.234375,
+   0.234375
+  ],
+  "minecraft:block/glass": [
+   0.265625,
+   0.203125,
+   0.296875,
+   0.234375
+  ],
+  "minecraft:block/glowstone": [
+   0.328125,
+   0.203125,
+   0.359375,
+   0.234375
+  ],
+  "minecraft:block/gold_block": [
+   0.390625,
+   0.203125,
+   0.421875,
+   0.234375
+  ],
+  "minecraft:block/grass_block_side": [
+   0.453125,
+   0.203125,
+   0.484375,
+   0.234375
+  ],
+  "minecraft:block/grass_block_side_overlay": [
+   0.515625,
+   0.203125,
+   0.546875,
+   0.234375
+  ],
+  "minecraft:block/grass_block_top": [
+   0.578125,
+   0.203125,
+   0.609375,
+   0.234375
+  ],
+  "minecraft:block/gray_stained_glass": [
+   0.640625,
+   0.203125,
+   0.671875,
+   0.234375
+  ],
+  "minecraft:block/honeycomb_block": [
+   0.703125,
+   0.203125,
+   0.734375,
+   0.234375
+  ],
+  "minecraft:block/iron_block": [
+   0.765625,
+   0.203125,
+   0.796875,
+   0.234375
+  ],
+  "minecraft:block/jungle_trapdoor": [
+   0.828125,
+   0.203125,
+   0.859375,
+   0.234375
+  ],
+  "minecraft:block/lantern": [
+   0.890625,
+   0.203125,
+   0.921875,
+   0.234375
+  ],
+  "minecraft:block/light_blue_stained_glass": [
+   0.953125,
+   0.203125,
+   0.984375,
+   0.234375
+  ],
+  "minecraft:block/lily_pad": [
+   0.015625,
+   0.265625,
+   0.046875,
+   0.296875
+  ],
+  "minecraft:block/mangrove_planks": [
+   0.078125,
+   0.265625,
+   0.109375,
+   0.296875
+  ],
+  "minecraft:block/mangrove_trapdoor": [
+   0.140625,
+   0.265625,
+   0.171875,
+   0.296875
+  ],
+  "minecraft:block/moss_block": [
+   0.203125,
+   0.265625,
+   0.234375,
+   0.296875
+  ],
+  "minecraft:block/mossy_cobblestone": [
+   0.265625,
+   0.265625,
+   0.296875,
+   0.296875
+  ],
+  "minecraft:block/oak_leaves": [
+   0.328125,
+   0.265625,
+   0.359375,
+   0.296875
+  ],
+  "minecraft:block/oak_planks": [
+   0.390625,
+   0.265625,
+   0.421875,
+   0.296875
+  ],
+  "minecraft:block/obsidian": [
+   0.453125,
+   0.265625,
+   0.484375,
+   0.296875
+  ],
+  "minecraft:block/ochre_froglight_side": [
+   0.515625,
+   0.265625,
+   0.546875,
+   0.296875
+  ],
+  "minecraft:block/ochre_froglight_top": [
+   0.578125,
+   0.265625,
+   0.609375,
+   0.296875
+  ],
+  "minecraft:block/orange_stained_glass": [
+   0.640625,
+   0.265625,
+   0.671875,
+   0.296875
+  ],
+  "minecraft:block/orange_terracotta": [
+   0.703125,
+   0.265625,
+   0.734375,
+   0.296875
+  ],
+  "minecraft:block/orange_wool": [
+   0.765625,
+   0.265625,
+   0.796875,
+   0.296875
+  ],
+  "minecraft:block/pink_petals": [
+   0.828125,
+   0.265625,
+   0.859375,
+   0.296875
+  ],
+  "minecraft:block/pink_petals_stem": [
+   0.890625,
+   0.265625,
+   0.921875,
+   0.296875
+  ],
+  "minecraft:block/pink_wool": [
+   0.953125,
+   0.265625,
+   0.984375,
+   0.296875
+  ],
+  "minecraft:block/polished_andesite": [
+   0.015625,
+   0.328125,
+   0.046875,
+   0.359375
+  ],
+  "minecraft:block/polished_blackstone": [
+   0.078125,
+   0.328125,
+   0.109375,
+   0.359375
+  ],
+  "minecraft:block/polished_blackstone_bricks": [
+   0.140625,
+   0.328125,
+   0.171875,
+   0.359375
+  ],
+  "minecraft:block/polished_deepslate": [
+   0.203125,
+   0.328125,
+   0.234375,
+   0.359375
+  ],
+  "minecraft:block/polished_diorite": [
+   0.265625,
+   0.328125,
+   0.296875,
+   0.359375
+  ],
+  "minecraft:block/polished_tuff": [
+   0.328125,
+   0.328125,
+   0.359375,
+   0.359375
+  ],
+  "minecraft:block/prismarine_bricks": [
+   0.390625,
+   0.328125,
+   0.421875,
+   0.359375
+  ],
+  "minecraft:block/quartz_block_bottom": [
+   0.453125,
+   0.328125,
+   0.484375,
+   0.359375
+  ],
+  "minecraft:block/quartz_bricks": [
+   0.515625,
+   0.328125,
+   0.546875,
+   0.359375
+  ],
+  "minecraft:block/red_nether_bricks": [
+   0.578125,
+   0.328125,
+   0.609375,
+   0.359375
+  ],
+  "minecraft:block/red_stained_glass": [
+   0.640625,
+   0.328125,
+   0.671875,
+   0.359375
+  ],
+  "minecraft:block/red_terracotta": [
+   0.703125,
+   0.328125,
+   0.734375,
+   0.359375
+  ],
+  "minecraft:block/red_tulip": [
+   0.765625,
+   0.328125,
+   0.796875,
+   0.359375
+  ],
+  "minecraft:block/red_wool": [
+   0.828125,
+   0.328125,
+   0.859375,
+   0.359375
+  ],
+  "minecraft:block/sandstone_top": [
+   0.890625,
+   0.328125,
+   0.921875,
+   0.359375
+  ],
+  "minecraft:block/sea_lantern": [
+   0.953125,
+   0.328125,
+   0.984375,
+   0.359375
+  ],
+  "minecraft:block/sea_pickle": [
+   0.015625,
+   0.390625,
+   0.046875,
+   0.421875
+  ],
+  "minecraft:block/short_grass": [
+   0.078125,
+   0.390625,
+   0.109375,
+   0.421875
+  ],
+  "minecraft:block/shroomlight": [
+   0.140625,
+   0.390625,
+   0.171875,
+   0.421875
+  ],
+  "minecraft:block/smooth_stone": [
+   0.203125,
+   0.390625,
+   0.234375,
+   0.421875
+  ],
+  "minecraft:block/smooth_stone_slab_side": [
+   0.265625,
+   0.390625,
+   0.296875,
+   0.421875
+  ],
+  "minecraft:block/spruce_leaves": [
+   0.328125,
+   0.390625,
+   0.359375,
+   0.421875
+  ],
+  "minecraft:block/spruce_log": [
+   0.390625,
+   0.390625,
+   0.421875,
+   0.421875
+  ],
+  "minecraft:block/spruce_log_top": [
+   0.453125,
+   0.390625,
+   0.484375,
+   0.421875
+  ],
+  "minecraft:block/spruce_planks": [
+   0.515625,
+   0.390625,
+   0.546875,
+   0.421875
+  ],
+  "minecraft:block/spruce_trapdoor": [
+   0.578125,
+   0.390625,
+   0.609375,
+   0.421875
+  ],
+  "minecraft:block/stone": [
+   0.640625,
+   0.390625,
+   0.671875,
+   0.421875
+  ],
+  "minecraft:block/stone_bricks": [
+   0.703125,
+   0.390625,
+   0.734375,
+   0.421875
+  ],
+  "minecraft:block/stripped_acacia_log": [
+   0.765625,
+   0.390625,
+   0.796875,
+   0.421875
+  ],
+  "minecraft:block/stripped_acacia_log_top": [
+   0.828125,
+   0.390625,
+   0.859375,
+   0.421875
+  ],
+  "minecraft:block/stripped_bamboo_block": [
+   0.890625,
+   0.390625,
+   0.921875,
+   0.421875
+  ],
+  "minecraft:block/stripped_bamboo_block_top": [
+   0.953125,
+   0.390625,
+   0.984375,
+   0.421875
+  ],
+  "minecraft:block/stripped_dark_oak_log": [
+   0.015625,
+   0.453125,
+   0.046875,
+   0.484375
+  ],
+  "minecraft:block/stripped_dark_oak_log_top": [
+   0.078125,
+   0.453125,
+   0.109375,
+   0.484375
+  ],
+  "minecraft:block/stripped_mangrove_log": [
+   0.140625,
+   0.453125,
+   0.171875,
+   0.484375
+  ],
+  "minecraft:block/stripped_mangrove_log_top": [
+   0.203125,
+   0.453125,
+   0.234375,
+   0.484375
+  ],
+  "minecraft:block/stripped_spruce_log": [
+   0.265625,
+   0.453125,
+   0.296875,
+   0.484375
+  ],
+  "minecraft:block/stripped_spruce_log_top": [
+   0.328125,
+   0.453125,
+   0.359375,
+   0.484375
+  ],
+  "minecraft:block/stripped_warped_stem": [
+   0.390625,
+   0.453125,
+   0.421875,
+   0.484375
+  ],
+  "minecraft:block/stripped_warped_stem_top": [
+   0.453125,
+   0.453125,
+   0.484375,
+   0.484375
+  ],
+  "minecraft:block/tuff": [
+   0.515625,
+   0.453125,
+   0.546875,
+   0.484375
+  ],
+  "minecraft:block/tuff_bricks": [
+   0.578125,
+   0.453125,
+   0.609375,
+   0.484375
+  ],
+  "minecraft:block/warped_planks": [
+   0.640625,
+   0.453125,
+   0.671875,
+   0.484375
+  ],
+  "minecraft:block/white_candle_lit": [
+   0.703125,
+   0.453125,
+   0.734375,
+   0.484375
+  ],
+  "minecraft:block/white_stained_glass": [
+   0.765625,
+   0.453125,
+   0.796875,
+   0.484375
+  ],
+  "minecraft:block/white_wool": [
+   0.828125,
+   0.453125,
+   0.859375,
+   0.484375
+  ],
+  "minecraft:block/yellow_stained_glass": [
+   0.890625,
+   0.453125,
+   0.921875,
+   0.484375
+  ],
+  "minecraft:block/yellow_terracotta": [
+   0.953125,
+   0.453125,
+   0.984375,
+   0.484375
+  ],
+  "minecraft:block/yellow_wool": [
+   0.015625,
+   0.515625,
+   0.046875,
+   0.546875
+  ]
+ },
+ "tex_meta": {
+  "minecraft:block/andesite": {
+   "avg_rgb": [
+    136,
+    136,
+    137
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/azalea_leaves": {
+   "avg_rgb": [
+    90,
+    115,
+    44
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/azalea_plant": {
+   "avg_rgb": [
+    92,
+    110,
+    43
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/azalea_side": {
+   "avg_rgb": [
+    94,
+    118,
+    45
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/azalea_top": {
+   "avg_rgb": [
+    102,
+    125,
+    48
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/azure_bluet": {
+   "avg_rgb": [
+    169,
+    205,
+    127
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/bamboo_large_leaves": {
+   "avg_rgb": [
+    73,
+    118,
+    26
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/bamboo_mosaic": {
+   "avg_rgb": [
+    190,
+    170,
+    78
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/bamboo_planks": {
+   "avg_rgb": [
+    193,
+    173,
+    80
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/bamboo_small_leaves": {
+   "avg_rgb": [
+    71,
+    113,
+    26
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/bamboo_stalk": {
+   "avg_rgb": [
+    94,
+    144,
+    20
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/bamboo_trapdoor": {
+   "avg_rgb": [
+    199,
+    179,
+    85
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/beacon": {
+   "avg_rgb": [
+    118,
+    221,
+    215
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/birch_planks": {
+   "avg_rgb": [
+    192,
+    175,
+    121
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/black_concrete": {
+   "avg_rgb": [
+    8,
+    10,
+    15
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/blue_glazed_terracotta": {
+   "avg_rgb": [
+    47,
+    65,
+    139
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/bookshelf": {
+   "avg_rgb": [
+    117,
+    95,
+    60
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/brown_stained_glass": {
+   "avg_rgb": [
+    102,
+    76,
+    51
+   ],
+   "alpha_min": 102,
+   "alpha_max": 163,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/calcite": {
+   "avg_rgb": [
+    223,
+    224,
+    221
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/cave_vines": {
+   "avg_rgb": [
+    90,
+    109,
+    41
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/cave_vines_lit": {
+   "avg_rgb": [
+    105,
+    113,
+    42
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/cave_vines_plant": {
+   "avg_rgb": [
+    88,
+    102,
+    38
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/cave_vines_plant_lit": {
+   "avg_rgb": [
+    105,
+    107,
+    40
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/chain": {
+   "avg_rgb": [
+    51,
+    58,
+    74
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/cherry_leaves": {
+   "avg_rgb": [
+    229,
+    173,
+    194
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/cherry_log": {
+   "avg_rgb": [
+    55,
+    33,
+    44
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/cherry_log_top": {
+   "avg_rgb": [
+    185,
+    141,
+    137
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/chiseled_sandstone": {
+   "avg_rgb": [
+    216,
+    203,
+    155
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/chiseled_stone_bricks": {
+   "avg_rgb": [
+    120,
+    119,
+    120
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/chiseled_tuff": {
+   "avg_rgb": [
+    89,
+    94,
+    87
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/chiseled_tuff_bricks": {
+   "avg_rgb": [
+    99,
+    103,
+    96
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/chiseled_tuff_bricks_top": {
+   "avg_rgb": [
+    111,
+    114,
+    107
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/chiseled_tuff_top": {
+   "avg_rgb": [
+    94,
+    99,
+    91
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/cobblestone": {
+   "avg_rgb": [
+    128,
+    127,
+    128
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/cut_sandstone": {
+   "avg_rgb": [
+    218,
+    206,
+    160
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/cyan_stained_glass": {
+   "avg_rgb": [
+    76,
+    127,
+    153
+   ],
+   "alpha_min": 102,
+   "alpha_max": 163,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/cyan_wool": {
+   "avg_rgb": [
+    21,
+    138,
+    145
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/dark_oak_planks": {
+   "avg_rgb": [
+    67,
+    43,
+    20
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/dark_oak_trapdoor": {
+   "avg_rgb": [
+    75,
+    50,
+    23
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/dark_prismarine": {
+   "avg_rgb": [
+    52,
+    92,
+    76
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/dead_brain_coral_fan": {
+   "avg_rgb": [
+    133,
+    125,
+    121
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/dead_horn_coral_fan": {
+   "avg_rgb": [
+    134,
+    126,
+    121
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/deepslate": {
+   "avg_rgb": [
+    80,
+    80,
+    83
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/deepslate_top": {
+   "avg_rgb": [
+    87,
+    87,
+    89
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/diamond_block": {
+   "avg_rgb": [
+    98,
+    237,
+    228
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/dirt": {
+   "avg_rgb": [
+    134,
+    96,
+    67
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/end_rod": {
+   "avg_rgb": [
+    208,
+    198,
+    187
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/fern": {
+   "avg_rgb": [
+    124,
+    125,
+    124
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/flower_pot": {
+   "avg_rgb": [
+    124,
+    69,
+    53
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/flowering_azalea_leaves": {
+   "avg_rgb": [
+    100,
+    111,
+    61
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/flowering_azalea_side": {
+   "avg_rgb": [
+    111,
+    113,
+    73
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/flowering_azalea_top": {
+   "avg_rgb": [
+    112,
+    122,
+    64
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/glass": {
+   "avg_rgb": [
+    176,
+    214,
+    219
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/glowstone": {
+   "avg_rgb": [
+    172,
+    131,
+    84
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/gold_block": {
+   "avg_rgb": [
+    246,
+    208,
+    62
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/grass_block_side": {
+   "avg_rgb": [
+    127,
+    107,
+    66
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/grass_block_side_overlay": {
+   "avg_rgb": [
+    155,
+    155,
+    155
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/grass_block_top": {
+   "avg_rgb": [
+    147,
+    147,
+    147
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/gray_stained_glass": {
+   "avg_rgb": [
+    76,
+    76,
+    76
+   ],
+   "alpha_min": 102,
+   "alpha_max": 163,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/honeycomb_block": {
+   "avg_rgb": [
+    229,
+    148,
+    30
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/iron_block": {
+   "avg_rgb": [
+    220,
+    220,
+    220
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/jungle_trapdoor": {
+   "avg_rgb": [
+    153,
+    110,
+    77
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/lantern": {
+   "avg_rgb": [
+    107,
+    92,
+    85
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": true,
+   "orig_size": [
+    16,
+    48
+   ]
+  },
+  "minecraft:block/light_blue_stained_glass": {
+   "avg_rgb": [
+    102,
+    153,
+    216
+   ],
+   "alpha_min": 102,
+   "alpha_max": 163,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/lily_pad": {
+   "avg_rgb": [
+    134,
+    134,
+    134
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/mangrove_planks": {
+   "avg_rgb": [
+    118,
+    54,
+    49
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/mangrove_trapdoor": {
+   "avg_rgb": [
+    111,
+    47,
+    42
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/moss_block": {
+   "avg_rgb": [
+    89,
+    110,
+    45
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/mossy_cobblestone": {
+   "avg_rgb": [
+    110,
+    118,
+    95
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/oak_leaves": {
+   "avg_rgb": [
+    144,
+    144,
+    144
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/oak_planks": {
+   "avg_rgb": [
+    162,
+    131,
+    79
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/obsidian": {
+   "avg_rgb": [
+    15,
+    11,
+    25
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/ochre_froglight_side": {
+   "avg_rgb": [
+    245,
+    233,
+    182
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/ochre_froglight_top": {
+   "avg_rgb": [
+    251,
+    245,
+    206
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/orange_stained_glass": {
+   "avg_rgb": [
+    216,
+    127,
+    51
+   ],
+   "alpha_min": 102,
+   "alpha_max": 163,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/orange_terracotta": {
+   "avg_rgb": [
+    162,
+    84,
+    38
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/orange_wool": {
+   "avg_rgb": [
+    241,
+    118,
+    20
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/pink_petals": {
+   "avg_rgb": [
+    247,
+    181,
+    219
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/pink_petals_stem": {
+   "avg_rgb": [
+    169,
+    169,
+    169
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/pink_wool": {
+   "avg_rgb": [
+    238,
+    141,
+    172
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/polished_andesite": {
+   "avg_rgb": [
+    132,
+    135,
+    134
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/polished_blackstone": {
+   "avg_rgb": [
+    53,
+    49,
+    57
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/polished_blackstone_bricks": {
+   "avg_rgb": [
+    48,
+    43,
+    50
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/polished_deepslate": {
+   "avg_rgb": [
+    72,
+    73,
+    73
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/polished_diorite": {
+   "avg_rgb": [
+    193,
+    193,
+    195
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/polished_tuff": {
+   "avg_rgb": [
+    98,
+    104,
+    100
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/prismarine_bricks": {
+   "avg_rgb": [
+    99,
+    172,
+    158
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/quartz_block_bottom": {
+   "avg_rgb": [
+    237,
+    230,
+    224
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/quartz_bricks": {
+   "avg_rgb": [
+    235,
+    229,
+    222
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/red_nether_bricks": {
+   "avg_rgb": [
+    70,
+    7,
+    9
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/red_stained_glass": {
+   "avg_rgb": [
+    153,
+    51,
+    51
+   ],
+   "alpha_min": 102,
+   "alpha_max": 163,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/red_terracotta": {
+   "avg_rgb": [
+    143,
+    61,
+    47
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/red_tulip": {
+   "avg_rgb": [
+    90,
+    129,
+    33
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/red_wool": {
+   "avg_rgb": [
+    161,
+    39,
+    35
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/sandstone_top": {
+   "avg_rgb": [
+    224,
+    214,
+    170
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/sea_lantern": {
+   "avg_rgb": [
+    172,
+    200,
+    191
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": true,
+   "orig_size": [
+    16,
+    80
+   ]
+  },
+  "minecraft:block/sea_pickle": {
+   "avg_rgb": [
+    90,
+    97,
+    40
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/short_grass": {
+   "avg_rgb": [
+    146,
+    145,
+    146
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/shroomlight": {
+   "avg_rgb": [
+    241,
+    147,
+    71
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/smooth_stone": {
+   "avg_rgb": [
+    159,
+    159,
+    159
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/smooth_stone_slab_side": {
+   "avg_rgb": [
+    168,
+    168,
+    168
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/spruce_leaves": {
+   "avg_rgb": [
+    126,
+    126,
+    126
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/spruce_log": {
+   "avg_rgb": [
+    59,
+    38,
+    17
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/spruce_log_top": {
+   "avg_rgb": [
+    109,
+    80,
+    47
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/spruce_planks": {
+   "avg_rgb": [
+    115,
+    85,
+    49
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/spruce_trapdoor": {
+   "avg_rgb": [
+    104,
+    79,
+    48
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/stone": {
+   "avg_rgb": [
+    126,
+    126,
+    126
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/stone_bricks": {
+   "avg_rgb": [
+    122,
+    122,
+    122
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/stripped_acacia_log": {
+   "avg_rgb": [
+    175,
+    93,
+    60
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/stripped_acacia_log_top": {
+   "avg_rgb": [
+    166,
+    91,
+    52
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/stripped_bamboo_block": {
+   "avg_rgb": [
+    193,
+    173,
+    80
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/stripped_bamboo_block_top": {
+   "avg_rgb": [
+    178,
+    159,
+    73
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/stripped_dark_oak_log": {
+   "avg_rgb": [
+    73,
+    57,
+    36
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/stripped_dark_oak_log_top": {
+   "avg_rgb": [
+    66,
+    44,
+    23
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/stripped_mangrove_log": {
+   "avg_rgb": [
+    120,
+    54,
+    48
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/stripped_mangrove_log_top": {
+   "avg_rgb": [
+    109,
+    44,
+    43
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/stripped_spruce_log": {
+   "avg_rgb": [
+    116,
+    90,
+    52
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/stripped_spruce_log_top": {
+   "avg_rgb": [
+    106,
+    80,
+    47
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/stripped_warped_stem": {
+   "avg_rgb": [
+    58,
+    151,
+    148
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/stripped_warped_stem_top": {
+   "avg_rgb": [
+    52,
+    129,
+    124
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/tuff": {
+   "avg_rgb": [
+    108,
+    109,
+    103
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/tuff_bricks": {
+   "avg_rgb": [
+    98,
+    103,
+    95
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/warped_planks": {
+   "avg_rgb": [
+    43,
+    105,
+    99
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/white_candle_lit": {
+   "avg_rgb": [
+    218,
+    217,
+    206
+   ],
+   "alpha_min": 0,
+   "alpha_max": 255,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/white_stained_glass": {
+   "avg_rgb": [
+    255,
+    255,
+    255
+   ],
+   "alpha_min": 102,
+   "alpha_max": 163,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/white_wool": {
+   "avg_rgb": [
+    234,
+    236,
+    237
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/yellow_stained_glass": {
+   "avg_rgb": [
+    229,
+    229,
+    51
+   ],
+   "alpha_min": 102,
+   "alpha_max": 163,
+   "has_transparency": true,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/yellow_terracotta": {
+   "avg_rgb": [
+    186,
+    133,
+    35
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  },
+  "minecraft:block/yellow_wool": {
+   "avg_rgb": [
+    249,
+    198,
+    40
+   ],
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "has_transparency": false,
+   "animated": false,
+   "orig_size": [
+    16,
+    16
+   ]
+  }
+ }
+}

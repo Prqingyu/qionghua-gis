@@ -1,0 +1,1167 @@
+{
+ "world": "Qionghua29",
+ "source_npy": "E:/mcbuild/ImperialGarden/.local/site29.npy",
+ "source_audit": "E:\\mcbuild\\ImperialGarden\\outputs\\Tianque29\\audit.json",
+ "source_sha256": "f96fd1d67bc28b63c7bc93a427646bac988551bfc4536607bdfab1fda2546411",
+ "array_shape_yzx": [
+  260,
+  912,
+  912
+ ],
+ "nonair": 38636035,
+ "palette": [
+  "air",
+  "moss_block",
+  "stone",
+  "water[level=0]",
+  "smooth_stone",
+  "smooth_quartz",
+  "stripped_mangrove_log[axis=y]",
+  "mangrove_planks",
+  "warped_planks",
+  "dark_prismarine",
+  "bamboo_planks",
+  "yellow_terracotta",
+  "ochre_froglight[axis=y]",
+  "dark_oak_planks",
+  "spruce_leaves[distance=7,persistent=true,waterlogged=false]",
+  "oak_leaves[distance=7,persistent=true,waterlogged=false]",
+  "azalea_leaves[distance=7,persistent=true,waterlogged=false]",
+  "flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]",
+  "white_stained_glass",
+  "light_blue_stained_glass",
+  "red_terracotta",
+  "dark_oak_slab[type=double,waterlogged=false]",
+  "cyan_stained_glass",
+  "brown_stained_glass",
+  "shroomlight",
+  "red_nether_bricks",
+  "calcite",
+  "tuff",
+  "andesite",
+  "polished_tuff",
+  "stripped_warped_stem[axis=x]",
+  "stripped_acacia_log[axis=x]",
+  "gold_block",
+  "stripped_dark_oak_log[axis=x]",
+  "pink_wool",
+  "birch_planks",
+  "cherry_leaves[distance=7,persistent=true,waterlogged=false]",
+  "cherry_log[axis=y]",
+  "sea_lantern",
+  "prismarine_bricks",
+  "orange_terracotta",
+  "honeycomb_block",
+  "yellow_stained_glass",
+  "orange_stained_glass",
+  "spruce_log[axis=y]",
+  "stripped_dark_oak_log[axis=y]",
+  "stone_bricks",
+  "quartz_bricks",
+  "dark_prismarine_slab[type=bottom,waterlogged=false]",
+  "lantern[hanging=false,waterlogged=false]",
+  "bamboo_slab[type=bottom,waterlogged=false]",
+  "stripped_bamboo_block[axis=x]",
+  "stripped_bamboo_block[axis=z]",
+  "chiseled_stone_bricks",
+  "warped_stairs[facing=east,half=top,shape=straight,waterlogged=false]",
+  "warped_stairs[facing=west,half=top,shape=straight,waterlogged=false]",
+  "mangrove_stairs[facing=north,half=top,shape=straight,waterlogged=false]",
+  "stripped_warped_stem[axis=z]",
+  "warped_stairs[facing=north,half=top,shape=straight,waterlogged=false]",
+  "dark_oak_stairs[facing=north,half=top,shape=straight,waterlogged=false]",
+  "warped_slab[type=top,waterlogged=false]",
+  "dark_oak_trapdoor[facing=north,half=top,open=false,powered=false,waterlogged=false]",
+  "mangrove_trapdoor[facing=south,half=top,open=true,powered=false,waterlogged=false]",
+  "bamboo_trapdoor[facing=south,half=top,open=true,powered=false,waterlogged=false]",
+  "chain[axis=y,waterlogged=false]",
+  "lantern[hanging=true,waterlogged=false]",
+  "mangrove_stairs[facing=south,half=top,shape=straight,waterlogged=false]",
+  "warped_stairs[facing=south,half=top,shape=straight,waterlogged=false]",
+  "dark_oak_stairs[facing=south,half=top,shape=straight,waterlogged=false]",
+  "dark_oak_trapdoor[facing=south,half=top,open=false,powered=false,waterlogged=false]",
+  "mangrove_trapdoor[facing=north,half=top,open=true,powered=false,waterlogged=false]",
+  "bamboo_trapdoor[facing=north,half=top,open=true,powered=false,waterlogged=false]",
+  "mangrove_stairs[facing=east,half=top,shape=straight,waterlogged=false]",
+  "dark_oak_stairs[facing=east,half=top,shape=straight,waterlogged=false]",
+  "dark_oak_trapdoor[facing=east,half=top,open=false,powered=false,waterlogged=false]",
+  "mangrove_trapdoor[facing=west,half=top,open=true,powered=false,waterlogged=false]",
+  "bamboo_trapdoor[facing=west,half=top,open=true,powered=false,waterlogged=false]",
+  "mangrove_stairs[facing=west,half=top,shape=straight,waterlogged=false]",
+  "dark_oak_stairs[facing=west,half=top,shape=straight,waterlogged=false]",
+  "dark_oak_trapdoor[facing=west,half=top,open=false,powered=false,waterlogged=false]",
+  "mangrove_trapdoor[facing=east,half=top,open=true,powered=false,waterlogged=false]",
+  "bamboo_trapdoor[facing=east,half=top,open=true,powered=false,waterlogged=false]",
+  "jungle_trapdoor[facing=south,half=top,open=true,powered=false,waterlogged=false]",
+  "jungle_trapdoor[facing=north,half=top,open=true,powered=false,waterlogged=false]",
+  "jungle_trapdoor[facing=west,half=top,open=true,powered=false,waterlogged=false]",
+  "jungle_trapdoor[facing=east,half=top,open=true,powered=false,waterlogged=false]",
+  "dark_prismarine_stairs[facing=north,half=top,shape=straight,waterlogged=false]",
+  "polished_andesite",
+  "warped_slab[type=bottom,waterlogged=false]",
+  "tuff_bricks",
+  "cut_sandstone",
+  "chiseled_sandstone",
+  "smooth_sandstone",
+  "polished_blackstone_bricks",
+  "polished_andesite_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+  "polished_andesite_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+  "dark_oak_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]",
+  "dark_oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+  "dark_oak_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+  "dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+  "polished_andesite_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]",
+  "polished_andesite_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+  "mangrove_fence[east=false,north=false,south=false,waterlogged=false,west=true]",
+  "mangrove_fence[east=true,north=true,south=false,waterlogged=false,west=false]",
+  "mangrove_fence[east=false,north=true,south=false,waterlogged=false,west=false]",
+  "mangrove_fence[east=true,north=false,south=true,waterlogged=false,west=false]",
+  "mangrove_fence[east=true,north=false,south=false,waterlogged=false,west=true]",
+  "mangrove_fence[east=false,north=false,south=true,waterlogged=false,west=true]",
+  "mangrove_fence[east=false,north=true,south=false,waterlogged=false,west=true]",
+  "mangrove_fence[east=true,north=false,south=false,waterlogged=false,west=false]",
+  "mangrove_fence[east=false,north=true,south=true,waterlogged=false,west=false]",
+  "mangrove_fence[east=false,north=false,south=true,waterlogged=false,west=false]",
+  "mangrove_fence[east=false,north=true,south=true,waterlogged=false,west=true]",
+  "mangrove_fence[east=true,north=true,south=true,waterlogged=false,west=false]",
+  "mangrove_fence[east=true,north=true,south=true,waterlogged=false,west=true]",
+  "mangrove_fence[east=true,north=false,south=true,waterlogged=false,west=true]",
+  "mangrove_fence[east=true,north=true,south=false,waterlogged=false,west=true]",
+  "warped_fence[east=true,north=false,south=false,waterlogged=false,west=false]",
+  "warped_fence[east=true,north=false,south=false,waterlogged=false,west=true]",
+  "warped_fence[east=false,north=false,south=false,waterlogged=false,west=true]",
+  "warped_fence[east=true,north=false,south=true,waterlogged=false,west=false]",
+  "warped_fence[east=true,north=false,south=true,waterlogged=false,west=true]",
+  "warped_fence[east=false,north=false,south=true,waterlogged=false,west=true]",
+  "warped_fence[east=true,north=true,south=false,waterlogged=false,west=false]",
+  "warped_fence[east=true,north=true,south=false,waterlogged=false,west=true]",
+  "warped_fence[east=false,north=true,south=false,waterlogged=false,west=true]",
+  "warped_fence[east=false,north=false,south=true,waterlogged=false,west=false]",
+  "warped_fence[east=false,north=true,south=true,waterlogged=false,west=false]",
+  "warped_fence[east=false,north=true,south=false,waterlogged=false,west=false]",
+  "warped_fence[east=true,north=true,south=true,waterlogged=false,west=false]",
+  "warped_fence[east=false,north=true,south=true,waterlogged=false,west=true]",
+  "warped_fence[east=true,north=true,south=true,waterlogged=false,west=true]",
+  "stripped_dark_oak_log[axis=z]",
+  "mossy_cobblestone",
+  "chiseled_tuff",
+  "spruce_planks",
+  "yellow_carpet",
+  "red_carpet",
+  "red_wool",
+  "white_wool",
+  "orange_carpet",
+  "red_stained_glass",
+  "mangrove_slab[type=top,waterlogged=false]",
+  "mangrove_slab[type=bottom,waterlogged=false]",
+  "chiseled_tuff_bricks",
+  "dark_oak_slab[type=bottom,waterlogged=false]",
+  "flower_pot",
+  "blue_glazed_terracotta[facing=north]",
+  "dark_oak_slab[type=top,waterlogged=false]",
+  "mangrove_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+  "cyan_carpet",
+  "bookshelf",
+  "mangrove_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+  "spruce_slab[type=bottom,waterlogged=false]",
+  "spruce_trapdoor[facing=south,half=bottom,open=false,powered=false,waterlogged=false]",
+  "bamboo_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+  "bamboo_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]",
+  "polished_blackstone",
+  "polished_deepslate",
+  "grass_block[snowy=false]",
+  "bamboo[age=1,leaves=none,stage=0]",
+  "bamboo[age=1,leaves=small,stage=0]",
+  "bamboo[age=1,leaves=large,stage=0]",
+  "bamboo[age=1,leaves=large,stage=1]",
+  "cobblestone",
+  "dead_brain_coral_wall_fan[facing=west,waterlogged=false]",
+  "moss_carpet",
+  "short_grass",
+  "flowering_azalea",
+  "azalea",
+  "fern",
+  "lily_pad",
+  "pink_petals[facing=north,flower_amount=4]",
+  "sea_pickle[pickles=1,waterlogged=false]",
+  "sea_pickle[pickles=2,waterlogged=false]",
+  "white_candle[candles=3,lit=true,waterlogged=false]",
+  "heavy_weighted_pressure_plate[power=0]",
+  "white_candle[candles=2,lit=true,waterlogged=false]",
+  "potted_azure_bluet",
+  "stripped_spruce_log[axis=x]",
+  "potted_fern",
+  "potted_red_tulip",
+  "stripped_spruce_log[axis=y]",
+  "spruce_trapdoor[facing=south,half=top,open=true,powered=false,waterlogged=false]",
+  "dead_horn_coral_wall_fan[facing=south,waterlogged=false]",
+  "deepslate[axis=y]",
+  "cave_vines_plant[berries=false]",
+  "cave_vines_plant[berries=true]",
+  "cave_vines[age=25,berries=false]",
+  "cave_vines[age=25,berries=true]",
+  "mangrove_fence_gate[facing=east,in_wall=false,open=false,powered=false]",
+  "mangrove_fence_gate[facing=south,in_wall=false,open=false,powered=false]",
+  "dark_prismarine_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+  "dark_prismarine_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]",
+  "dark_prismarine_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+  "dark_prismarine_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+  "bamboo_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+  "bamboo_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+  "polished_andesite_slab[type=bottom,waterlogged=false]",
+  "bamboo_mosaic",
+  "bamboo_mosaic_slab[type=bottom,waterlogged=false]",
+  "stripped_bamboo_block[axis=y]",
+  "gray_stained_glass",
+  "dark_oak_stairs[facing=south,half=top,shape=outer_left,waterlogged=false]",
+  "black_concrete",
+  "dark_oak_stairs[facing=west,half=top,shape=outer_left,waterlogged=false]",
+  "diamond_block",
+  "stone_brick_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+  "stone_brick_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]",
+  "stone_brick_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+  "dark_prismarine_slab[type=top,waterlogged=false]",
+  "dark_prismarine_stairs[facing=south,half=bottom,shape=inner_left,waterlogged=false]",
+  "dark_prismarine_stairs[facing=north,half=bottom,shape=inner_right,waterlogged=false]",
+  "dark_prismarine_stairs[facing=south,half=bottom,shape=inner_right,waterlogged=false]",
+  "dark_prismarine_stairs[facing=north,half=bottom,shape=inner_left,waterlogged=false]",
+  "glowstone",
+  "stripped_mangrove_log[axis=x]",
+  "stripped_mangrove_log[axis=z]",
+  "bamboo_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]",
+  "stone_brick_wall[east=none,north=tall,south=low,up=true,waterlogged=false,west=none]",
+  "stone_brick_wall[east=none,north=low,south=none,up=true,waterlogged=false,west=none]",
+  "stone_brick_wall[east=none,north=low,south=low,up=false,waterlogged=false,west=none]",
+  "stone_brick_wall[east=none,north=tall,south=none,up=true,waterlogged=false,west=none]",
+  "spruce_fence[east=true,north=false,south=true,waterlogged=false,west=false]",
+  "spruce_fence[east=false,north=false,south=true,waterlogged=false,west=true]",
+  "end_rod[facing=up]",
+  "prismarine_brick_slab[type=top,waterlogged=false]",
+  "prismarine_brick_slab[type=bottom,waterlogged=false]",
+  "spruce_fence[east=true,north=true,south=false,waterlogged=false,west=false]",
+  "spruce_fence[east=false,north=true,south=false,waterlogged=false,west=true]",
+  "spruce_log[axis=x]",
+  "spruce_stairs[facing=east,half=top,shape=straight,waterlogged=false]",
+  "spruce_stairs[facing=west,half=top,shape=straight,waterlogged=false]",
+  "spruce_stairs[facing=south,half=top,shape=straight,waterlogged=false]",
+  "spruce_stairs[facing=north,half=top,shape=straight,waterlogged=false]",
+  "spruce_log[axis=z]",
+  "prismarine_brick_stairs[facing=south,half=bottom,shape=outer_left,waterlogged=false]",
+  "prismarine_brick_stairs[facing=south,half=bottom,shape=outer_right,waterlogged=false]",
+  "prismarine_brick_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+  "prismarine_brick_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]",
+  "prismarine_brick_stairs[facing=north,half=bottom,shape=outer_right,waterlogged=false]",
+  "prismarine_brick_stairs[facing=north,half=bottom,shape=outer_left,waterlogged=false]",
+  "prismarine_brick_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+  "prismarine_brick_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+  "smooth_stone_slab[type=top,waterlogged=false]",
+  "polished_diorite",
+  "prismarine_brick_stairs[facing=west,half=bottom,shape=outer_left,waterlogged=false]",
+  "prismarine_brick_stairs[facing=east,half=bottom,shape=outer_right,waterlogged=false]",
+  "beacon",
+  "bamboo_slab[type=top,waterlogged=false]",
+  "smooth_quartz_slab[type=bottom,waterlogged=false]",
+  "smooth_quartz_slab[type=top,waterlogged=false]",
+  "smooth_stone_slab[type=bottom,waterlogged=false]",
+  "stone_brick_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+  "mangrove_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]"
+ ],
+ "buildings": [
+  {
+   "number": 1,
+   "name": "照水门",
+   "style": "gate",
+   "position": [
+    0,
+    19,
+    176
+   ],
+   "size": [
+    59,
+    22
+   ],
+   "levels": 1,
+   "lanterns": 16,
+   "posts": 24,
+   "screens": 64
+  },
+  {
+   "number": 2,
+   "name": "承天门",
+   "style": "gate",
+   "position": [
+    0,
+    29,
+    82
+   ],
+   "size": [
+    82,
+    32
+   ],
+   "levels": 2,
+   "lanterns": 40,
+   "posts": 58,
+   "screens": 206
+  },
+  {
+   "number": 3,
+   "name": "朝日楼",
+   "style": "jade",
+   "position": [
+    73,
+    29,
+    83
+   ],
+   "size": [
+    29,
+    29
+   ],
+   "levels": 2,
+   "lanterns": 19,
+   "posts": 36,
+   "screens": 60
+  },
+  {
+   "number": 4,
+   "name": "夕月楼",
+   "style": "jade",
+   "position": [
+    -73,
+    29,
+    83
+   ],
+   "size": [
+    29,
+    29
+   ],
+   "levels": 2,
+   "lanterns": 19,
+   "posts": 36,
+   "screens": 60
+  },
+  {
+   "number": 5,
+   "name": "太仪殿",
+   "style": "gold",
+   "position": [
+    0,
+    65,
+    -3
+   ],
+   "size": [
+    92,
+    39
+   ],
+   "levels": 1,
+   "lanterns": 26,
+   "posts": 34,
+   "screens": 132
+  },
+  {
+   "number": 6,
+   "name": "东序",
+   "style": "jade",
+   "position": [
+    82,
+    50,
+    12
+   ],
+   "size": [
+    29,
+    62
+   ],
+   "levels": 1,
+   "lanterns": 18,
+   "posts": 26,
+   "screens": 80
+  },
+  {
+   "number": 7,
+   "name": "西序",
+   "style": "jade",
+   "position": [
+    -81,
+    50,
+    12
+   ],
+   "size": [
+    29,
+    62
+   ],
+   "levels": 1,
+   "lanterns": 18,
+   "posts": 26,
+   "screens": 80
+  },
+  {
+   "number": 8,
+   "name": "琼华宫",
+   "style": "gold",
+   "position": [
+    0,
+    88,
+    -107
+   ],
+   "size": [
+    122,
+    52
+   ],
+   "levels": 2,
+   "lanterns": 74,
+   "posts": 98,
+   "screens": 360
+  },
+  {
+   "number": 9,
+   "name": "司辰阁",
+   "style": "jade",
+   "position": [
+    -80,
+    82,
+    -81
+   ],
+   "size": [
+    29,
+    29
+   ],
+   "levels": 1,
+   "lanterns": 10,
+   "posts": 18,
+   "screens": 38
+  },
+  {
+   "number": 10,
+   "name": "司命阁",
+   "style": "jade",
+   "position": [
+    80,
+    82,
+    -81
+   ],
+   "size": [
+    29,
+    29
+   ],
+   "levels": 1,
+   "lanterns": 10,
+   "posts": 18,
+   "screens": 38
+  },
+  {
+   "number": 11,
+   "name": "天枢阁",
+   "style": "tower",
+   "position": [
+    0,
+    106,
+    -183
+   ],
+   "size": [
+    39,
+    39
+   ],
+   "levels": 3,
+   "lanterns": 14,
+   "posts": 26,
+   "screens": 50
+  },
+  {
+   "number": 12,
+   "name": "听泉榭",
+   "style": "jade",
+   "position": [
+    -163,
+    17,
+    106
+   ],
+   "size": [
+    49,
+    22
+   ],
+   "levels": 1,
+   "lanterns": 12,
+   "posts": 20,
+   "screens": 60
+  },
+  {
+   "number": 13,
+   "name": "漱玉亭",
+   "style": "open",
+   "position": [
+    -263,
+    22,
+    10
+   ],
+   "size": [
+    22,
+    22
+   ],
+   "levels": 1,
+   "lanterns": 4,
+   "posts": 8,
+   "screens": 20
+  },
+  {
+   "number": 14,
+   "name": "芙蓉馆",
+   "style": "jade",
+   "position": [
+    173,
+    17,
+    149
+   ],
+   "size": [
+    56,
+    26
+   ],
+   "levels": 1,
+   "lanterns": 12,
+   "posts": 22,
+   "screens": 74
+  },
+  {
+   "number": 15,
+   "name": "绣云楼",
+   "style": "tower",
+   "position": [
+    297,
+    22,
+    79
+   ],
+   "size": [
+    36,
+    36
+   ],
+   "levels": 3,
+   "lanterns": 10,
+   "posts": 22,
+   "screens": 32
+  },
+  {
+   "number": 16,
+   "name": "镜心亭",
+   "style": "open",
+   "position": [
+    186,
+    19,
+    52
+   ],
+   "size": [
+    26,
+    26
+   ],
+   "levels": 1,
+   "lanterns": 4,
+   "posts": 8,
+   "screens": 20
+  },
+  {
+   "number": 17,
+   "name": "引仙台",
+   "style": "open",
+   "position": [
+    -171,
+    146,
+    -91
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "levels": 1,
+   "lanterns": 4,
+   "posts": 8,
+   "screens": 28
+  },
+  {
+   "number": 18,
+   "name": "望舒台",
+   "style": "open",
+   "position": [
+    186,
+    157,
+    -223
+   ],
+   "size": [
+    29,
+    29
+   ],
+   "levels": 1,
+   "lanterns": 4,
+   "posts": 8,
+   "screens": 20
+  },
+  {
+   "number": 19,
+   "name": "栖霞寝堂",
+   "style": "home",
+   "position": [
+    207,
+    70,
+    -151
+   ],
+   "size": [
+    56,
+    29
+   ],
+   "levels": 1,
+   "lanterns": 14,
+   "posts": 22,
+   "screens": 80,
+   "interior": [
+    -19,
+    19,
+    -6,
+    5
+   ]
+  },
+  {
+   "number": 20,
+   "name": "松窗书斋",
+   "style": "home",
+   "position": [
+    147,
+    70,
+    -128
+   ],
+   "size": [
+    29,
+    39
+   ],
+   "levels": 1,
+   "lanterns": 10,
+   "posts": 20,
+   "screens": 54,
+   "interior": [
+    -5,
+    5,
+    -10,
+    10
+   ]
+  },
+  {
+   "number": 21,
+   "name": "引泉浴室",
+   "style": "home",
+   "position": [
+    269,
+    70,
+    -134
+   ],
+   "size": [
+    32,
+    26
+   ],
+   "levels": 1,
+   "lanterns": 8,
+   "posts": 18,
+   "screens": 36,
+   "interior": [
+    -7,
+    7,
+    -4,
+    3
+   ]
+  },
+  {
+   "number": 22,
+   "name": "小膳堂",
+   "style": "home",
+   "position": [
+    153,
+    63,
+    -73
+   ],
+   "size": [
+    32,
+    22
+   ],
+   "levels": 1,
+   "lanterns": 8,
+   "posts": 16,
+   "screens": 36,
+   "interior": [
+    -6,
+    6,
+    -2,
+    2
+   ]
+  },
+  {
+   "number": 23,
+   "name": "临池茶榭",
+   "style": "open",
+   "position": [
+    222,
+    63,
+    -61
+   ],
+   "size": [
+    32,
+    22
+   ],
+   "levels": 1,
+   "lanterns": 4,
+   "posts": 8,
+   "screens": 20,
+   "interior": [
+    -5,
+    5,
+    -3,
+    3
+   ]
+  },
+  {
+   "number": 24,
+   "name": "药圃暖房",
+   "style": "home",
+   "position": [
+    283,
+    63,
+    -64
+   ],
+   "size": [
+    32,
+    22
+   ],
+   "levels": 1,
+   "lanterns": 8,
+   "posts": 16,
+   "screens": 36,
+   "interior": [
+    -5,
+    5,
+    -3,
+    2
+   ]
+  },
+  {
+   "number": 25,
+   "name": "听瀑楼",
+   "style": "jade",
+   "position": [
+    -287,
+    76,
+    -98
+   ],
+   "size": [
+    36,
+    32
+   ],
+   "levels": 2,
+   "lanterns": 20,
+   "posts": 38,
+   "screens": 92
+  },
+  {
+   "number": 26,
+   "name": "渡云亭",
+   "style": "open",
+   "position": [
+    -161,
+    50,
+    -11
+   ],
+   "size": [
+    26,
+    26
+   ],
+   "levels": 1,
+   "lanterns": 4,
+   "posts": 8,
+   "screens": 20
+  },
+  {
+   "number": 27,
+   "name": "归舟坞",
+   "style": "home",
+   "position": [
+    -323,
+    16,
+    149
+   ],
+   "size": [
+    42,
+    22
+   ],
+   "levels": 1,
+   "lanterns": 12,
+   "posts": 20,
+   "screens": 46
+  },
+  {
+   "number": 28,
+   "name": "山月台",
+   "style": "open",
+   "position": [
+    346,
+    37,
+    2
+   ],
+   "size": [
+    22,
+    22
+   ],
+   "levels": 1,
+   "lanterns": 4,
+   "posts": 8,
+   "screens": 20
+  },
+  {
+   "number": 29,
+   "name": "听松琴室",
+   "style": "home",
+   "position": [
+    196,
+    50,
+    -14
+   ],
+   "size": [
+    36,
+    22
+   ],
+   "levels": 1,
+   "lanterns": 8,
+   "posts": 16,
+   "screens": 46,
+   "interior": [
+    -8,
+    8,
+    -3,
+    2
+   ]
+  },
+  {
+   "number": 30,
+   "name": "万卷楼",
+   "style": "library",
+   "position": [
+    322,
+    86,
+    -143
+   ],
+   "size": [
+    36,
+    29
+   ],
+   "levels": 2,
+   "lanterns": 18,
+   "posts": 38,
+   "screens": 84,
+   "interior": [
+    -9,
+    9,
+    -6,
+    5
+   ]
+  },
+  {
+   "number": 31,
+   "name": "观澜轩",
+   "style": "jade",
+   "position": [
+    -127,
+    66,
+    -53
+   ],
+   "size": [
+    32,
+    22
+   ],
+   "levels": 1,
+   "lanterns": 8,
+   "posts": 16,
+   "screens": 36
+  },
+  {
+   "number": 32,
+   "name": "含章轩",
+   "style": "jade",
+   "position": [
+    120,
+    66,
+    -53
+   ],
+   "size": [
+    26,
+    22
+   ],
+   "levels": 1,
+   "lanterns": 8,
+   "posts": 16,
+   "screens": 24
+  },
+  {
+   "number": 33,
+   "name": "石室",
+   "style": "cave",
+   "position": [
+    -250,
+    32,
+    -73
+   ],
+   "size": [
+    19,
+    19
+   ],
+   "levels": 1,
+   "lanterns": 0,
+   "posts": 0,
+   "screens": 0
+  },
+  {
+   "number": 34,
+   "name": "栖云别殿",
+   "style": "jade",
+   "position": [
+    349,
+    166,
+    -220
+   ],
+   "size": [
+    59,
+    29
+   ],
+   "levels": 1,
+   "lanterns": 10,
+   "posts": 20,
+   "screens": 48,
+   "interior": [
+    -19,
+    19,
+    -5,
+    5
+   ]
+  },
+  {
+   "number": 35,
+   "name": "晚晴书屋",
+   "style": "home",
+   "position": [
+    316,
+    166,
+    -191
+   ],
+   "size": [
+    22,
+    32
+   ],
+   "levels": 1,
+   "lanterns": 8,
+   "posts": 16,
+   "screens": 38,
+   "interior": [
+    -2,
+    2,
+    -6,
+    6
+   ]
+  },
+  {
+   "number": 36,
+   "name": "听雨轩",
+   "style": "home",
+   "position": [
+    382,
+    166,
+    -191
+   ],
+   "size": [
+    22,
+    32
+   ],
+   "levels": 1,
+   "lanterns": 8,
+   "posts": 16,
+   "screens": 38,
+   "interior": [
+    -2,
+    2,
+    -6,
+    6
+   ]
+  },
+  {
+   "number": 37,
+   "name": "抱月榭",
+   "style": "open",
+   "position": [
+    349,
+    156,
+    -167
+   ],
+   "size": [
+    32,
+    22
+   ],
+   "levels": 1,
+   "lanterns": 4,
+   "posts": 8,
+   "screens": 20
+  },
+  {
+   "number": 38,
+   "name": "玉岫塔",
+   "style": "tower",
+   "position": [
+    -307,
+    156,
+    -237
+   ],
+   "size": [
+    49,
+    49
+   ],
+   "levels": 7,
+   "lanterns": 0,
+   "posts": 0,
+   "screens": 0
+  },
+  {
+   "number": 39,
+   "name": "流觞堂",
+   "style": "home",
+   "position": [
+    -304,
+    113,
+    -188
+   ],
+   "size": [
+    42,
+    26
+   ],
+   "levels": 1,
+   "lanterns": 10,
+   "posts": 22,
+   "screens": 48
+  },
+  {
+   "number": 40,
+   "name": "观瀑台",
+   "style": "open",
+   "position": [
+    -248,
+    117,
+    -183
+   ],
+   "size": [
+    22,
+    22
+   ],
+   "levels": 1,
+   "lanterns": 4,
+   "posts": 8,
+   "screens": 20
+  },
+  {
+   "number": 41,
+   "name": "隐真龛",
+   "style": "jade",
+   "position": [
+    -364,
+    127,
+    -160
+   ],
+   "size": [
+    26,
+    22
+   ],
+   "levels": 1,
+   "lanterns": 8,
+   "posts": 16,
+   "screens": 26
+  },
+  {
+   "number": 42,
+   "name": "披霞亭",
+   "style": "open",
+   "position": [
+    -71,
+    157,
+    -244
+   ],
+   "size": [
+    29,
+    29
+   ],
+   "levels": 1,
+   "lanterns": 4,
+   "posts": 8,
+   "screens": 20
+  },
+  {
+   "number": 43,
+   "name": "留云斋",
+   "style": "home",
+   "position": [
+    93,
+    143,
+    -245
+   ],
+   "size": [
+    39,
+    22
+   ],
+   "levels": 1,
+   "lanterns": 8,
+   "posts": 16,
+   "screens": 48
+  },
+  {
+   "number": 44,
+   "name": "倚翠楼",
+   "style": "jade",
+   "position": [
+    280,
+    117,
+    -171
+   ],
+   "size": [
+    29,
+    22
+   ],
+   "levels": 2,
+   "lanterns": 15,
+   "posts": 30,
+   "screens": 52
+  }
+ ],
+ "roofs": [
+  [
+   0,
+   176,
+   33,
+   31,
+   14,
+   9,
+   true
+  ],
+  [
+   0,
+   82,
+   64,
+   41,
+   16,
+   11,
+   true
+  ],
+  [
+   0,
+   -3,
+   84,
+   48,
+   21,
+   14,
+   true
+  ],
+  [
+   0,
+   -107,
+   131,
+   58,
+   26,
+   16,
+   true
+  ]
+ ]
+}

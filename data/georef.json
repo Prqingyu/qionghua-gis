@@ -1,0 +1,10 @@
+{
+  "title": "琼华宫 · 瀛台（ImperialGarden / Qionghua29）",
+  "latitude_deg": 39.9163,
+  "longitude_deg": 116.3972,
+  "height_m": 0.0,
+  "anchor_note": "虚拟锚点：仅用于把本地场景摆到 WGS84 地球上（北京中轴线附近），并非该园林的真实地理位置。可用 make_tileset.py --lat --lon 重建到任意位置。",
+  "datum": "WGS84",
+  "nominal_meters_per_block": 1.0,
+  "note": "工程交接文档曾以 2 格/米作视觉比例试验；本交付按 1 方块 = 1 名义米摆放，场景为原创虚构园林，不具实测地理坐标。"
+}

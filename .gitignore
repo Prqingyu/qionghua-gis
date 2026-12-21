@@ -1,0 +1,17 @@
+# Texture-bearing results and private complete package (not committed publicly)
+/tiles/
+/data/atlas.png
+/data/compiled_quads.pkl
+/arcgis/atlas.png
+/arcgis/*.gdb/
+/arcgis/layers/
+/arcgis/_work_zones/
+/arcgis/zones_work/
+/arcgis/test/
+# local dependencies / caches
+/node_modules/
+/__pycache__/
+*.pyc
+/.venv/
+/.pytest_cache/
+/node_modules/
