@@ -2,7 +2,9 @@
 
 把原创皇家园林设计 **ImperialGarden / Qionghua29**（Minecraft Java 1.21.4，912 × 912 × 260 格、3,863 万个非空气方块、254 种方块状态）按 1:1 原始体素分辨率转换为 **OGC 3D Tiles 1.1** 与 **ArcScene 10.8 MultiPatch** 的开源工具链、查看器与文档。
 
-设计与体素模型 **© 2026 Prqingyu**。贴图来自本机 Minecraft Java 1.21.4 客户端，版权属于 Mojang/Microsoft，**不在本公开仓库内**；完整成品（225 片 GLB、Cesium 图集、ArcScene 文件地理数据库）在私有仓库 [`Prqingyu/qionghua-gis-full`](https://github.com/Prqingyu/qionghua-gis-full)，仅维护者可见。本仓库可以用自己的 Minecraft 客户端与体素源数据重建全部成品。
+**在线地图：<https://prqingyu.github.io/qionghua-gis/>**（GitHub Pages）。需要支持 WebGL2 的桌面 Edge / Chrome；首次加载要把约 484 MiB 的场景资源下载到浏览器缓存，之后会快一些。页面提供 44 处建筑索引、点选飞行、场景标牌与米制参考网格。
+
+设计与体素模型 **© 2026 Prqingyu**。`main` 分支放工具链、查看器、文档与无贴图导出；在线地图所需的运行资产在公开仓库的 **`gh-pages` 分支**（`viewer/`、`tileset.json`、225 片 GLB、`data/atlas.png`、`data/world_meta.json`、`data/georef.json`），由 GitHub Pages 直接提供。贴图来自本机 Minecraft Java 1.21.4 客户端，版权属于 Mojang/Microsoft；完整 ArcScene 文件地理数据库等仍只保存在私有仓库 [`Prqingyu/qionghua-gis-full`](https://github.com/Prqingyu/qionghua-gis-full)。用自己的 Minecraft 客户端与体素源数据，可以从 `main` 重建全部成品。
 
 ![总览](reports/shots/overview.png)
 
@@ -20,8 +22,11 @@
 | [`arcgis/`](arcgis) | [`README.md`](arcgis/README.md) ArcScene 10.8 加载说明与渲染修复记录；`zones_guide.png`（5×5 分区索引）、`zones_index.csv`、`zones_check.json`（ArcPy 校验记录）、`atlas.json`（1024 图集布局参数） |
 | [`tools/`](tools) | `serve.mjs` 零依赖本地静态服务器；`shot.mjs` / `explore.mjs` / `bench.mjs` 无头 Edge 自动化截图与基准（需要 `npm install` 和 `playwright-core`） |
 | [`package.json`](package.json) | CesiumJS 1.148.1 与 `playwright-core` 依赖声明（浏览器查看器实际使用 `viewer/vendor/cesium`，无需再联网） |
+| `gh-pages` 分支 | GitHub Pages 在线站点：`index.html`（跳转到查看器）、`viewer/`、`tileset.json`、225 片 GLB、`data/atlas.png`、`data/world_meta.json`、`data/georef.json`；约 484 MiB |
 
 **不包含**：`tiles/*.glb`、`data/atlas.png`、`arcgis/atlas.png`、`arcgis/*.gdb`、`data/compiled_quads.pkl`，以及任何 Minecraft 客户端资源。公开仓库里的 `start-viewer.cmd` 和 `viewer/index.html` 在重建出 `tileset.json`、`tiles/`、`data/atlas.png` 之前无法显示完整场景，这是有意为之。`.lyr` 也不再提供：ArcMap/ArcPy 生成的 `.lyr` 只带 2D 符号，不能正确显示 ArcScene 内嵌贴图，请在 ArcScene 里用 Add Data 直接添加 GDB 要素类。
+
+上面“不包含”指 **`main` 分支**；为了在线地图可直接运行，Cesium 运行所需的 225 片 GLB、`data/atlas.png` 与查看器静态文件已经部署在公开仓库的 **`gh-pages` 分支**，所以它们也能通过 GitHub Pages 的 URL 获取。ArcScene 的 `.gdb`、`.lyr`、`arcgis/atlas.png` 与重建中间件仍不在公开仓库。
 
 ## 实测结果（来自私有完整包）
 
