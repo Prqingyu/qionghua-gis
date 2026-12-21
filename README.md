@@ -1,4 +1,4 @@
-﻿# 琼华宫 · 体素三维 GIS（Qionghua GIS）
+# 琼华宫 · 体素三维 GIS（Qionghua GIS）
 
 把原创皇家园林设计 **ImperialGarden / Qionghua29**（Minecraft Java 1.21.4，912 × 912 × 260 格、3,863 万个非空气方块、254 种方块状态）按 1:1 原始体素分辨率转换为 **OGC 3D Tiles 1.1** 与 **ArcScene 10.8 MultiPatch** 的开源工具链、查看器与文档。
 
@@ -16,12 +16,12 @@
 | [`viewer/`](viewer) | 深色像素方块风 CesiumJS 1.148.1 查看器（本地离线 Cesium 资源，含 LICENSE）；底部 44 处建筑索引可点选飞行、场景标牌、100 m 参考网格 |
 | [`data/`](data) | 不含贴图的元数据：调色板/建筑表 `world_meta.json`、虚拟锚点 `georef.json`、图集 UV 索引 `atlas_index.json`、构建实测 `build_stats.json` |
 | [`exports/`](exports) | 无贴图矢量数据：`qionghua_buildings.geojson`（44 处建筑，WGS84 点要素）、`qionghua_palette.csv`（255 条调色板、状态类别、计数） |
-| [`reports/`](reports) | [`实测报告.md`](reports/实测报告.md)、`bench.log` 与四张查看器实拍截图 |
-| [`arcgis/`](arcgis) | [`README.md`](arcgis/README.md) ArcScene 10.8 加载说明；`zones_guide.png`（5×5 分区索引）、`zones_index.csv`、`zones_check.json`（ArcPy 校验记录） |
+| [`reports/`](reports) | [`实测报告.md`](reports/实测报告.md)、`arcgis_validate.log`、`bench.log` 与查看器/ArcScene 引擎实拍截图（含修复前后对照） |
+| [`arcgis/`](arcgis) | [`README.md`](arcgis/README.md) ArcScene 10.8 加载说明与渲染修复记录；`zones_guide.png`（5×5 分区索引）、`zones_index.csv`、`zones_check.json`（ArcPy 校验记录）、`atlas.json`（1024 图集布局参数） |
 | [`tools/`](tools) | `serve.mjs` 零依赖本地静态服务器；`shot.mjs` / `explore.mjs` / `bench.mjs` 无头 Edge 自动化截图与基准（需要 `npm install` 和 `playwright-core`） |
 | [`package.json`](package.json) | CesiumJS 1.148.1 与 `playwright-core` 依赖声明（浏览器查看器实际使用 `viewer/vendor/cesium`，无需再联网） |
 
-**不包含**：`tiles/*.glb`、`data/atlas.png`、`arcgis/atlas.png`、`arcgis/*.gdb`、`arcgis/layers/*.lyr`、`data/compiled_quads.pkl`，以及任何 Minecraft 客户端资源。公开仓库里的 `start-viewer.cmd` 和 `viewer/index.html` 在重建出 `tileset.json`、`tiles/`、`data/atlas.png` 之前无法显示完整场景，这是有意为之。
+**不包含**：`tiles/*.glb`、`data/atlas.png`、`arcgis/atlas.png`、`arcgis/*.gdb`、`data/compiled_quads.pkl`，以及任何 Minecraft 客户端资源。公开仓库里的 `start-viewer.cmd` 和 `viewer/index.html` 在重建出 `tileset.json`、`tiles/`、`data/atlas.png` 之前无法显示完整场景，这是有意为之。`.lyr` 也不再提供：ArcMap/ArcPy 生成的 `.lyr` 只带 2D 符号，不能正确显示 ArcScene 内嵌贴图，请在 ArcScene 里用 Add Data 直接添加 GDB 要素类。
 
 ## 实测结果（来自私有完整包）
 
@@ -38,7 +38,8 @@
 | 顶点格式 | 24 B/顶点：位置 float32×3、UV float32×2、顶点色 uint8×4；uint32 索引；`KHR_materials_unlit` |
 | 浏览器运行内存（Cesium 统计） | 516.1 MB（几何 493.8 MB + 贴图 22.4 MB），225 片全部加载 |
 | CesiumJS 实测 | Edge 159 无头，ANGLE D3D11，RTX 5080 Laptop 16 GB：1600×1000 **188.8 fps**（载入 4.0 s）；2560×1600 **189.7 fps**（2.95 s 热缓存） |
-| ArcScene 10.8 兼容包 | `Qionghua_ArcScene10.8.gdb`：25 个 MultiPatch 要素类（5 × 5 分区，每区 192 × 192 格），25 个要素，共 8,686,916 三角，约 439.4 MB（419.0 MiB）；EPSG:32650 |
+| ArcScene 10.8 兼容包 | `Qionghua_ArcScene10.8.gdb`：25 个 MultiPatch 要素类（5 × 5 分区，每区 192 × 192 格），25 个要素，共 8,686,916 三角，437.0 MB（416.8 MiB）、140 个文件；EPSG:32650；1024 × 1024 不透明图集（4 MiB） |
+| ArcScene 实际渲染校验 | 用 ArcGIS Desktop 10.8 自带 `SceneControl` 默认图层属性渲染最终库：`zone01_01`（657,034 三角）与 `zone01_02` 均完整显示；样片 `t00_14` 的石/苔/水颜色与图集对应。截图见 `reports/shots/arcscene_embedded_zone01_01.png`、`arcscene_embedded_zone01_02.png` 及修复前 `arcscene_embedded_zone01_01_before_fix.png` |
 
 体素类别：不透明整方块 36,404,047（94.22%）；水 1,112,561；树叶 968,971；异形/薄型方块 109,327（0.28%）；染色玻璃 35,403；小装饰 5,726。若把每个非空气方块各自当立方体导出是 4.64 亿三角；剔除遮挡面后实际 869 万三角，约为 1/53。
 
@@ -51,7 +52,7 @@
 - 输出是可见外壳/外观网格，不是水密实体：实心内部面、数组外侧切面与底面已剔除；体积/挖填方等分析请回退到体素数组。
 - 树叶按外表面剔除（叶片之间不画内面）；水是静态半透明材质、顶面高 0.875 格；全局用 `KHR_materials_unlit` + 方向明暗/染色烘进顶点色，没有 AO、阴影、发光泛光或动画贴图；不含游戏实体和方块实体 NBT。
 - 转换范围是 912 × 912 的设计数组（等价 57 × 57 个满区块）。存档 `Qionghua29` 的 58 × 58 = 3,364 个区块记录中，外围半填充边缘区块里安装脚本补的约 8 格宽平地底层不在模型内；`site29.npy` 是安装到存档时的快照，若之后在游戏里手改方块需从存档重新导出。
-- `arcgis/atlas.png` 是 ArcScene 专用变体：把叶片/草/蕨的染色烘进贴图、把树叶透明孔填实以便旧版 MultiPatch 显示；ArcScene 包没有 Cesium 版的逐面明暗，水为单色材质。差异详见 [`arcgis/README.md`](arcgis/README.md)。
+- `arcgis/atlas.png` 是 ArcScene 专用 1024 × 1024 全不透明 RGBA 变体：129 张贴图重排到 12 列 × 80 px 格（64 px 贴图 + 8 px 复制边，4 MiB，低于默认 16 MiB 纹理内存上限），染色烘进 RGB，透明像素用最近不透明色填充，槽位 129 是青绿水纹。ArcScene 包没有 Cesium 版的逐面明暗，玻璃与薄片植物变成不透明；这些是为让旧版 MultiPatch 在默认设置下正确显示所做的取舍，差异详见 [`arcgis/README.md`](arcgis/README.md)。
 
 ## 从公开仓库重建
 

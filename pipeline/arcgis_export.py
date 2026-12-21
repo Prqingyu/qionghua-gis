@@ -125,8 +125,13 @@ def write_dae(layers, dae_path, atlas_name="atlas.png", include_colors=False, ti
     ArcScene. Water therefore samples a teal tile at slot 129 of arcgis/atlas.png.
     """
     active = [n for n in LAYERS if layers.get(n) is not None and layers[n]["nquad"] > 0]
-    # Water tile UV rectangle inside the ArcScene atlas (see build_arcgis_atlas.py).
-    wt = (160 / 2048.0, 1056 / 2048.0, 224 / 2048.0, 1120 / 2048.0)
+    # Repacked 1024x1024 ArcScene atlas (see build_arcgis_atlas.py): 12 cols, 80 px cells,
+    # 64 px inner tiles, 8 px gutters. Water is at slot 129 -> col 9,row 10 (x0=728,y0=808).
+    # Original Cesium UVs use the 2048 atlas: 16 cols, 128 px cells, 64 px sprites at +32.
+    ASZ = 1024.0; AC = 12; ACELL = 80.0; APAD = 8.0; ATILE = 64.0
+    # ArcGIS 10.8 Import3DFiles (Y_IS_UP) stores V as (1 - DAE V) and ArcScene samples the stored
+    # V top-down. So write V pre-flipped: stored V then equals the top-down atlas coordinate.
+    wt = (728 / 1024.0, 1.0 - 808 / 1024.0, 792 / 1024.0, 1.0 - 872 / 1024.0)
     verts = []; uvs = []; norms = []; groups = []
     vbase = 0
     for name in active:
@@ -143,7 +148,18 @@ def write_dae(layers, dae_path, atlas_name="atlas.png", include_colors=False, ti
             uvq = L["pos"].shape[0] // 4
             uvs.append(np.broadcast_to(pat[None, :, :], (uvq, 4, 2)).reshape(-1, 2))
         else:
-            uvs.append(L["uv"].astype(np.float32))
+            # remap original 2048 layout UVs into the repacked 1024 atlas, same slot index k
+            uv = L["uv"].astype(np.float64)
+            u = uv[:, 0]; v = uv[:, 1]
+            oc = np.clip((u * 16.0).astype(np.int32), 0, 15)
+            orow = np.clip((v * 16.0).astype(np.int32), 0, 8)
+            k = orow * 16 + oc
+            tx = np.clip((u * 2048.0 - (oc * 128.0 + 32.0)) / 64.0, 0.0, 1.0)
+            ty = np.clip((v * 2048.0 - (orow * 128.0 + 32.0)) / 64.0, 0.0, 1.0)
+            nc = k % AC; nr = k // AC
+            nu = (nc * ACELL + APAD + tx * ATILE) / ASZ
+            nv = 1.0 - (nr * ACELL + APAD + ty * ATILE) / ASZ
+            uvs.append(np.stack([nu, nv], axis=1).astype(np.float32))
         ns = L["nor"].astype(np.float32)
         nn = np.empty_like(ns); nn[:, 0] = ns[:, 0]; nn[:, 1] = ns[:, 2]; nn[:, 2] = -ns[:, 1]
         norms.append(nn)
@@ -194,7 +210,7 @@ def write_dae(layers, dae_path, atlas_name="atlas.png", include_colors=False, ti
     a('<scene><instance_visual_scene url="#Scene"/></scene>')
     a('</COLLADA>')
     Path(dae_path).write_text("".join(parts), encoding="utf8")
-    return {"vertices": int(nv), "tris": int(nt), "groups": {n: int(len(g[1])) for n, g in groups}}
+    return {"vertices": int(nv), "tris": int(nt), "groups": {n: int(g.shape[0]) for n, g in groups}}
 
 
 def main():

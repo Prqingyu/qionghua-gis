@@ -1,14 +1,19 @@
 {
  "atlas_size": [
-  2048,
-  2048
+  1024,
+  1024
  ],
+ "columns": 12,
+ "cell_px": 80,
+ "tile_px": 64,
+ "gutter_px": 8,
  "water_tile_slot": 129,
  "water_uv": [
-  0.078125,
-  0.515625,
-  0.109375,
-  0.546875
+  0.7109375,
+  0.7890625,
+  0.7734375,
+  0.8515625
  ],
- "note": "ArcScene atlas: tinted leaves/grass, leaf cutout holes filled, water tile added at slot 129"
+ "original_slots": 129,
+ "note": "ArcScene 10.8 atlas <= default 16 MiB texture-memory limit: repacked 1024x1024 opaque RGBA, 129 tiles + water tile at slot 129 (col 9,row 10), tint baked, cut-out pixels filled"
 }

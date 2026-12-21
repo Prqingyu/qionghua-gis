@@ -1,12 +1,6 @@
 {
  "zones": [
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone00_00.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone00_00", 
    "extent": {
     "zmax": 165.0, 
     "ymax": 4400912.0, 
@@ -14,15 +8,13 @@
     "xmax": 500192.0, 
     "xmin": 500000.0, 
     "ymin": 4400720.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone00_00", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone00_01.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone00_01", 
    "extent": {
     "zmax": 181.0, 
     "ymax": 4400912.0, 
@@ -30,15 +22,13 @@
     "xmax": 500384.0, 
     "xmin": 500192.0, 
     "ymin": 4400720.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone00_01", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone00_02.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone00_02", 
    "extent": {
     "zmax": 168.0, 
     "ymax": 4400912.0, 
@@ -46,15 +36,13 @@
     "xmax": 500576.0, 
     "xmin": 500384.0, 
     "ymin": 4400720.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone00_02", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone00_03.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone00_03", 
    "extent": {
     "zmax": 145.0, 
     "ymax": 4400912.0, 
@@ -62,15 +50,13 @@
     "xmax": 500768.0, 
     "xmin": 500576.0, 
     "ymin": 4400720.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone00_03", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone00_04.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone00_04", 
    "extent": {
     "zmax": 131.0, 
     "ymax": 4400912.0, 
@@ -78,15 +64,13 @@
     "xmax": 500912.0, 
     "xmin": 500768.0, 
     "ymin": 4400720.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone00_04", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone01_00.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone01_00", 
    "extent": {
     "zmax": 255.0, 
     "ymax": 4400720.0, 
@@ -94,15 +78,13 @@
     "xmax": 500192.0, 
     "xmin": 500000.0, 
     "ymin": 4400528.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone01_00", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone01_01.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone01_01", 
    "extent": {
     "zmax": 208.0, 
     "ymax": 4400720.0, 
@@ -110,15 +92,13 @@
     "xmax": 500384.0, 
     "xmin": 500192.0, 
     "ymin": 4400528.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone01_01", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone01_02.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone01_02", 
    "extent": {
     "zmax": 187.5, 
     "ymax": 4400720.0, 
@@ -126,15 +106,13 @@
     "xmax": 500576.0, 
     "xmin": 500384.0, 
     "ymin": 4400528.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone01_02", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone01_03.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone01_03", 
    "extent": {
     "zmax": 188.5, 
     "ymax": 4400720.0, 
@@ -142,15 +120,13 @@
     "xmax": 500768.0, 
     "xmin": 500576.0, 
     "ymin": 4400528.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone01_03", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone01_04.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone01_04", 
    "extent": {
     "zmax": 190.5, 
     "ymax": 4400720.0, 
@@ -158,15 +134,13 @@
     "xmax": 500912.0, 
     "xmin": 500768.0, 
     "ymin": 4400528.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone01_04", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone02_00.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone02_00", 
    "extent": {
     "zmax": 95.0, 
     "ymax": 4400528.0, 
@@ -174,15 +148,13 @@
     "xmax": 500192.0, 
     "xmin": 500000.0, 
     "ymin": 4400336.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone02_00", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone02_01.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone02_01", 
    "extent": {
     "zmax": 151.0, 
     "ymax": 4400528.0, 
@@ -190,15 +162,13 @@
     "xmax": 500384.0, 
     "xmin": 500192.0, 
     "ymin": 4400336.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone02_01", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone02_02.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone02_02", 
    "extent": {
     "zmax": 112.0, 
     "ymax": 4400528.0, 
@@ -206,15 +176,13 @@
     "xmax": 500576.0, 
     "xmin": 500384.0, 
     "ymin": 4400336.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone02_02", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone02_03.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone02_03", 
    "extent": {
     "zmax": 95.0, 
     "ymax": 4400528.0, 
@@ -222,15 +190,13 @@
     "xmax": 500768.0, 
     "xmin": 500576.0, 
     "ymin": 4400336.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone02_03", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone02_04.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone02_04", 
    "extent": {
     "zmax": 121.0, 
     "ymax": 4400528.0, 
@@ -238,15 +204,13 @@
     "xmax": 500912.0, 
     "xmin": 500768.0, 
     "ymin": 4400336.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone02_04", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone03_00.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone03_00", 
    "extent": {
     "zmax": 55.0, 
     "ymax": 4400336.0, 
@@ -254,15 +218,13 @@
     "xmax": 500192.0, 
     "xmin": 500000.0, 
     "ymin": 4400144.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone03_00", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone03_01.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone03_01", 
    "extent": {
     "zmax": 43.0, 
     "ymax": 4400336.0, 
@@ -270,15 +232,13 @@
     "xmax": 500384.0, 
     "xmin": 500192.0, 
     "ymin": 4400144.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone03_01", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone03_02.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone03_02", 
    "extent": {
     "zmax": 51.0, 
     "ymax": 4400336.0, 
@@ -286,15 +246,13 @@
     "xmax": 500576.0, 
     "xmin": 500384.0, 
     "ymin": 4400144.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone03_02", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone03_03.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone03_03", 
    "extent": {
     "zmax": 48.0, 
     "ymax": 4400336.0, 
@@ -302,15 +260,13 @@
     "xmax": 500768.0, 
     "xmin": 500576.0, 
     "ymin": 4400144.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone03_03", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone03_04.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone03_04", 
    "extent": {
     "zmax": 59.0, 
     "ymax": 4400336.0, 
@@ -318,15 +274,13 @@
     "xmax": 500912.0, 
     "xmin": 500768.0, 
     "ymin": 4400144.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone03_04", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone04_00.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone04_00", 
    "extent": {
     "zmax": 14.0, 
     "ymax": 4400144.0, 
@@ -334,15 +288,13 @@
     "xmax": 500192.0, 
     "xmin": 500000.0, 
     "ymin": 4400000.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone04_00", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone04_01.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone04_01", 
    "extent": {
     "zmax": 12.0, 
     "ymax": 4400144.0, 
@@ -350,15 +302,13 @@
     "xmax": 500384.0, 
     "xmin": 500192.0, 
     "ymin": 4400000.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone04_01", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone04_02.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone04_02", 
    "extent": {
     "zmax": 19.0, 
     "ymax": 4400144.0, 
@@ -366,15 +316,13 @@
     "xmax": 500576.0, 
     "xmin": 500384.0, 
     "ymin": 4400000.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone04_02", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone04_03.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone04_03", 
    "extent": {
     "zmax": 14.0, 
     "ymax": 4400144.0, 
@@ -382,15 +330,13 @@
     "xmax": 500768.0, 
     "xmin": 500576.0, 
     "ymin": 4400000.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone04_03", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }, 
   {
-   "features": 1, 
-   "lyr": "arcgis/layers/zone04_04.lyr", 
-   "sr": "WGS_1984_UTM_Zone_50N", 
-   "shapeType": "MultiPatch", 
-   "lyr_bytes": 6144, 
-   "fc": "zone04_04", 
    "extent": {
     "zmax": 14.0, 
     "ymax": 4400144.0, 
@@ -398,7 +344,11 @@
     "xmax": 500912.0, 
     "xmin": 500768.0, 
     "ymin": 4400000.0
-   }
+   }, 
+   "sr": "WGS_1984_UTM_Zone_50N", 
+   "fc": "zone04_04", 
+   "features": 1, 
+   "shapeType": "MultiPatch"
   }
  ], 
  "gdb": "Qionghua_ArcScene10.8.gdb", 

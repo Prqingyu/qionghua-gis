@@ -1,15 +1,13 @@
 # -*- coding: utf-8 -*-
-# ArcGIS 10.8 Python 2.7: validate all zone multipatches, create .lyr files, write index JSON.
-import arcpy, os, sys, json, time
+# ArcGIS 10.8 Python 2.7: validate all zone multipatches and write the index JSON.
+# Deliberately does NOT create .lyr files: layers saved from ArcMap/ArcPy carry 2D symbology and do
+# not enable ArcScene material textures; always Add Data the feature classes from the GDB.
+import arcpy, os, sys, json
 reload(sys); sys.setdefaultencoding('utf8')
 
 proj = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 gdb_name = sys.argv[1] if len(sys.argv) > 1 else "Qionghua_ArcScene10.8.gdb"
-layers_name = sys.argv[2] if len(sys.argv) > 2 else "layers"
 gdb = os.path.join(proj, "arcgis", gdb_name)
-layers_dir = os.path.join(proj, "arcgis", layers_name)
-work = os.path.join(proj, "arcgis", "_work_zones")
-if not os.path.isdir(layers_dir): os.makedirs(layers_dir)
 arcpy.env.workspace = gdb
 arcpy.env.overwriteOutput = True
 fcs = sorted(arcpy.ListFeatureClasses())
@@ -23,17 +21,8 @@ for fcname in fcs:
         for g, in cur:
             shp = g; break
     e = shp.extent
-    lyr = os.path.join(layers_dir, fcname + ".lyr")
-    try:
-        tmp = fcname + "_tmpLyr"
-        arcpy.MakeFeatureLayer_management(fc, tmp)
-        arcpy.SaveToLayerFile_management(tmp, lyr, "ABSOLUTE")
-        arcpy.Delete_management(tmp)
-    except Exception as ex:
-        print("LYR ERR", fcname, ex)
     out["zones"].append({"fc": fcname, "features": n, "shapeType": unicode(desc.shapeType), "sr": unicode(desc.spatialReference.name),
-        "extent": {"xmin": e.XMin, "ymin": e.YMin, "xmax": e.XMax, "ymax": e.YMax, "zmin": e.ZMin, "zmax": e.ZMax},
-        "lyr": "arcgis/" + layers_name + "/" + fcname + ".lyr", "lyr_bytes": os.path.getsize(lyr) if os.path.exists(lyr) else None})
+        "extent": {"xmin": e.XMin, "ymin": e.YMin, "xmax": e.XMax, "ymax": e.YMax, "zmin": e.ZMin, "zmax": e.ZMax}})
     print("CHECK", fcname, "n=", n, "type=", desc.shapeType, "extent=", (e.XMin, e.YMin, e.XMax, e.YMax, e.ZMin, e.ZMax))
 with open(os.path.join(proj, "arcgis", "zones_check.json"), "w") as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
