@@ -4,14 +4,16 @@ import arcpy, os, sys, json, time
 reload(sys); sys.setdefaultencoding('utf8')
 
 proj = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-gdb = os.path.join(proj, "arcgis", "Qionghua_ArcScene10.8.gdb")
-layers_dir = os.path.join(proj, "arcgis", "layers")
+gdb_name = sys.argv[1] if len(sys.argv) > 1 else "Qionghua_ArcScene10.8.gdb"
+layers_name = sys.argv[2] if len(sys.argv) > 2 else "layers"
+gdb = os.path.join(proj, "arcgis", gdb_name)
+layers_dir = os.path.join(proj, "arcgis", layers_name)
 work = os.path.join(proj, "arcgis", "_work_zones")
 if not os.path.isdir(layers_dir): os.makedirs(layers_dir)
 arcpy.env.workspace = gdb
 arcpy.env.overwriteOutput = True
 fcs = sorted(arcpy.ListFeatureClasses())
-out = {"gdb": "Qionghua_ArcScene10.8.gdb", "spatial_reference": "WGS_1984_UTM_Zone_50N (EPSG:32650, offsets 500000E / 4400000N)", "zones": []}
+out = {"gdb": gdb_name, "spatial_reference": "WGS_1984_UTM_Zone_50N (EPSG:32650, offsets 500000E / 4400000N)", "zones": []}
 for fcname in fcs:
     fc = os.path.join(gdb, fcname)
     n = int(arcpy.GetCount_management(fc).getOutput(0))
@@ -31,7 +33,7 @@ for fcname in fcs:
         print("LYR ERR", fcname, ex)
     out["zones"].append({"fc": fcname, "features": n, "shapeType": unicode(desc.shapeType), "sr": unicode(desc.spatialReference.name),
         "extent": {"xmin": e.XMin, "ymin": e.YMin, "xmax": e.XMax, "ymax": e.YMax, "zmin": e.ZMin, "zmax": e.ZMax},
-        "lyr": "arcgis/layers/" + fcname + ".lyr", "lyr_bytes": os.path.getsize(lyr) if os.path.exists(lyr) else None})
+        "lyr": "arcgis/" + layers_name + "/" + fcname + ".lyr", "lyr_bytes": os.path.getsize(lyr) if os.path.exists(lyr) else None})
     print("CHECK", fcname, "n=", n, "type=", desc.shapeType, "extent=", (e.XMin, e.YMin, e.XMax, e.YMax, e.ZMin, e.ZMax))
 with open(os.path.join(proj, "arcgis", "zones_check.json"), "w") as f:
     json.dump(out, f, ensure_ascii=False, indent=1)

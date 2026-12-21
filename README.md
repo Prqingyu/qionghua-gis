@@ -1,4 +1,4 @@
-# 琼华宫 · 体素三维 GIS（Qionghua GIS）
+﻿# 琼华宫 · 体素三维 GIS（Qionghua GIS）
 
 把原创皇家园林设计 **ImperialGarden / Qionghua29**（Minecraft Java 1.21.4，912 × 912 × 260 格、3,863 万个非空气方块、254 种方块状态）按 1:1 原始体素分辨率转换为 **OGC 3D Tiles 1.1** 与 **ArcScene 10.8 MultiPatch** 的开源工具链、查看器与文档。
 
@@ -38,7 +38,7 @@
 | 顶点格式 | 24 B/顶点：位置 float32×3、UV float32×2、顶点色 uint8×4；uint32 索引；`KHR_materials_unlit` |
 | 浏览器运行内存（Cesium 统计） | 516.1 MB（几何 493.8 MB + 贴图 22.4 MB），225 片全部加载 |
 | CesiumJS 实测 | Edge 159 无头，ANGLE D3D11，RTX 5080 Laptop 16 GB：1600×1000 **188.8 fps**（载入 4.0 s）；2560×1600 **189.7 fps**（2.95 s 热缓存） |
-| ArcScene 10.8 兼容包 | `Qionghua_ArcScene10.8.gdb`：25 个 MultiPatch 要素类（5 × 5 分区，每区 192 × 192 格），25 个要素，共 8,686,916 三角，约 406.5 MB；EPSG:32650 |
+| ArcScene 10.8 兼容包 | `Qionghua_ArcScene10.8.gdb`：25 个 MultiPatch 要素类（5 × 5 分区，每区 192 × 192 格），25 个要素，共 8,686,916 三角，约 439.4 MB（419.0 MiB）；EPSG:32650 |
 
 体素类别：不透明整方块 36,404,047（94.22%）；水 1,112,561；树叶 968,971；异形/薄型方块 109,327（0.28%）；染色玻璃 35,403；小装饰 5,726。若把每个非空气方块各自当立方体导出是 4.64 亿三角；剔除遮挡面后实际 869 万三角，约为 1/53。
 

@@ -59,6 +59,27 @@ for tex, (u0, v0, u1, v1) in idx["textures"].items():
         arr[cy + G - k, cx:cx + 2 * G + T] = arr[cy + G, cx:cx + 2 * G + T]
         arr[cy + G + T - 1 + k, cx:cx + 2 * G + T] = arr[cy + G + T - 1, cx:cx + 2 * G + T]
 
+# --- dedicated water tile at slot 129 (cols=16 -> col 1, row 8), so ALL ArcScene geometry can be
+# one textured material with explicit UVs. ArcGIS 10.8 Import3DFiles otherwise collapses UVs when
+# a model mixes textured and untextured materials. UV rect = (160,1056)-(224,1120) / 2048.
+WTILE = 129
+wcol, wrow = WTILE % 16, WTILE // 16
+wx0, wy0 = wcol * (T + 2 * G) + G, wrow * (T + 2 * G) + G
+yy, xx = np.mgrid[0:T, 0:T].astype(np.float32)
+wave = 0.5 + 0.5 * np.sin(yy * 0.55 + xx * 0.22)
+base = np.array([42.0, 140.0, 140.0], dtype=np.float32)
+hi = np.array([72.0, 178.0, 174.0], dtype=np.float32)
+water = (base[None, None, :] + (hi - base)[None, None, :] * (wave[..., None] * 0.38)).astype(np.uint8)
+wt = np.dstack([water, np.full((T, T), 255, dtype=np.uint8)])
+arr[wy0:wy0 + T, wx0:wx0 + T] = wt
+for k in range(1, G + 1):
+    arr[wy0:wy0 + T, wx0 - k] = arr[wy0:wy0 + T, wx0]
+    arr[wy0:wy0 + T, wx0 + T - 1 + k] = arr[wy0:wy0 + T, wx0 + T - 1]
+    arr[wy0 - k, wx0 - G:wx0 + T + G] = arr[wy0, wx0 - G:wx0 + T + G]
+    arr[wy0 + T - 1 + k, wx0 - G:wx0 + T + G] = arr[wy0 + T - 1, wx0 - G:wx0 + T + G]
+water_uv = [wx0 / W, wy0 / H, (wx0 + T) / W, (wy0 + T) / H]
+(OUT / "atlas.json").write_text(json.dumps({"atlas_size": [W, H], "water_tile_slot": WTILE, "water_uv": water_uv, "note": "ArcScene atlas: tinted leaves/grass, leaf cutout holes filled, water tile added at slot 129"}, indent=1), encoding="utf8")
+
 out = OUT / "atlas.png"
 Image.fromarray(arr, "RGBA").save(out, optimize=True)
-print("wrote", out, out.stat().st_size, "bytes; tinted/filled textures:", changed)
+print("wrote", out, out.stat().st_size, "bytes; tinted/filled textures:", changed, "water_uv:", water_uv)

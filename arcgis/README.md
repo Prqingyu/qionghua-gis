@@ -19,12 +19,14 @@ ArcGIS Desktop 10.8 的 ArcScene / ArcGlobe 不认识 OGC 3D Tiles 1.1，也不�
 
 ## 文件与坐标
 
-- `Qionghua_ArcScene10.8.gdb`：25 个 MultiPatch 要素类 `zone00_00 … zone04_04`；143 个文件，约 406.5 MB。
+- `Qionghua_ArcScene10.8.gdb`：25 个 MultiPatch 要素类 `zone00_00 … zone04_04`；140 个文件，约 439.4 MB（419.0 MiB）。
 - `layers/zone*.lyr`：25 个图层文件（约 6 KB/个，记录 GDB 绝对路径；GDB 挪位置后需要重建）。
 - `zones_index.csv`：每区行列、三角数、MC 世界坐标范围、投影坐标范围、所含建筑名称。
 - `zones_guide.png`：上面这张 5 × 5 分区索引图；R0→R4 由北向南，C0→C4 由西向东。
 - `zones_check.json`：ArcPy 写出的校验记录，每区要素数 = 1、shapeType = MultiPatch、空间参考与 XYZ 范围。
-- `atlas.png`：ArcScene 包专用的 2048 × 2048 贴图集；和 Cesium 包的区别见下。
+- `atlas.png`：ArcScene 包专用的 2048 × 2048 贴图集（129 张方块贴图 + 槽位 129 的青绿色水面贴图）；和 Cesium 包的区别见下。
+
+> **2026-12-21 修复记录**：最初一版 GDB 在 ArcScene 中出现大面积只显示金色线框/水面、建筑表面缺失。原因是 DAE 里同时放了带纹理材质和不带纹理的纯色水材质，ArcGIS 10.8 的 `Import3DFiles` 会把整份模型的逐面 TEXCOORD 折叠成单个 moss_block 贴图块；同时第一版缺少 `bind_vertex_input`。现在 ArcGIS 导出改为**全模型单一带纹理 phong 材质 + 显式 `bind_vertex_input`**，水体也采样贴图集槽位 129 的水纹块，并已按此重建全部 25 区。若你手上还是旧版 GDB 或旧的 ArcScene 窗口，请关闭后重新打开本 GDB。
 
 **空间参考**：`WGS_1984_UTM_Zone_50N`（EPSG:32650）。这是把虚拟场景放进工程坐标系的约定，不是遗址实测位置。每个区是 192 m × 192 m 的名义方格：
 
@@ -34,13 +36,13 @@ ArcGIS Desktop 10.8 的 ArcScene / ArcGlobe 不认识 OGC 3D Tiles 1.1，也不�
 | ArcGIS Y（北） | `4400000 + (456 − MC z)` | 即 `4400456 − MC z` |
 | ArcGIS Z（上） | `MC y + 64` | 1 格 = 1 名义米；MC 设计内容 z 向上到 190 → Z 到 254 左右 |
 
-所有 25 区三角形数之和为 **8,686,916**，与 Cesium 3D Tiles 网格完全一致；导入后每区一个 MultiPatch、坐标系正确、无空几何（`zones_check.json`）。本机实测导入由 ArcGIS 10.8 自带 Python 2.7.16（32 位）+ ArcPy + 3D Analyst 完成。对一个样片执行 `arcpy.MultipatchToCollada_conversion` 回读，ArcGIS 将纹理重新打包为 795 KB PNG 并写入 DAE 引用，确认贴图随 MultiPatch 一起存进 FGDB；各区平均导入耗时 6–12 秒。
+所有 25 区三角形数之和为 **8,686,916**，与 Cesium 3D Tiles 网格完全一致；导入后每区一个 MultiPatch、坐标系正确、无空几何（`zones_check.json`）。本机实测导入由 ArcGIS 10.8 自带 Python 2.7.16（32 位）+ ArcPy + 3D Analyst 完成，各区约 3.5–12 秒，25 区逐个独立进程导入（其中一个区遇到一次 ArcGIS 瞬态崩溃，重跑成功）。对修复版样片执行 `arcpy.MultipatchToCollada_conversion` 回读，ArcGIS 将纹理重新打包为 814 KB PNG 并写入 DAE 引用，UV 数量不再折叠，确认贴图与逐面 UV 随 MultiPatch 存进 FGDB。
 
 ## 与 Cesium 版的保真差别（仅 ArcScene 兼容包）
 
 - ArcScene 10.8 的 MultiPatch 不吃 glTF 的顶点颜色。这里把树叶/草/蕨的染色直接烘进 `arcgis/atlas.png`；树叶贴图的透明孔用叶片平均色填实（变成实心叶冠贴图），避免不支持 alpha 镂空时出现白块或黑洞。
-- 没有逐面方向明暗（Cesium 版的顶点色明暗），由 ArcScene 自己的光照决定；没有玻璃的真实透明混合。玻璃用半透明贴图/材质尽可能保留；部分小植物、灯笼、锁链等十字/细部若 ArcScene 忽略 PNG alpha，会显示为带背景的小片，这是旧版 MultiPatch 材质能力的限制。
-- 水体在 ArcGIS 中是 `mat_water` 单一青绿色材质，不保证透明；露出的河湖比 Cesium 版更实。
+- 没有逐面方向明暗（Cesium 版的顶点色明暗），由 ArcScene 自己的光照决定；玻璃使用带 alpha 的贴图；部分小植物、灯笼、锁链等十字/细部若 ArcScene 忽略 PNG alpha，会显示为带背景的小片，这是旧版 MultiPatch 材质能力的限制。
+- 水体在 ArcGIS 中是 `atlas.png` 槽位 129 的青绿色水纹贴图（原第一版的独立纯色材质会把整份 DAE 的 UV 弄丢，已废弃），不透明、不参与透明混合，露出的河湖比 Cesium 版更实。
 - 导入是通过 `Import3DFiles_3d` + `Y_IS_UP` 完成；实测 10.8 会把 DAE 的 (x,y,z) 映射成 MultiPatch 的 (x,−y,−z)，构建脚本已经反向补偿。如果你自己用其他工具再转一次 DAE，不要直接照搬坐标。
 
 ## 重建步骤（本机已跑通）
@@ -60,5 +62,5 @@ $PY27 = 'C:\Python27\ArcGIS10.8\python.exe'                         # ArcGIS 10.
 
 ## 已做与未做
 
-- 已做：25 个要素类逐一由 ArcPy 10.8 读回几何范围、要素数与空间参考；样片回读贴图；全部区三角数汇总与主网格一致；`.lyr` 全部生成。
-- 未做：在本轮自动化里对 ArcScene 窗口做最终屏幕截图（ArcScene 的桌面 UI 自动化不可用，已用 ArcPy/ArcObjects 读回代替）。首次在 ArcScene 打开 `zone01_02` 或 `zone02_02` 如果贴图或显示比例不是预期，请按上面的 Add Data 步骤核对；所有源 DAE 生成参数与重跑命令都已给出。
+- 已做：25 个要素类逐一由 ArcPy 10.8 读回几何范围、要素数与空间参考；对修复版样片 `t00_14`（含水）和 `t07_07` 做导入 → `MultipatchToCollada` 回读，UV 不再折叠（如 t00_14 从旧版 4 个唯一 UV 恢复为 8 个、t07_07 保留 274 个唯一 UV），水体水纹块在水贴图区；最终 GDB 全部区按新版 DAE 重新导入并重跑范围校验；`.lyr` 全部按最终 GDB 重新生成。
+- 说明：本轮没有对 ArcScene 窗口做最终屏幕截图（ArcScene 的桌面 UI 自动化不可用），以 ArcPy 回读 UV/材质/贴图打包与几何范围代替；首次在 ArcScene 打开 `zone01_02` 或 `zone02_02` 即可直接查看。若贴图仍异常，先确认关闭旧窗口后打开的是本目录最新 GDB（可通过文件时间或 `zones_check.json` 判断）。

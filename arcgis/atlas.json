@@ -1,0 +1,14 @@
+{
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "water_tile_slot": 129,
+ "water_uv": [
+  0.078125,
+  0.515625,
+  0.109375,
+  0.546875
+ ],
+ "note": "ArcScene atlas: tinted leaves/grass, leaf cutout holes filled, water tile added at slot 129"
+}

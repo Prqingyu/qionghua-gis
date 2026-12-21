@@ -117,28 +117,41 @@ def fmt_floats(arr, decimals=4):
 
 
 def write_dae(layers, dae_path, atlas_name="atlas.png", include_colors=False, title="Qionghua29", glass_alpha=0.55, water_color=(0.22, 0.62, 0.60, 1.0)):
-    """Write one COLLADA file containing all layer arrays (positions local E,U,-N + projected offsets)."""
+    """Write one COLLADA file for ArcGIS 10.8 using ONE textured material + explicit UVs.
+
+    ArcGIS 10.8 Import3DFiles preserves per-vertex TEXCOORD only when the whole mesh is textured
+    and uses a proper bind_vertex_input. Mixing textured materials with an untextured material
+    (the first attempt's plain-colour water) collapsed all UVs to one tile -> black/holes in
+    ArcScene. Water therefore samples a teal tile at slot 129 of arcgis/atlas.png.
+    """
     active = [n for n in LAYERS if layers.get(n) is not None and layers[n]["nquad"] > 0]
-    verts = []; uvs = []; cols = []; norms = []; groups = []
+    # Water tile UV rectangle inside the ArcScene atlas (see build_arcgis_atlas.py).
+    wt = (160 / 2048.0, 1056 / 2048.0, 224 / 2048.0, 1120 / 2048.0)
+    verts = []; uvs = []; norms = []; groups = []
     vbase = 0
     for name in active:
         L = layers[name]
         p = L["pos"].astype(np.float64)
-        # ArcGIS 10.8 Import 3D Files with Y_IS_UP was measured to map DAE (x,y,z) -> multipatch (x,-y,-z).
-        # Write DAE (east+offset, -(north+offset), -up) so the resulting multipatch is (east, north, up).
+        # ArcGIS 10.8 Import 3D Files with Y_IS_UP maps DAE (x,y,z) -> multipatch (x,-y,-z).
         pp = np.empty_like(p)
         pp[:, 0] = p[:, 0] + EAST_OFFSET
         pp[:, 1] = p[:, 2] - NORTH_OFFSET
         pp[:, 2] = -p[:, 1]
-        verts.append(pp.astype(np.float32)); uvs.append(L["uv"].astype(np.float32))
-        cols.append(L["col"].astype(np.float32) / 255.0)
+        verts.append(pp.astype(np.float32))
+        if name == "water":
+            pat = np.array([[wt[0], wt[1]], [wt[2], wt[1]], [wt[2], wt[3]], [wt[0], wt[3]]], dtype=np.float32)
+            uvq = L["pos"].shape[0] // 4
+            uvs.append(np.broadcast_to(pat[None, :, :], (uvq, 4, 2)).reshape(-1, 2))
+        else:
+            uvs.append(L["uv"].astype(np.float32))
         ns = L["nor"].astype(np.float32)
         nn = np.empty_like(ns); nn[:, 0] = ns[:, 0]; nn[:, 1] = ns[:, 2]; nn[:, 2] = -ns[:, 1]
         norms.append(nn)
         idx = (L["idx"].reshape(-1, 3) + vbase).astype(np.int64)
         groups.append((name, idx)); vbase += p.shape[0]
-    P = np.concatenate(verts); UV = np.concatenate(uvs); C = np.concatenate(cols); N = np.concatenate(norms)
-    nv = P.shape[0]
+    P = np.concatenate(verts); UV = np.concatenate(uvs); N = np.concatenate(norms)
+    all_idx = np.concatenate([g[1] for g in groups])
+    nv = P.shape[0]; nt = all_idx.shape[0]
     created = "2026-12-21T00:00:00Z"
     parts = []
     a = parts.append
@@ -148,22 +161,12 @@ def write_dae(layers, dae_path, atlas_name="atlas.png", include_colors=False, ti
       '<created>%s</created><modified>%s</modified><unit meter="1" name="meter"/><up_axis>Y_UP</up_axis></asset>' % (created, created))
     a('<library_images><image id="atlas-image" name="atlas-image"><init_from>%s</init_from></image></library_images>' % escape(atlas_name))
     a('<library_effects>')
-    # textured lambert for opaque/cutout/glass
-    for fx, extra in [("opaque", ""), ("cutout", ""), ("glass", "<transparent opaque=\"A_ONE\"><color>1 1 1 1</color></transparent><transparency><float>%.3f</float></transparency>" % glass_alpha)]:
-        a('<effect id="fx-%s" name="fx-%s"><profile_COMMON>'
-          '<newparam sid="atlas-surface"><surface type="2D"><init_from>atlas-image</init_from></surface></newparam>'
-          '<newparam sid="atlas-sampler"><sampler2D><source>atlas-surface</source></sampler2D></newparam>'
-          '<technique sid="common"><lambert><ambient><color>0.6 0.6 0.6 1</color></ambient>'
-          '<diffuse><texture texture="atlas-sampler" texcoord="UVSET0"/></diffuse>%s</lambert></technique></profile_COMMON></effect>' % (fx, fx, extra))
-    a('<effect id="fx-water" name="fx-water"><profile_COMMON><technique sid="common"><lambert><ambient><color>%.3f %.3f %.3f %.3f</color></ambient>'
-      '<diffuse><color>%.3f %.3f %.3f %.3f</color></diffuse></lambert></technique></profile_COMMON></effect>' % (water_color * 2))
+    a('<effect id="fx-garden" name="fx-garden"><profile_COMMON>'
+      '<newparam sid="surface"><surface type="2D"><init_from>atlas-image</init_from></surface></newparam>'
+      '<newparam sid="sampler"><sampler2D><source>surface</source><minfilter>LINEAR_MIPMAP_LINEAR</minfilter><magfilter>LINEAR</magfilter></sampler2D></newparam>'
+      '<technique sid="common"><phong><diffuse><texture texture="sampler" texcoord="uv0"/></diffuse></phong></technique></profile_COMMON></effect>')
     a('</library_effects>')
-    a('<library_materials>')
-    a('<material id="mat_opaque" name="mat_opaque"><instance_effect url="#fx-opaque"/></material>')
-    a('<material id="mat_cutout" name="mat_cutout"><instance_effect url="#fx-cutout"/></material>')
-    a('<material id="mat_glass" name="mat_glass"><instance_effect url="#fx-glass"/></material>')
-    a('<material id="mat_water" name="mat_water"><instance_effect url="#fx-water"/></material>')
-    a('</library_materials>')
+    a('<library_materials><material id="mat_garden" name="mat_garden"><instance_effect url="#fx-garden"/></material></library_materials>')
     a('<library_geometries><geometry id="garden-geometry" name="garden"><mesh>')
     a('<source id="pos-array"><float_array id="pos-array-values" count="%d">%s</float_array><technique_common>'
       '<accessor source="#pos-array-values" count="%d" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor>'
@@ -174,39 +177,24 @@ def write_dae(layers, dae_path, atlas_name="atlas.png", include_colors=False, ti
     a('<source id="uv-array"><float_array id="uv-array-values" count="%d">%s</float_array><technique_common>'
       '<accessor source="#uv-array-values" count="%d" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor>'
       '</technique_common></source>' % (nv * 2, fmt_floats(UV, 6), nv))
-    if include_colors:
-        a('<source id="col-array"><float_array id="col-array-values" count="%d">%s</float_array><technique_common>'
-          '<accessor source="#col-array-values" count="%d" stride="4"><param name="R" type="float"/><param name="G" type="float"/><param name="B" type="float"/><param name="A" type="float"/></accessor>'
-          '</technique_common></source>' % (nv * 4, fmt_floats(C, 4), nv))
     a('<vertices id="verts"><input semantic="POSITION" source="#pos-array"/></vertices>')
-    stride = 4 if include_colors else 3
-    for name, idx in groups:
-        mat = MATS[name]
-        a('<triangles material="%s" count="%d">' % (mat, idx.shape[0]))
-        a('<input semantic="VERTEX" source="#verts" offset="0"/>')
-        a('<input semantic="NORMAL" source="#nor-array" offset="1"/>')
-        a('<input semantic="TEXCOORD" source="#uv-array" offset="2" set="0"/>')
-        if include_colors:
-            a('<input semantic="COLOR" source="#col-array" offset="3" set="0"/>')
-        # for each triangle corner, emit vertex index repeated for each offset
-        rep = []; vv = idx.ravel()
-        if include_colors:
-            pp = np.empty((vv.size, 4), dtype=np.int64); pp[:, 0] = vv; pp[:, 1] = vv; pp[:, 2] = vv; pp[:, 3] = vv
-        else:
-            pp = np.empty((vv.size, 3), dtype=np.int64); pp[:, 0] = vv; pp[:, 1] = vv; pp[:, 2] = vv
-        a('<p>' + " ".join(map(str, pp.ravel().tolist())) + '</p>')
-        a('</triangles>')
+    a('<triangles material="mat_garden" count="%d">' % nt)
+    a('<input semantic="VERTEX" source="#verts" offset="0"/>')
+    a('<input semantic="NORMAL" source="#nor-array" offset="1"/>')
+    a('<input semantic="TEXCOORD" source="#uv-array" offset="2" set="0"/>')
+    vv = all_idx.ravel()
+    pp = np.empty((vv.size, 3), dtype=np.int64); pp[:, 0] = vv; pp[:, 1] = vv; pp[:, 2] = vv
+    a('<p>' + " ".join(map(str, pp.ravel().tolist())) + '</p>')
+    a('</triangles>')
     a('</mesh></geometry></library_geometries>')
     a('<library_visual_scenes><visual_scene id="Scene" name="Scene"><node id="garden" name="garden">')
     a('<instance_geometry url="#garden-geometry"><bind_material><technique_common>')
-    for name in active:
-        mat = MATS[name]
-        a('<instance_material symbol="%s" target="#%s"/>' % (mat, mat))
+    a('<instance_material symbol="mat_garden" target="#mat_garden"><bind_vertex_input semantic="uv0" input_semantic="TEXCOORD" input_set="0"/></instance_material>')
     a('</technique_common></bind_material></instance_geometry></node></visual_scene></library_visual_scenes>')
     a('<scene><instance_visual_scene url="#Scene"/></scene>')
     a('</COLLADA>')
     Path(dae_path).write_text("".join(parts), encoding="utf8")
-    return {"vertices": int(nv), "tris": int(sum(g[1].shape[0] for g in groups)), "groups": {n: int(len(g)) for n, g in groups}}
+    return {"vertices": int(nv), "tris": int(nt), "groups": {n: int(len(g[1])) for n, g in groups}}
 
 
 def main():
