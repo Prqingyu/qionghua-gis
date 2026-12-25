@@ -1,4 +1,4 @@
-"""Bake vanilla Minecraft JSON block models for the exact palette states of Qionghua29.
+"""Bake vanilla Minecraft JSON block models for the exact palette states of Qionghua36.
 
 Reads the local 1.21.4 client jar (read-only). Produces, for each palette state, a list of
 textured quads in block-local coordinates (0..1, y up, z south) with cull-direction metadata.

@@ -1,14 +1,14 @@
 {
- "world": "Qionghua29",
- "source_npy": "E:/mcbuild/ImperialGarden/.local/site29.npy",
- "source_audit": "E:\\mcbuild\\ImperialGarden\\outputs\\Tianque29\\audit.json",
- "source_sha256": "f96fd1d67bc28b63c7bc93a427646bac988551bfc4536607bdfab1fda2546411",
+ "world": "Qionghua36",
+ "source_npy": "E:/mcbuild/ImperialGarden/.local/site36.npy",
+ "source_audit": "E:\\mcbuild\\ImperialGarden\\outputs\\Tianque36\\audit.json",
+ "source_sha256": "eb6985b604235c6e1a17f0a903d45d59b7a115da1f2409a10b545af4a82fccab",
  "array_shape_yzx": [
   260,
   912,
   912
  ],
- "nonair": 38636035,
+ "nonair": 37887503,
  "palette": [
   "air",
   "moss_block",
@@ -269,7 +269,7 @@
  "buildings": [
   {
    "number": 1,
-   "name": "照水门",
+   "name": "金水门",
    "style": "gate",
    "position": [
     0,
@@ -305,7 +305,7 @@
   },
   {
    "number": 3,
-   "name": "朝日楼",
+   "name": "启明楼",
    "style": "jade",
    "position": [
     73,
@@ -323,7 +323,7 @@
   },
   {
    "number": 4,
-   "name": "夕月楼",
+   "name": "望舒楼",
    "style": "jade",
    "position": [
     -73,
@@ -359,7 +359,7 @@
   },
   {
    "number": 6,
-   "name": "东序",
+   "name": "琼音堂",
    "style": "jade",
    "position": [
     82,
@@ -377,7 +377,7 @@
   },
   {
    "number": 7,
-   "name": "西序",
+   "name": "华景堂",
    "style": "jade",
    "position": [
     -81,
@@ -395,7 +395,7 @@
   },
   {
    "number": 8,
-   "name": "琼华宫",
+   "name": "丹霄殿",
    "style": "gold",
    "position": [
     0,
@@ -1124,6 +1124,186 @@
    "lanterns": 15,
    "posts": 30,
    "screens": 52
+  },
+  {
+   "number": 45,
+   "name": "西上院",
+   "position": [
+    -110,
+    18,
+    -402
+   ],
+   "size": [
+    31,
+    27
+   ],
+   "style": "home",
+   "levels": 1
+  },
+  {
+   "number": 46,
+   "name": "西中院",
+   "position": [
+    -75,
+    11,
+    -402
+   ],
+   "size": [
+    31,
+    27
+   ],
+   "style": "home",
+   "levels": 1
+  },
+  {
+   "number": 47,
+   "name": "西下院",
+   "position": [
+    -75,
+    16,
+    -365
+   ],
+   "size": [
+    31,
+    27
+   ],
+   "style": "home",
+   "levels": 1
+  },
+  {
+   "number": 48,
+   "name": "东上院",
+   "position": [
+    94,
+    10,
+    -402
+   ],
+   "size": [
+    31,
+    27
+   ],
+   "style": "home",
+   "levels": 1
+  },
+  {
+   "number": 49,
+   "name": "东中院",
+   "position": [
+    72,
+    17,
+    -365
+   ],
+   "size": [
+    31,
+    27
+   ],
+   "style": "home",
+   "levels": 1
+  },
+  {
+   "number": 50,
+   "name": "东下院",
+   "position": [
+    109,
+    10,
+    -365
+   ],
+   "size": [
+    31,
+    27
+   ],
+   "style": "home",
+   "levels": 1
+  },
+  {
+   "number": 51,
+   "name": "食堂",
+   "position": [
+    0,
+    15,
+    -400
+   ],
+   "size": [
+    35,
+    21
+   ],
+   "style": "dining",
+   "levels": 1
+  },
+  {
+   "number": 52,
+   "name": "井院",
+   "position": [
+    0,
+    15,
+    -378
+   ],
+   "size": [
+    24,
+    24
+   ],
+   "style": "well",
+   "levels": 1
+  },
+  {
+   "number": 53,
+   "name": "库房",
+   "position": [
+    -39,
+    8,
+    -403
+   ],
+   "size": [
+    27,
+    17
+   ],
+   "style": "store",
+   "levels": 1
+  },
+  {
+   "number": 54,
+   "name": "西圃",
+   "position": [
+    -27,
+    9,
+    -366
+   ],
+   "size": [
+    21,
+    15
+   ],
+   "style": "garden",
+   "levels": 1
+  },
+  {
+   "number": 55,
+   "name": "东圃",
+   "position": [
+    40,
+    10,
+    -397
+   ],
+   "size": [
+    21,
+    15
+   ],
+   "style": "garden",
+   "levels": 1
+  },
+  {
+   "number": 56,
+   "name": "晒场",
+   "position": [
+    39,
+    13,
+    -365
+   ],
+   "size": [
+    21,
+    15
+   ],
+   "style": "yard",
+   "levels": 1
   }
  ],
  "roofs": [

@@ -35,6 +35,8 @@ def main():
     ap.add_argument("--height", type=float, default=None)
     args = ap.parse_args()
     georef = json.loads((DATA / "georef.json").read_text(encoding="utf8"))
+    meta = json.loads((DATA / "world_meta.json").read_text(encoding="utf8"))
+    world = meta.get("world", "Qionghua36")
     lat = args.lat if args.lat is not None else georef["latitude_deg"]
     lon = args.lon if args.lon is not None else georef["longitude_deg"]
     h = args.height if args.height is not None else georef["height_m"]
@@ -69,13 +71,13 @@ def main():
             "transform": mat,
             "children": children,
             "extras": {
-                "title": "琼华宫 · 瀛台（ImperialGarden Qionghua29）",
+                "title": f"琼华宫 · 瀛台（ImperialGarden {world}）",
                 "note": "Virtual scene anchored at a symbolic WGS84 location; 1 MC block = 1 m nominal; no survey georeference.",
                 "anchor": {"latitude_deg": lat, "longitude_deg": lon, "height_m": h},
                 "localAxes": {"E": "MC x + 456", "N": "912 - MC z index", "U": "MC y + 64"},
-                "voxels": {"shape_yzx": [260, 912, 912], "nonair": 38636035, "block_palette_states": 255},
+                "voxels": {"shape_yzx": meta["array_shape_yzx"], "nonair": meta["nonair"], "block_palette_states": len(meta["palette"])},
                 "mesh": {"quads": stats["quads"], "triangles": stats["triangles"], "layers_quads": stats["layers_quads"], "tiles": len(children), "glb_bytes": stats["glb_bytes"]},
-                "source": {"save": "Qionghua29 (Java 1.21.4, DataVersion 4189)", "array": "E:/mcbuild/ImperialGarden/.local/site29.npy", "audit_sha256": "f96fd1d67bc28b63c7bc93a427646bac988551bfc4536607bdfab1fda2546411"},
+                "source": {"save": f"{world} (Java 1.21.4, DataVersion 4189)", "array": meta["source_npy"], "audit_sha256": meta["source_sha256"]},
                 "licenseNote": "Block textures are from the locally installed Minecraft 1.21.4 client (Mojang). For private study/research use; do not redistribute the atlas or derivative tiles publicly without checking Mojang's asset terms.",
             },
         },

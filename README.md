@@ -1,91 +1,130 @@
-# 琼华宫 · 体素三维 GIS（Qionghua GIS）
+# 琼华宫 · 体素三维 GIS
 
-把原创皇家园林设计 **ImperialGarden / Qionghua29**（Minecraft Java 1.21.4，912 × 912 × 260 格、3,863 万个非空气方块、254 种方块状态）按 1:1 原始体素分辨率转换为 **OGC 3D Tiles 1.1** 与 **ArcScene 10.8 MultiPatch** 的开源工具链、查看器与文档。
+把 `E:\mcbuild\ImperialGarden` 的 **Qionghua36（Java 1.21.4）** 全图以原始体素分辨率转换为 **OGC 3D Tiles 1.1**，并配一套可直接使用的 **CesiumJS 三维 GIS 查看器**。没有降采样，楼梯、半砖、活板门、栅栏、墙、十字花草、灯笼等异形方块按原版 1.21.4 方块模型烘焙；整座园林 912 × 912 × 260 格一次性转完。
 
-**在线地图：<https://prqingyu.github.io/qionghua-gis/>**（GitHub Pages）。需要支持 WebGL2 的桌面 Edge / Chrome；首次加载要把约 484 MiB 的场景资源下载到浏览器缓存，之后会快一些。页面提供 44 处建筑索引、点选飞行、场景标牌与米制参考网格。
+> 只读使用 `E:\mcbuild` 与 `E:\.minecraft`，未改动原工程、存档或游戏资源。
+>
+> **在线地图：<https://prqingyu.github.io/qionghua-gis/>**（3D Cesium，GitHub Pages，静态站点内容在公开仓库的 `gh-pages` 分支；首次加载约 512 MiB）。**Qionghua36 二维图志：<https://prqingyu.github.io/qionghua-atlas/>**（已同步到第 36 版总图）。
+>
+> **单色园林设计图（署名 Prqingyu）**：L-01 总平面（Qionghua36，A1 横幅，1:2000，叠加 5 m 等高线，水上栈桥采样已修订）：[打印 PDF](drawings/Prqingyu_琼华宫36_单色园林设计图.pdf) · [预览 PNG](drawings/Prqingyu_琼华宫36_单色园林设计图.png)；L-02 四处主建筑屋顶层与主层平面（1:500）：[打印 PDF](drawings/Prqingyu_琼华宫36_主建筑屋顶层与主层平面.pdf) · [预览 PNG](drawings/Prqingyu_琼华宫36_主建筑屋顶层与主层平面.png)。说明见 [drawings/README.md](drawings/README.md)。
+>
+> GitHub：公开代码与文档仓库 [Prqingyu/qionghua-gis](https://github.com/Prqingyu/qionghua-gis)；含 225 片 GLB、图集与 ArcGIS 文件地理数据库的**完整私有包** [Prqingyu/qionghua-gis-full](https://github.com/Prqingyu/qionghua-gis-full)（私有）。贴图来自 Mojang 客户端；公开 `main` 分支不放贴图，在线地图所需的 Cesium 运行资产（225 片 GLB、`data/atlas.png`、查看器）位于公开 `gh-pages` 分支，ArcScene GDB 等仍在私有仓库。
 
-设计与体素模型 **© 2026 Prqingyu**。`main` 分支放工具链、查看器、文档与无贴图导出；在线地图所需的运行资产在公开仓库的 **`gh-pages` 分支**（`viewer/`、`tileset.json`、225 片 GLB、`data/atlas.png`、`data/world_meta.json`、`data/georef.json`），由 GitHub Pages 直接提供。贴图来自本机 Minecraft Java 1.21.4 客户端，版权属于 Mojang/Microsoft；完整 ArcScene 文件地理数据库等仍只保存在私有仓库 [`Prqingyu/qionghua-gis-full`](https://github.com/Prqingyu/qionghua-gis-full)。用自己的 Minecraft 客户端与体素源数据，可以从 `main` 重建全部成品。
+## 在 ArcScene 10.8 里浏览（本机 ArcGIS Desktop 10.8）
+
+ArcScene 10.8 不能读 3D Tiles / glTF，另外做了一份 ArcGIS 原生兼容包：[`arcgis/Qionghua_ArcScene10.8.gdb`](arcgis/Qionghua_ArcScene10.8.gdb) 里有 25 个 MultiPatch 要素类（`zone00_00`…`zone04_04`，5×5 分区、每区 192×192 格、全图仍是 8,686,916 个三角，没有降采样几何），坐标系统一为 `WGS_1984_UTM_Zone_50N`（EPSG:32650，X 加 500000、Y 加 4400000）。在 ArcScene 里用 `Add Data` 直接选一个区即可（不要用 `.lyr`，本版已删除不可用的 2D 图层文件），建议从 `zone01_02`（琼华宫/天枢阁，76.6 万三角）或 `zone02_02`（承天门/太仪殿，74.0 万三角）开始；32 位 ArcScene 一次只加一个区。分区图、选择建议、贴图烘焙差异、校验与重建命令见 [`arcgis/README.md`](arcgis/README.md)；修复后的嵌入 ArcScene 引擎实测图见 [`reports/shots/arcscene_embedded_zone01_02.png`](reports/shots/arcscene_embedded_zone01_02.png)。
+
+> 说明：ArcScene GDB 仍是 Qionghua29 的离线兼容包（8,686,916 三角）；本次更新的是在线 Cesium 三维站点、Qionghua36 GLB 瓦片、查看器和 56 处建筑索引。
+
+## 打开查看
+
+双击 [`start-viewer.cmd`](start-viewer.cmd)（等价于在本目录执行 `node tools/serve.mjs --open`），或直接访问已在运行的服务：
+
+**http://127.0.0.1:5173/viewer/index.html**
+
+需要支持 WebGL2 的 Edge / Chrome。建议独立显卡；在本机 RTX 5080 Laptop 16 GB 上实测见 [reports/实测报告.md](reports/实测报告.md)。查看器支持：左键拖动旋转、滚轮缩放、右键推拉、中键倾斜；`H` 回总览、`B` 开关建筑索引、`G` 开关米制参考网格。建筑索引列出 56 处建筑，点选后镜头飞往对应位置并显示场景标牌。工具栏的“总平面 L-01”“主建筑 L-02”直接打开本次的两张单色图纸 PDF。
 
 ![总览](reports/shots/overview.png)
 
-![琼华宫](reports/shots/b08-qionghua.png)
-
-## 这个仓库里有什么
+## 交付清单
 
 | 路径 | 内容 |
 |---|---|
-| [`pipeline/`](pipeline) | 完整转换管线：1.21.4 方块模型烘焙（`mcassets.py`）、图集构建（`build_atlas.py`）、NumPy 面剔除网格化与 GLB 写出（`build_tiles.py`）、3D Tiles 组装（`make_tileset.py`）、建筑 GeoJSON/调色板 CSV（`make_exports.py`）、ArcScene COLLADA→MultiPatch 管线（`arcgis_export.py`、`build_arcgis_atlas.py`、`arcgis_import_zones.py`、`arcgis_finalize.py`、`make_arcgis_guide.py`） |
-| [`viewer/`](viewer) | 深色像素方块风 CesiumJS 1.148.1 查看器（本地离线 Cesium 资源，含 LICENSE）；底部 44 处建筑索引可点选飞行、场景标牌、100 m 参考网格 |
-| [`data/`](data) | 不含贴图的元数据：调色板/建筑表 `world_meta.json`、虚拟锚点 `georef.json`、图集 UV 索引 `atlas_index.json`、构建实测 `build_stats.json` |
-| [`exports/`](exports) | 无贴图矢量数据：`qionghua_buildings.geojson`（44 处建筑，WGS84 点要素）、`qionghua_palette.csv`（255 条调色板、状态类别、计数） |
-| [`reports/`](reports) | [`实测报告.md`](reports/实测报告.md)、`arcgis_validate.log`、`bench.log` 与查看器/ArcScene 引擎实拍截图（含修复前后对照） |
-| [`arcgis/`](arcgis) | [`README.md`](arcgis/README.md) ArcScene 10.8 加载说明与渲染修复记录；`zones_guide.png`（5×5 分区索引）、`zones_index.csv`、`zones_check.json`（ArcPy 校验记录）、`atlas.json`（1024 图集布局参数） |
-| [`tools/`](tools) | `serve.mjs` 零依赖本地静态服务器；`shot.mjs` / `explore.mjs` / `bench.mjs` 无头 Edge 自动化截图与基准（需要 `npm install` 和 `playwright-core`） |
-| [`package.json`](package.json) | CesiumJS 1.148.1 与 `playwright-core` 依赖声明（浏览器查看器实际使用 `viewer/vendor/cesium`，无需再联网） |
-| `gh-pages` 分支 | GitHub Pages 在线站点：`index.html`（跳转到查看器）、`viewer/`、`tileset.json`、225 片 GLB、`data/atlas.png`、`data/world_meta.json`、`data/georef.json`；约 484 MiB |
+| [`viewer/index.html`](viewer/index.html) | 交互式 CesiumJS 查看器（本地离线资源，含深色像素方块风 HUD、建筑索引、参考网格） |
+| [`tileset.json`](tileset.json) | OGC 3D Tiles 1.1 tileset，根节点带 ENU→ECEF `transform`、虚拟锚点与统计元数据 |
+| `tiles/t00_00.glb` … `tiles/t14_14.glb` | 225 片 glTF 2.0 二进制瓦片，合计 537,388,240 字节（512.5 MiB） |
+| [`data/atlas.png`](data/atlas.png) | 2048 × 2048 RGBA 贴图集（129 张原版 1.21.4 方块贴图，4 倍最近邻放大 + 32 px 复制边） |
+| [`data/compiled_quads.pkl`](data/compiled_quads.pkl) | 254 个调色板块状态的烘焙四边形（可复现网格的中间件） |
+| [`data/world_meta.json`](data/world_meta.json) | 从工程 audit 提取的调色板、56 处建筑索引与坐标 |
+| [`data/georef.json`](data/georef.json) | 虚拟锚点、椭球与名义比例 |
+| [`exports/qionghua_buildings.geojson`](exports/qionghua_buildings.geojson) | 56 处建筑的 WGS84 点要素（含 MC/本地坐标、尺寸、层数），可直接进 QGIS / ArcGIS |
+| [`exports/qionghua_palette.csv`](exports/qionghua_palette.csv) | 255 个调色板条目：状态字符串、渲染类别、体素计数 |
+| [`reports/实测报告.md`](reports/实测报告.md) | 数据规模、网格结果、浏览器实测与限制 |
+| [`reports/shots/`](reports/shots) | 实测截图：总览、琼华宫、漱玉亭水廊、建筑索引开启状态 |
+| [`arcgis/Qionghua_ArcScene10.8.gdb`](arcgis/Qionghua_ArcScene10.8.gdb) | ArcScene 10.8 用 MultiPatch 文件地理数据库：25 个分区要素类，437.0 MB（416.8 MiB，含 1024² 贴图） |
+| [`arcgis/README.md`](arcgis/README.md) | ArcScene 加载步骤、分区索引、坐标公式、渲染修复记录与保真差异 |
+| [`arcgis/zones_guide.png`](arcgis/zones_guide.png) · [`arcgis/zones_index.csv`](arcgis/zones_index.csv) | 5×5 分区图与各区三角数、坐标范围、建筑名单 |
+| [`arcgis/zones_check.json`](arcgis/zones_check.json) | ArcPy 逐区回读校验记录（不再附带无法显示纹理的 `.lyr`；用 Add Data 直接加 GDB 要素类） |
+| `pipeline/` | 可重跑的三维转换管线（见下） |
 
-**不包含**：`tiles/*.glb`、`data/atlas.png`、`arcgis/atlas.png`、`arcgis/*.gdb`、`data/compiled_quads.pkl`，以及任何 Minecraft 客户端资源。公开仓库里的 `start-viewer.cmd` 和 `viewer/index.html` 在重建出 `tileset.json`、`tiles/`、`data/atlas.png` 之前无法显示完整场景，这是有意为之。`.lyr` 也不再提供：ArcMap/ArcPy 生成的 `.lyr` 只带 2D 符号，不能正确显示 ArcScene 内嵌贴图，请在 ArcScene 里用 Add Data 直接添加 GDB 要素类。
+## 实测结果（本机最终产物）
 
-上面“不包含”指 **`main` 分支**；为了在线地图可直接运行，Cesium 运行所需的 225 片 GLB、`data/atlas.png` 与查看器静态文件已经部署在公开仓库的 **`gh-pages` 分支**，所以它们也能通过 GitHub Pages 的 URL 获取。ArcScene 的 `.gdb`、`.lyr`、`arcgis/atlas.png` 与重建中间件仍不在公开仓库。
-
-## 实测结果（来自私有完整包）
-
-| 项目 | 实测值 |
+| 项目 | 数值 |
 |---|---:|
-| 源数组（y, z, x，uint8 调色板索引） | 260 × 912 × 912 = 216,253,440 格位 |
-| 非空气方块 | 38,636,035（17.87%） |
-| 基础方块 / 状态 | 131 种 / 254 种非空气状态（另含空气共 255 条 palette） |
-| 3D Tiles | OGC 3D Tiles 1.1；225 片 GLB（15 × 15，每片 64 × 64 格，边缘 16 格） |
-| 四边形 / 三角形 | 4,343,458 / **8,686,916** |
-| 分层四边形 | 不透明 3,194,134；镂空 833,206；玻璃 42,300；水 273,818 |
-| GLB 几何总量 | 494,456,216 B（471.6 MiB）；单片 64 KB – 11.22 MB，平均 2.20 MB |
-| Cesium 图集 | 2048 × 2048 RGBA PNG（129 张原版 1.21.4 贴图，64 px 瓦片 + 32 px 复制边，95 KB） |
-| 顶点格式 | 24 B/顶点：位置 float32×3、UV float32×2、顶点色 uint8×4；uint32 索引；`KHR_materials_unlit` |
-| 浏览器运行内存（Cesium 统计） | 516.1 MB（几何 493.8 MB + 贴图 22.4 MB），225 片全部加载 |
-| CesiumJS 实测 | Edge 159 无头，ANGLE D3D11，RTX 5080 Laptop 16 GB：1600×1000 **188.8 fps**（载入 4.0 s）；2560×1600 **189.7 fps**（2.95 s 热缓存） |
-| ArcScene 10.8 兼容包 | `Qionghua_ArcScene10.8.gdb`：25 个 MultiPatch 要素类（5 × 5 分区，每区 192 × 192 格），25 个要素，共 8,686,916 三角，437.0 MB（416.8 MiB）、140 个文件；EPSG:32650；1024 × 1024 不透明图集（4 MiB） |
-| ArcScene 实际渲染校验 | 用 ArcGIS Desktop 10.8 自带 `SceneControl` 默认图层属性渲染最终库：`zone01_01`（657,034 三角）与 `zone01_02` 均完整显示；样片 `t00_14` 的石/苔/水颜色与图集对应。截图见 `reports/shots/arcscene_embedded_zone01_01.png`、`arcscene_embedded_zone01_02.png` 及修复前 `arcscene_embedded_zone01_01_before_fix.png` |
+| 源数组（y, z, x） | 260 × 912 × 912 = 216,253,440 格位 |
+| 非空气方块（site36.npy） | 37,887,503（17.52%） |
+| 调色板 | 255 条（含空气）/ 254 种非空气方块状态 / 132 种基础方块 |
+| 体素类别 | 不透明整方块 35,593,282；水 1,173,073；树叶 956,379；异形/薄型方块 116,503；玻璃 36,035；小装饰 12,231 |
+| 输出瓦片 | 225 片（15 × 15，每片 64 × 64 格，边缘 16 格），全部非空 |
+| 四边形 / 三角形 | 4,693,600 / 9,387,200 |
+| 四边形分层 | 不透明 3,505,441；镂空 864,043；玻璃 43,591；水 280,525 |
+| GLB 几何总量 | 537,388,240 B（512.5 MiB）；单片 64 KB – 11.2 MB，平均 2.39 MB |
+| 顶点格式 | 位置 float32×3 + 图集 UV float32×2 + 线性顶点色 uint8×4 = 24 B/顶点，4 顶点/面 + uint32 索引；无逐顶点法线（`KHR_materials_unlit` 固定方向着色烘进顶点色） |
+| 查看器运行内存（CesiumJS 统计） | 559,058,497 B（533.2 MiB；本机无头载入 Qionghua36，225 片全部载入） |
+| 浏览器实测 | Edge 无头，ANGLE D3D11，RTX 5080 Laptop 16 GB：Qionghua36 本地首轮载入 8.75 s（三.js/纹理缓存冷，225/225 瓦片，无 pageerror） |
 
-体素类别：不透明整方块 36,404,047（94.22%）；水 1,112,561；树叶 968,971；异形/薄型方块 109,327（0.28%）；染色玻璃 35,403；小装饰 5,726。若把每个非空气方块各自当立方体导出是 4.64 亿三角；剔除遮挡面后实际 869 万三角，约为 1/53。
+## 转换方法
 
-## 坐标与精度
+1. **数据源**：`E:\mcbuild\ImperialGarden\.local\site36.npy`（uint8 调色板索引）+ `outputs/Tianque36/audit.json` 的 255 条 palette。它是安装脚本写入 `Qionghua36` 存档的同一份数据，生成时逐 section 回读校验过。
+2. **方块模型烘焙**（[`pipeline/mcassets.py`](pipeline/mcassets.py)）：从本机 1.21.4 客户端 jar 只读解析 `blockstates/*.json` 与 `models/block/*.json`，处理 variants / multipart、父模型继承、纹理变量、元素旋转、x/y 变体旋转、UV 旋转与默认 UV。254 个状态全部烘焙成功，0 缺失模型、0 缺失贴图。输出 2,832 条状态级四边形（含楼梯的直/内/外转角、半砖、栅栏、墙、活板门、十字植物、灯笼、锁链等真实形状）。
+3. **贴图图集**（[`pipeline/build_atlas.py`](pipeline/build_atlas.py)）：129 张原版贴图取 16 px 首帧（灯笼、海晶灯按 mcmeta 动画取首帧），放大 4 倍到 64 px，放在 128 px 单元内、四周复制 32 px 边，避免远景 mipmap 在图集瓦片之间串色（首版 4 px 边会造成远景发白，已修正并复测）。矮草、蕨、睡莲、橡树叶按平原草/叶色烘焙，云杉叶按针叶林暗绿色；已经带色的樱花叶、杜鹃叶、竹叶等不重复染色。
+4. **体素网格化**（[`pipeline/build_tiles.py`](pipeline/build_tiles.py)）：NumPy 按状态分组，逐瓦片做邻居查询与遮挡剔除。不透明整方块只保留朝空气/可透视邻居的面；树叶在树叶与实心方块之间剔除；玻璃在玻璃与实心方块之间剔除；水在空气/玻璃/自身之间按规则出表面。越出 912 × 912 数组的边界按实心处理、顶部按空气处理，因此不生成假的外部切面与底面。每个面按方块实际模型位置摆放，顶点色 = 线性化染色 × 固定方向明暗（顶 1.0、南北 0.86、东西 0.74、底 0.55）。
+5. **glTF 分层**：每片 GLB 内最多四个 primitive — `atlas_opaque`、`atlas_cutout`（`alphaMode=MASK`, cutoff 0.5，双面）、`atlas_glass`（`alphaMode=BLEND`，双面）、`water`（无贴图，线性基色 `[0.055, 0.31, 0.32, 0.80]`，双面）。全部使用 `KHR_materials_unlit`，外链共享 `../data/atlas.png`，不向每片重复打包贴图。
+6. **3D Tiles 组装**（[`pipeline/make_tileset.py`](pipeline/make_tileset.py)）：根 `transform` 为本机计算的 WGS84 ENU→ECEF 列主序矩阵；叶瓦片 `content.uri = tiles/tNN_NN.glb`，局部 ENU 盒 = E∈[X0,X1]、N∈[912−Z1, 912−Z0]、U∈[1,261]。glTF 顶点写成 `(E, U, −N)`，由 Cesium 的 Y-up→Z-up 变换还原成局部 ENU。
+7. **附加导出**（[`pipeline/make_exports.py`](pipeline/make_exports.py)）：建筑 GeoJSON（本地 ENU → ECEF → WGS84 反算）与调色板计数 CSV。
 
-- 这是原创虚拟园林，不是实测遗址。默认 **虚拟锚点**：`39.9163°N, 116.3972°E, h=0 m`，位于 WGS84 椭球，只用于把场景摆到地球上；1 方块 = 1 名义米。改 [`data/georef.json`](data/georef.json) 后重跑 `pipeline/make_tileset.py --lat <deg> --lon <deg> --height <m>` 即可换位置，GLB 无需重建。
-- Cesium 局部 ENU：`E = MC x + 456`，`N = 456 − MC z`，`U = MC y + 64`；根 `transform` 是 ENU→ECEF 列主序矩阵，glTF 顶点以 `(E, U, −N)` 写入、由 Y-up→Z-up 还原。
-- ArcScene 包用 `WGS_1984_UTM_Zone_50N`（EPSG:32650）工程坐标：`X = 500000 + (MC x + 456)`，`Y = 4400000 + (456 − MC z)`，`Z = MC y + 64`。
-- 几何由原版 1.21.4 blockstates / models JSON 烘焙：254 个状态全部解析成功，楼梯、半砖、活板门、栅栏、栅栏门、墙、压力板、地毯、十字植物、盆栽、灯笼、锁链、海泡菜、珊瑚扇、藤蔓、烛台、睡莲、竹等）是真实原版模型形状，不是单位立方体替代。
-- 输出是可见外壳/外观网格，不是水密实体：实心内部面、数组外侧切面与底面已剔除；体积/挖填方等分析请回退到体素数组。
-- 树叶按外表面剔除（叶片之间不画内面）；水是静态半透明材质、顶面高 0.875 格；全局用 `KHR_materials_unlit` + 方向明暗/染色烘进顶点色，没有 AO、阴影、发光泛光或动画贴图；不含游戏实体和方块实体 NBT。
-- 转换范围是 912 × 912 的设计数组（等价 57 × 57 个满区块）。存档 `Qionghua29` 的 58 × 58 = 3,364 个区块记录中，外围半填充边缘区块里安装脚本补的约 8 格宽平地底层不在模型内；`site29.npy` 是安装到存档时的快照，若之后在游戏里手改方块需从存档重新导出。
-- `arcgis/atlas.png` 是 ArcScene 专用 1024 × 1024 全不透明 RGBA 变体：129 张贴图重排到 12 列 × 80 px 格（64 px 贴图 + 8 px 复制边，4 MiB，低于默认 16 MiB 纹理内存上限），染色烘进 RGB，透明像素用最近不透明色填充，槽位 129 是青绿水纹。ArcScene 包没有 Cesium 版的逐面明暗，玻璃与薄片植物变成不透明；这些是为让旧版 MultiPatch 在默认设置下正确显示所做的取舍，差异详见 [`arcgis/README.md`](arcgis/README.md)。
+整套 GLB 生成在 8 进程下约 **3.7 秒**；主要工作是前面的模型烘焙与规则校验。
 
-## 从公开仓库重建
+## 重跑管线
 
-要求：Windows 10/11、Python 3.12（NumPy + Pillow）、Node.js 24（仅查看器/工具需要）；需要合法的 Minecraft Java 1.21.4 客户端与本机 `site29.npy` 快照（不出现在公开仓库；路径可用 `--site` 覆写）。各脚本默认路径按原制作机写成 `E:\mcbuild\ImperialGarden\...` 与 `E:\.minecraft\versions\1.21.4-Fabric\1.21.4-Fabric.jar`，换机器请改 `pipeline/mcassets.py` 的 `JAR` 与命令的 `--site`。
+在项目根目录、PowerShell 中（Cesium/3D Tiles 部分）：
 
 ```powershell
-$PY = 'E:\mcbuild\ImperialGarden\.venv\Scripts\python.exe'
-& $PY pipeline\extract_meta.py
-& $PY pipeline\build_atlas.py
-& $PY pipeline\build_tiles.py --workers 8
-& $PY pipeline\make_tileset.py
-& $PY pipeline\make_exports.py
-node tools\serve.mjs --open        # http://127.0.0.1:5173/viewer/index.html
+$PY = 'E:\mcbuild\ImperialGarden\.venv\Scripts\python.exe'   # 需 numpy + Pillow；nbtlib 仅原工程用
+& $PY pipeline\extract_meta.py        # 从 audit.json 提取 palette / 建筑
+& $PY pipeline\build_atlas.py         # 解析 1.21.4 模型 + 生成 2048² 图集 + compiled_quads.pkl
+& $PY pipeline\build_tiles.py --workers 8   # 写出 tiles/*.glb 与 build_stats.json
+& $PY pipeline\make_tileset.py        # 写出 tileset.json（默认读 data/georef.json 的锚点）
+& $PY pipeline\make_exports.py        # 写出 exports/*.geojson 与 *.csv
+node tools\bench.mjs                  # 可选：性能与交互回归（需要先启动服务器）
 ```
 
-ArcScene 10.8 兼容包（需要 ArcGIS Desktop 10.8 + 3D Analyst，自带 Python 2.7）：
+ArcScene 10.8 兼容包由另一组脚本生成（用 ArcGIS 自带 Python 2.7，详见 [`arcgis/README.md`](arcgis/README.md)）：
 
 ```powershell
 & $PY pipeline\build_arcgis_atlas.py
-# zone = 0..24 分别执行：
-& $PY pipeline\arcgis_export.py --out arcgis\_work_zones --zone 12 --atlas arcgis\atlas.png
-& 'C:\Python27\ArcGIS10.8\python.exe' pipeline\arcgis_import_zones.py arcgis\Qionghua_ArcScene10.8.gdb arcgis\_work_zones\dae zone02_02
+# 对 zone 0..24 运行 arcgis_export.py --zone <n> --atlas arcgis\atlas.png --out arcgis\_work_zones
+& 'C:\Python27\ArcGIS10.8\python.exe' pipeline\arcgis_import_zones.py <gdb> arcgis\_work_zones\dae
 & 'C:\Python27\ArcGIS10.8\python.exe' pipeline\arcgis_finalize.py
 & $PY pipeline\make_arcgis_guide.py
 ```
 
-## 许可与署名
+只重烘某一片可加 `--only 7,7`（行,列）。如需把场景摆到别处：改 [`data/georef.json`](data/georef.json) 的经纬度/高度后重跑 `make_tileset.py`，或 `make_tileset.py --lat 23.10 --lon 113.30 --height 0`；GLB 无需重建。查看器脚注的锚点文字目前写死在 `viewer/index.html`，改锚点后同步修改。
 
-- 园林方案、体素设计、代码：**© 2026 Prqingyu**。当前仓库暂未附加开源许可证，默认保留全部权利；如需复用请联系作者（GitHub [@Prqingyu](https://github.com/Prqingyu)）。
-- CesiumJS：Apache-2.0，许可证随 `viewer/vendor/cesium/LICENSE.md`。
-- Minecraft 方块模型/贴图：© Mojang/Microsoft，未在本仓库分发；`pipeline` 只从本机持有的客户端资源读取并烘焙，公开分发任何含这些资产的产物前请自行确认权利。
+## 地理配准、比例与数据性质
+
+- **数据性质**：这是 `E:\mcbuild\ImperialGarden` 程序化生成/搭建的原创虚拟园林，不是实测地理数据。锚点、比例与坐标只是把场景放进 GIS 的约定。
+- **默认锚点**：`39.9163°N, 116.3972°E, h=0 m`（WGS84，北京附近），仅为符号性的虚拟锚点；`data/georef.json` 内明确注明。
+- **比例**：本交付按 **1 方块 = 1 名义米**。交接文档早先试验过 2 格/米；若采用该约定，整个场景应整体缩放 0.5（并相应改写 transform 前三列），面积与体积换算会改变。当前未缩放。
+- **坐标**：局部 ENU 原点 = 数组 y 底、z 北、x 西的角点；`E = MC x + 456`，`N = 456 − MC z`，`U = MC y + 64`。覆盖 912 m × 912 m × 260 m 的名义局部包络（约 0.83 km²）。数学上建筑 GeoJSON 是 WGS84 点，用于和 Tileset 对齐；因为锚点是虚拟的，其经纬度不要当成真实遗址坐标。
+
+## 精度边界（写论文/汇报时请如实说明）
+
+- **不是逐方块简单立方体**：不透明整方块、楼梯、半砖、活板门、栅栏、栅栏门、墙、地毯、压力板、花盆、盆栽、灯笼、锁链、海泡菜、珊瑚扇、藤蔓、烛台、睡莲、竹、粉簇、部分方块实体模型（书架、信标等）均使用原版 1.21.4 烘焙模型；渲染形状与原版一致。
+- **树叶**：按外层可见面剔除（树叶-树叶之间不画内面），是可透视的 cutout 外观；与原版 fancy 模式显示的叶片内面不同，但外表轮廓一致。
+- **水**：全部是 `water[level=0]` 静态水体；用无动画的平色半透明材质，顶面略降到 0.875 格；没有水流动画、反射或水下雾。原版水的蓝绿染色由自定义材质代替。
+- **渲染**：`KHR_materials_unlit` 风格，只做了方向性明暗与染色，没有逐顶点环境光遮蔽（AO）、平滑光照、阴影、动画贴图、发光 bloom。贴图本身保留原版像素细节。玻璃半透明、树叶/植物镂空按 glTF alpha 规则实现。
+- **没有的东西**：实体（玩家、生物、物品、画、盔甲架）、方块实体 NBT（箱子内容、告示牌文字、刷怪笼等）不参与；该阵列本来只存方块状态。此输出是可视化的**外壳/外观网格**，不是水密实体：底面与数组外侧被剔除，因此不能用网格闭合性算体积；体积/挖填方分析应回到 `site36.npy`。
+- **范围**：只转换了 912 × 912 的设计数组（等价 57 × 57 个满区块）。存档 `Qionghua36` 有 58 × 58 = 3,364 个区块记录，外围半填充边缘区块中安装脚本补的平地石/水底层（约 8 格宽外圈）不在模型内；核心内容完整。`site36.npy` 是生成时快照，若你之后在游戏里手改了 Qionghua36，需要从存档重新导出体素数组再跑管线。
+- **版本**：本管线解析的是本机 1.21.4 客户端 jar；其他版本模型可能不同，需重新烘焙验证。
+- **许可**：方块贴图/模型来自本机 Mojang Minecraft 1.21.4 客户端；本目录的图集与 GLB 派生自这些资产，仅适合个人学习/研究/课程展示，公开分发或上线前请确认 Mojang 资产条款，或改用自绘材质。CesiumJS 为 Apache-2.0。
+
+## 公开代码仓库怎么复现
+
+公开仓库 [`Prqingyu/qionghua-gis`](https://github.com/Prqingyu/qionghua-gis) 有意不包含 225 片 GLB、任一 atlas 贴图和 ArcGIS 文件地理数据库（它们依赖 Mojang 客户端贴图）。在合法持有 Minecraft Java 1.21.4 客户端与 Qionghua36 源数组的机器上，装好 NumPy、Pillow 与本机 Minecraft 客户端后，按上面「重跑管线」依次运行，即可重建全部成果；或者从私有完整包 [`Prqingyu/qionghua-gis-full`](https://github.com/Prqingyu/qionghua-gis-full) 直接取得成品。`data/world_meta.json`、`data/georef.json`、`exports/`、`reports/` 和 `arcgis/zones_guide.png` 等不含贴图的资料在两个仓库都有。
+
+## 复现环境
+
+- Windows，Python 3.12.10（原工程 `.venv`：NumPy 2.5.5、Pillow 13.0.0、nbtlib 2.0.4）；Node v24.18.0。
+- CesiumJS 1.148.1（`viewer/vendor/cesium` 为本地离线拷贝）；`playwright-core` 仅用于自动化截图与性能测试。
+- 实测硬件：NVIDIA GeForce RTX 5080 Laptop GPU，16,303 MiB 显存，驱动 610.88；Edge 159.0.4402.72 无头，`--use-angle=d3d11` 走硬件 D3D11。

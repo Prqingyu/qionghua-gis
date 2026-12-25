@@ -1,5 +1,5 @@
 """Write vector/data companion exports for GIS use:
- - exports/qionghua_buildings.geojson : 44 building points in WGS84 at the configured virtual anchor
+ - exports/qionghua_buildings.geojson : 56 building points in WGS84 at the configured virtual anchor
  - exports/qionghua_palette.csv       : full palette with counts + render class
 """
 import sys, json, math, csv

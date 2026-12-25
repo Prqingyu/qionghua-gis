@@ -1,5 +1,5 @@
 """Build the 2048x512 RGBA texture atlas (vanilla 1.21.4 block textures, upscaled 4x, padded)
-and atlas_index.json for the Qionghua29 palette."""
+and atlas_index.json for the Qionghua36 palette (same 255-state palette as 29)."""
 import sys, io, json, math, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))

@@ -1,4 +1,4 @@
-"""Mesh Qionghua29 into textured glTF 2.0 tiles (3D Tiles 1.1 leaf content).
+"""Mesh Qionghua36 into textured glTF 2.0 tiles (3D Tiles 1.1 leaf content).
 
 Full voxel resolution, vanilla 1.21.4 baked block models, hidden-face culling, unlit material
 with baked directional shading + tint in vertex colours. Writes tiles/*.glb + build_stats.json.
@@ -15,7 +15,7 @@ from classification import class_array, OCCLUDERS
 
 DATA = ROOT / "data"
 TILES = ROOT / "tiles"
-SITE_DEFAULT = Path(r"E:\mcbuild\ImperialGarden\.local\site29.npy")
+SITE_DEFAULT = Path(r"E:\mcbuild\ImperialGarden\.local\site36.npy")
 LAYERS = ["opaque", "cutout", "glass", "water"]
 LAYER_ID = {n: i for i, n in enumerate(LAYERS)}
 TILE_BLOCKS = 64
@@ -299,7 +299,7 @@ def main():
     total_q = sum(r["quads"] for r in results)
     total_b = sum(r.get("glb_bytes", 0) for r in results)
     lay = {n: sum(r["layers"].get(n, 0) for r in results) for n in LAYERS}
-    summary = {"source": args.site, "world": "Qionghua29", "tile_blocks": TILE_BLOCKS, "tiles": len([r for r in results if r["quads"] > 0]), "empty_tiles": len([r for r in results if r["quads"] == 0]), "quads": total_q, "triangles": total_q * 2, "layers_quads": lay, "glb_bytes": total_b, "seconds": round(time.time() - t_start, 1), "results": results}
+    summary = {"source": args.site, "world": meta.get("world", "Qionghua36"), "tile_blocks": TILE_BLOCKS, "tiles": len([r for r in results if r["quads"] > 0]), "empty_tiles": len([r for r in results if r["quads"] == 0]), "quads": total_q, "triangles": total_q * 2, "layers_quads": lay, "glb_bytes": total_b, "seconds": round(time.time() - t_start, 1), "results": results}
     Path(args.stats).write_text(json.dumps(summary, indent=1), encoding="utf8")
     print(f"DONE tiles={summary['tiles']} quads={total_q} triangles={total_q*2} layers={lay} glb={total_b/1e6:.1f} MB time={summary['seconds']}s", flush=True)
 
