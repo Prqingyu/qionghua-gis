@@ -15,7 +15,7 @@
   <!-- 标题牌 -->
   <header class="panel brand" id="brand">
     <div class="pixels" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="kicker">IMPERIALGARDEN · QIONGHUA29</div>
+    <div class="kicker">IMPERIALGARDEN · QIONGHUA36</div>
     <h1>琼华宫 · 体素三维 GIS</h1>
     <p>瀛台图志 · 全分辨率体素园林 ／ OGC 3D Tiles</p>
   </header>
@@ -23,8 +23,8 @@
   <!-- 数据牌 -->
   <aside class="panel stats" id="stats" aria-label="场景统计">
     <div class="stat"><div class="k">体素网格 / 格</div><div class="v">912 × 912 × 260</div></div>
-    <div class="stat"><div class="k">非空气方块</div><div class="v cyan">38,636,035</div></div>
-    <div class="stat"><div class="k">三角面 / 3D Tiles 瓦片</div><div class="v gold">8,686,916 <small>／ 225</small></div></div>
+    <div class="stat"><div class="k">非空气方块</div><div class="v cyan">37,887,503</div></div>
+    <div class="stat"><div class="k">三角面 / 3D Tiles 瓦片</div><div class="v gold">9,387,200 <small>／ 225</small></div></div>
     <div class="stat"><div class="k">精度</div><div class="v green">1 : 1 <small>· 不降采样</small></div></div>
     <div class="strip"><span>JAVA 1.21.4</span><span>254 种方块状态</span><span>129 张贴图</span></div>
   </aside>
@@ -32,7 +32,7 @@
   <!-- 建筑索引 -->
   <aside class="panel index" id="index-panel" hidden>
     <div class="index-head">
-      <div><span class="kicker">BUILDING INDEX</span><h2>建筑索引 <small>44 处</small></h2></div>
+      <div><span class="kicker">BUILDING INDEX</span><h2>建筑索引 <small>56 处</small></h2></div>
       <button class="x-btn" id="btn-index-close" title="关闭">×</button>
     </div>
     <div class="legend">点选一处，镜头飞往该建筑。列表打开时显示场景标牌。</div>
@@ -46,8 +46,10 @@
     </div>
     <div class="toolbar">
       <button class="px-btn hot" id="btn-home" title="回到总览视角 (H)"><span class="px-ico">⌂</span>总览</button>
-      <button class="px-btn" id="btn-index" title="打开建筑索引 (B)"><span class="px-ico">▦</span>建筑索引 <em>44</em></button>
+      <button class="px-btn" id="btn-index" title="打开建筑索引 (B)"><span class="px-ico">▦</span>建筑索引 <em>56</em></button>
       <button class="px-btn" id="btn-grid" title="显示或隐藏米制参考网格 (G)" aria-pressed="true"><span class="px-ico">▤</span>网格</button>
+      <a class="px-btn" href="../drawings/Prqingyu_琼华宫36_单色园林设计图.pdf" target="_blank" rel="noopener" title="打开 L-01 单色园林总平面图（PDF，A1，含等高线）"><span class="px-ico">▧</span>总平面 L-01</a>
+      <a class="px-btn" href="../drawings/Prqingyu_琼华宫36_主建筑屋顶层与主层平面.pdf" target="_blank" rel="noopener" title="打开 L-02 主建筑屋顶层与主层平面（PDF，A1）"><span class="px-ico">▧</span>主建筑 L-02</a>
     </div>
   </div>
 
@@ -61,11 +63,11 @@
   <div id="loader">
     <div class="loader-box panel">
       <div class="pixels big" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="kicker">IMPERIALGARDEN · QIONGHUA29</div>
+      <div class="kicker">IMPERIALGARDEN · QIONGHUA36</div>
       <div class="loader-title">正在铺设三维场景</div>
       <div class="bar"><div id="bar-fill"></div></div>
       <div class="loader-msg" id="loader-msg">3D TILES · 0 / 225 瓦片</div>
-      <div class="loader-foot">912 × 912 × 260 体素 · 8,686,916 三角面 · 原始精度</div>
+      <div class="loader-foot">912 × 912 × 260 体素 · 9,387,200 三角面 · 原始精度</div>
     </div>
   </div>
 
