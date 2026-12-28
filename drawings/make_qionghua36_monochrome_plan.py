@@ -38,7 +38,7 @@ from matplotlib.collections import PatchCollection
 from matplotlib.patches import Circle, Rectangle, Polygon
 from matplotlib.lines import Line2D
 from matplotlib.patheffects import withStroke
-from scipy.ndimage import gaussian_filter, distance_transform_edt, maximum_filter
+from scipy.ndimage import gaussian_filter, distance_transform_edt, maximum_filter, label as cc_label, find_objects
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -106,7 +106,8 @@ is_surface_ignore = np.array([b in SURFACE_IGNORE for b in BASE])
 grid = np.load(SITE, mmap_mode="r")
 H, W = grid.shape[1:]
 water = np.zeros((H, W), bool)
-topid = np.zeros((H, W), np.uint8)
+topid = np.zeros((H, W), np.uint16)
+rawtopid = np.zeros((H, W), np.uint16)
 top_h = np.full((H, W), -999, np.int16)
 ground_h = np.full((H, W), np.nan, np.float32)  # MC Y of the top ground/paver block
 for y in range(grid.shape[0]):
@@ -116,6 +117,7 @@ for y in range(grid.shape[0]):
     surf = vis & ~is_surface_ignore[row]
     top_h[surf] = y
     topid[surf] = row[surf]
+    rawtopid[row > 0] = row[row > 0]
     gm = is_nat[row] & vis
     # The save array starts at world Y=-63 (world index K = worldY+63).
     ground_h[gm] = y - 63
@@ -168,6 +170,67 @@ for (zz, xx_), yy_ in _route_cells(audit).items():
 route_gap = top_h.astype(np.int16) - route_y
 road = (route_y > -9999) & ~water & ~veg & (route_gap >= -1) & (route_gap <= 3)
 
+# ---------- covered routes and enclosed tunnels ----------
+# (a) Route cells whose audit Y is far below the visible top surface are
+#     under-roof/under-bridge passages.  They must be drawn as hidden work,
+#     not dropped by the "exposed road" test above.
+hidden_route = (route_y > -9999) & (top_h > -999) & ~road & ~water & ~veg & (route_gap > 3)
+# (b) Some built tunnels are not in any audit path list at all (for example the
+#     7-block-wide 穿山廊 at X=-247, Z=-288..-197).  Find these directly from
+#     the voxel volume: an enclosed air run (2..14 blocks clear) with a paved
+#     floor and a non-leaf ceiling, where the topmost raw block above is still
+#     natural terrain/vegetation.  Connected components are then kept when
+#     they are corridor-sized, buried by at least 8 blocks on average, and are
+#     not already covered by the audit route network.
+PAVED_FLOORS = {
+    "smooth_stone", "polished_andesite", "polished_andesite_stairs", "polished_andesite_slab",
+    "stone_bricks", "stone_brick_stairs", "stone_brick_slab", "andesite", "tuff_bricks",
+    "tuff_brick_stairs", "tuff_brick_slab", "dark_prismarine", "dark_prismarine_stairs",
+    "dark_prismarine_slab", "dark_oak_planks", "dark_oak_stairs", "dark_oak_slab",
+    "spruce_planks", "bamboo_planks", "bamboo_slab", "warped_planks", "warped_slab",
+    "stone", "deepslate_bricks", "cobblestone", "mossy_cobblestone", "smooth_sandstone",
+}
+is_paved_floor = np.array([b in PAVED_FLOORS for b in BASE])
+is_leaf_block = np.array([("leaves" in b) for b in BASE])
+top_raw_nature = is_nat[rawtopid] | is_veg[rawtopid]
+enclosed = np.zeros((H, W), bool)
+tunnel_y = np.zeros((H, W), np.int16)
+run_h = np.zeros((H, W), np.int16)
+floor_cur = np.zeros((H, W), np.uint16)
+for y in range(grid.shape[0]):
+    is_air = grid[y] == 0
+    starts = is_air & (run_h == 0)
+    if y > 0:
+        floor_cur[starts] = grid[y - 1][starts]
+    closing = (~is_air) & (run_h > 0)
+    good = closing & (run_h >= 2) & (run_h <= 14) & ~is_leaf_block[grid[y]] & is_paved_floor[floor_cur] & top_raw_nature
+    if good.any():
+        enclosed |= good
+        tunnel_y[good] = y - 1
+    run_h[is_air] += 1
+    run_h[~is_air] = 0
+covered_tunnel = np.zeros((H, W), bool)
+tunnel_info = []
+lab, ncomp = cc_label(enclosed, structure=np.ones((3, 3), int))
+route_busy = route_y > -9999
+for ci, sl in enumerate(find_objects(lab), 1):
+    m = lab[sl] == ci
+    area = int(m.sum())
+    if area < 150:
+        continue
+    zz, xx_ = np.where(m)
+    zz = zz + sl[0].start
+    xx_ = xx_ + sl[1].start
+    mean_cover = float((top_h[zz, xx_].astype(np.int32) - tunnel_y[zz, xx_]).mean())
+    overlap = float(route_busy[zz, xx_].mean())
+    if mean_cover < 8 or overlap > 0.2:
+        continue
+    covered_tunnel[sl] |= m
+    tunnel_info.append({"area": area, "bbox_x": [int(xx_.min() - 456), int(xx_.max() - 456)],
+                        "bbox_z": [int(zz.min() - 456), int(zz.max() - 456)],
+                        "mean_cover": round(mean_cover, 1)})
+hidden = hidden_route | covered_tunnel
+
 # ---------- elevation field: fill water with nearest land for continuity, then mask water ----------
 land = ~water
 ind = distance_transform_edt(~land, return_distances=False, return_indices=True)
@@ -187,6 +250,7 @@ Wp, Hp = W * S, H * S
 up = lambda m: cv2.resize(m.astype(np.uint8), (Wp, Hp), interpolation=cv2.INTER_NEAREST).astype(bool)
 waterU, vegU, builtU = up(water), up(veg), up(built)
 roadU = up(road)
+hiddenU = up(hidden)
 natU = ~(waterU | vegU | builtU)
 yy, xx = np.mgrid[0:Hp, 0:Wp]
 base_img = np.full((Hp, Wp), 252, np.uint8)
@@ -207,6 +271,9 @@ base_img[vegU & (xx % 5 == 2) & (yy % 5 == 4)] = 199
 base_img[roadU] = 236
 base_img[roadU & (xx % 4 == 1) & (yy % 4 == 1)] = 130
 base_img[roadU & ((xx + yy) % 11 == 0)] = 205
+# hidden/covered paths and tunnels: pale fill + dashed diagonal hatch
+base_img[hiddenU] = 248
+base_img[hiddenU & ((xx + yy) % 10 == 0) & ((xx // 6) % 2 == 0)] = 58
 
 def draw_outlines(mask, thickness, colour, min_area=0, smooth=0.0):
     cs, _ = cv2.findContours(mask.astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
@@ -298,6 +365,11 @@ for t in labels:
     t.set_fontproperties(fp(FONT_SANS, 5.2))
     t.set_path_effects([withStroke(linewidth=1.9, foreground=PAPER, alpha=0.9)])
 
+# dashed boundaries of covered paths / tunnels (drawn on top of the raster)
+if hidden.any():
+    ax.contour(x, y, hidden[::-1].astype(float), levels=[0.5], colors=INK,
+               linewidths=0.52, linestyles=[(0, (3.0, 2.2))], zorder=8)
+
 # ---------- building number keys ----------
 for b in buildings:
     E, N = b["E"], b["N"]
@@ -387,6 +459,12 @@ for jj in range(3):
                   marker=".", ms=0.55, color=INK, zorder=26)
 page.text(RX + 16, leg_road_y, "道路 / 铺装（点网纹）",
           fontproperties=fp(FONT_SANS, 7.2), color=INK, va="center", zorder=25)
+# hidden work swatch
+page.add_patch(Rectangle((705, leg_road_y - 4), 12, 8, facecolor="#f8f8f4", edgecolor=INK, lw=0.35, zorder=25))
+for kk in range(4):
+    page.plot([707 + kk * 2.7, 709.6 + kk * 2.7], [leg_road_y - 3, leg_road_y + 3], color=INK,
+              lw=0.38, linestyle=(0, (2.0, 1.4)), zorder=26)
+page.text(721, leg_road_y, "下穿 / 隧道（虚线）", fontproperties=fp(FONT_SANS, 7.2), color=INK, va="center", zorder=25)
 
 # ---------- building index: 2–3 columns depending on building count ----------
 idx_title_y = 441.0
@@ -482,4 +560,4 @@ for li, level in enumerate(cs.levels):
                          "geometry": {"type": "MultiLineString", "coordinates": lines}})
 gj = {"type": "FeatureCollection", "name": f"Qionghua{VERSION_NUM}_topographic_contours", "metadata": {"source": f"Qionghua{VERSION_NUM} voxel snapshot; ground/paver top surface; Gaussian sigma 3.5 m; water masked", "interval_m": 5, "index_interval_m": 25, "grid": "912 x 912 m local design grid; E=x+456, N=456-z", "horizontal_datum": "nominal 1 voxel = 1 m", "elevation_datum": "H = Minecraft Y (metres; save-array y index minus 63)", "note": "Illustrative topographic overlay for the monochrome landscape master plan, not surveyed terrain."}, "features": features}
 ( HERE / f"Qionghua{VERSION_NUM}_contours.geojson").write_text(json.dumps(gj, ensure_ascii=False), encoding="utf8")
-print(json.dumps({"png": str(png), "pdf": str(pdf), "size_px": [int(841 * 220 / 25.4), int(594 * 220 / 25.4)], "levels": len(LEVELS), "index_levels": INDEX, "contour_features": len(features), "tree_symbols": len(px), "road_cells": int(road.sum()), "route_cells": int((route_y > -9999).sum()), "road_minus_top": [int(route_gap[route_y > -9999].min()), int(route_gap[route_y > -9999].max())], "built_share": float(built.mean()), "water_share": float(water.mean()), "veg_share": float(veg.mean()), "ground_minmax_m": [float(ground_h.min()), float(ground_h.max())], "smoothed_dem_minmax_m": [float(dem.min()), float(dem.max())]}, ensure_ascii=False, indent=1))
+print(json.dumps({"png": str(png), "pdf": str(pdf), "size_px": [int(841 * 220 / 25.4), int(594 * 220 / 25.4)], "levels": len(LEVELS), "index_levels": INDEX, "contour_features": len(features), "tree_symbols": len(px), "road_cells": int(road.sum()), "route_cells": int((route_y > -9999).sum()), "road_minus_top": [int(route_gap[route_y > -9999].min()), int(route_gap[route_y > -9999].max())], "hidden_route_cells": int(hidden_route.sum()), "tunnel_components": len(tunnel_info), "tunnel_cells": int(covered_tunnel.sum()), "tunnel_info": tunnel_info, "built_share": float(built.mean()), "water_share": float(water.mean()), "veg_share": float(veg.mean()), "ground_minmax_m": [float(ground_h.min()), float(ground_h.max())], "smoothed_dem_minmax_m": [float(dem.min()), float(dem.max())]}, ensure_ascii=False, indent=1))
