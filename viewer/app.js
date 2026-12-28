@@ -1,10 +1,11 @@
-/* ImperialGarden · Qionghua36 — CesiumJS viewer */
+/* ImperialGarden · Qionghua — CesiumJS viewer (data-driven HUD) */
 (function () {
   'use strict';
 
   const $ = (s) => document.querySelector(s);
   const loader = $('#loader'), bar = $('#bar-fill'), msg = $('#loader-msg');
-  const TOTAL_TILES = 225;
+  let TOTAL_TILES = 225;
+  let worldStats = null, atlasInfo = null;
   let viewer, tileset, anchor, enuMatrix;
   let buildings = [], labelEntities = [], activeBuilding = null;
   let gridEntities = [], gridVisible = true, indexOpen = false;
@@ -14,16 +15,21 @@
 
   const boot = async () => {
     let meta, georef;
+    const optionalJson = async (url) => { try { const r = await fetch(url); return r.ok ? await r.json() : null; } catch (_) { return null; } };
     try {
-      [meta, georef] = await Promise.all([
+      [meta, georef, worldStats, atlasInfo] = await Promise.all([
         fetch('../data/world_meta.json').then(r => { if (!r.ok) throw new Error('world_meta ' + r.status); return r.json(); }),
         fetch('../data/georef.json').then(r => { if (!r.ok) throw new Error('georef ' + r.status); return r.json(); }),
+        optionalJson('../data/build_stats.json'),
+        optionalJson('../data/atlas_index.json'),
       ]);
     } catch (err) {
       fail('读取场景元数据失败：' + err.message);
       return;
     }
     buildings = meta.buildings || [];
+    if (worldStats && worldStats.tiles) TOTAL_TILES = worldStats.tiles;
+    applyWorldHud(meta);
     anchor = { lat: georef.latitude_deg, lon: georef.longitude_deg, height: georef.height_m };
     if (!window.Cesium) { fail('CesiumJS 未能载入。'); return; }
 
@@ -87,6 +93,32 @@
     msg.textContent = text;
     bar.style.width = '100%';
     bar.style.background = '#b84a3a';
+  }
+
+  function applyWorldHud(meta) {
+    const shape = (worldStats && worldStats.shape_yzx) || (meta && meta.array_shape_yzx) || [320, 912, 912];
+    const nonair = (meta && meta.nonair) || 0;
+    const paletteN = ((meta && meta.palette) || []).length;
+    const worldName = (meta && meta.world) || 'Qionghua';
+    const tri = (worldStats && worldStats.triangles) || 0;
+    const n = buildings.length;
+    const fmt = (x) => Number(x).toLocaleString('en-US');
+    const set = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
+    set('#brand-kicker', 'IMPERIALGARDEN · ' + String(worldName).toUpperCase());
+    set('#loader-kicker', 'IMPERIALGARDEN · ' + String(worldName).toUpperCase());
+    set('#stat-shape', `${shape[2]} × ${shape[1]} × ${shape[0]}`);
+    set('#stat-nonair', nonair ? fmt(nonair) : '—');
+    set('#stat-tri', tri ? fmt(tri) : '—');
+    set('#stat-tiles', '／ ' + fmt(TOTAL_TILES));
+    set('#stat-states', (paletteN ? paletteN - 1 : '—') + ' 种方块状态');
+    set('#stat-textures', (atlasInfo && atlasInfo.textures ? Object.keys(atlasInfo.textures).length : '—') + ' 张贴图');
+    set('#index-count', n + ' 处');
+    set('#btn-index-count', String(n));
+    set('#loader-foot', `${shape[2]} × ${shape[1]} × ${shape[0]} 体素 · ${tri ? fmt(tri) + ' 三角面 · ' : ''}原始精度`);
+    const ver = (meta && meta.version) || String(worldName).replace(/\D/g, '');
+    const l01 = $('#link-l01'), l02 = $('#link-l02');
+    if (l01) l01.href = `../drawings/Prqingyu_琼华宫${ver}_单色园林设计图.pdf`;
+    if (l02) l02.href = `../drawings/Prqingyu_琼华宫${ver}_主建筑屋顶层与主层平面.pdf`;
   }
 
   function initViewer() {
@@ -167,7 +199,8 @@
     const bg = new Cesium.Color(0.035, 0.06, 0.08, 0.86);
     for (const b of buildings) {
       const L = worldToLocal(b.position[0], b.position[1], b.position[2]);
-      const up = L.up + 26 + Math.min(22, Math.max(0, Math.max(b.size[0], b.size[1]) - 22) * 0.18);
+      const bsize = (b.size && b.size.length >= 2) ? b.size : [24, 22];
+      const up = L.up + 26 + Math.min(22, Math.max(0, Math.max(bsize[0], bsize[1]) - 22) * 0.18);
       const pos = localToWorld(L.east, L.north, up);
       const label = viewer.entities.add({
         position: pos,
@@ -221,7 +254,8 @@
     const el = document.querySelector('.building[data-no="' + b.number + '"]');
     if (el) el.classList.add('active');
     const L = worldToLocal(b.position[0], b.position[1], b.position[2]);
-    const span = Math.max(b.size[0], b.size[1]);
+    const bsize = (b.size && b.size.length >= 2) ? b.size : [24, 22];
+    const span = Math.max(bsize[0], bsize[1]);
     const levels = b.levels || 1;
     const target = localToWorld(L.east, L.north, L.up + Math.min(42, levels * 10 + span * 0.12));
     const radius = Math.max(16, span * 0.55);

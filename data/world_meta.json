@@ -1,14 +1,15 @@
 {
- "world": "Qionghua36",
- "source_npy": "E:/mcbuild/ImperialGarden/.local/site36.npy",
- "source_audit": "E:\\mcbuild\\ImperialGarden\\outputs\\Tianque36\\audit.json",
- "source_sha256": "eb6985b604235c6e1a17f0a903d45d59b7a115da1f2409a10b545af4a82fccab",
+ "world": "Qionghua45",
+ "version": 45,
+ "source_npy": "E:/mcbuild/ImperialGarden/.local/site45.npy",
+ "source_audit": "E:\\mcbuild\\ImperialGarden\\outputs\\Tianque45\\audit.json",
+ "source_sha256": "3d423ea61bcbb71726b01ff9a10a5016dd8c04a4d72dfa1abe9fd554929c2178",
  "array_shape_yzx": [
-  260,
+  320,
   912,
   912
  ],
- "nonair": 37887503,
+ "nonair": 38669797,
  "palette": [
   "air",
   "moss_block",
@@ -264,7 +265,19 @@
   "smooth_quartz_slab[type=top,waterlogged=false]",
   "smooth_stone_slab[type=bottom,waterlogged=false]",
   "stone_brick_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
-  "mangrove_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]"
+  "mangrove_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]",
+  "ochre_froglight[axis=z]",
+  "ochre_froglight[axis=x]",
+  "dark_oak_stairs[facing=south,half=top,shape=outer_right,waterlogged=false]",
+  "dark_oak_stairs[facing=east,half=top,shape=outer_right,waterlogged=false]",
+  "water[level=8]",
+  "water[level=1]",
+  "loom[facing=south]",
+  "crafting_table",
+  "smithing_table",
+  "stonecutter[facing=north]",
+  "cartography_table",
+  "cherry_wood[axis=y]"
  ],
  "buildings": [
   {
@@ -457,13 +470,14 @@
     -183
    ],
    "size": [
-    39,
-    39
+    45,
+    45
    ],
    "levels": 3,
    "lanterns": 14,
    "posts": 26,
-   "screens": 50
+   "screens": 50,
+   "top": 118
   },
   {
    "number": 12,
@@ -904,10 +918,15 @@
     19,
     19
    ],
-   "levels": 1,
+   "levels": 2,
    "lanterns": 0,
    "posts": 0,
-   "screens": 0
+   "screens": 0,
+   "sublevel": [
+    -250,
+    -46,
+    -97
+   ]
   },
   {
    "number": 34,
@@ -1129,9 +1148,9 @@
    "number": 45,
    "name": "西上院",
    "position": [
-    -110,
+    -157,
     18,
-    -402
+    -406
    ],
    "size": [
     31,
@@ -1144,9 +1163,9 @@
    "number": 46,
    "name": "西中院",
    "position": [
-    -75,
+    -86,
     11,
-    -402
+    -424
    ],
    "size": [
     31,
@@ -1159,9 +1178,9 @@
    "number": 47,
    "name": "西下院",
    "position": [
-    -75,
+    -108,
     16,
-    -365
+    -356
    ],
    "size": [
     31,
@@ -1174,9 +1193,9 @@
    "number": 48,
    "name": "东上院",
    "position": [
-    94,
+    150,
     10,
-    -402
+    -415
    ],
    "size": [
     31,
@@ -1189,9 +1208,9 @@
    "number": 49,
    "name": "东中院",
    "position": [
-    72,
+    70,
     17,
-    -365
+    -350
    ],
    "size": [
     31,
@@ -1204,9 +1223,9 @@
    "number": 50,
    "name": "东下院",
    "position": [
-    109,
+    143,
     10,
-    -365
+    -345
    ],
    "size": [
     31,
@@ -1304,6 +1323,411 @@
    ],
    "style": "yard",
    "levels": 1
+  },
+  {
+   "number": 57,
+   "name": "听荷亭",
+   "position": [
+    200,
+    63,
+    -61
+   ],
+   "size": [
+    13,
+    13
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 58,
+   "name": "问茗亭",
+   "position": [
+    244,
+    63,
+    -61
+   ],
+   "size": [
+    13,
+    13
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 59,
+   "name": "石泉藏室",
+   "position": [
+    -250,
+    16,
+    -92
+   ],
+   "size": [
+    29,
+    19
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 60,
+   "name": "水关货栈",
+   "position": [
+    -291,
+    13,
+    136
+   ],
+   "size": [
+    15,
+    13
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 61,
+   "name": "候渡亭",
+   "position": [
+    -255,
+    13,
+    125
+   ],
+   "size": [
+    11,
+    11
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 62,
+   "name": "双桅画舫",
+   "position": [
+    -248,
+    14,
+    165
+   ],
+   "size": [
+    39,
+    13
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 63,
+   "name": "迎客篷舟",
+   "position": [
+    -268,
+    12,
+    134
+   ],
+   "size": [
+    19,
+    7
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 64,
+   "name": "送客篷舟",
+   "position": [
+    -295,
+    12,
+    166
+   ],
+   "size": [
+    19,
+    7
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 65,
+   "name": "百草药坊",
+   "position": [
+    -207,
+    65,
+    -398
+   ],
+   "size": [
+    25,
+    19
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 66,
+   "name": "杏林学舍",
+   "position": [
+    -229,
+    64,
+    -355
+   ],
+   "size": [
+    25,
+    19
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 67,
+   "name": "松涧客舍",
+   "position": [
+    -244,
+    56,
+    -397
+   ],
+   "size": [
+    27,
+    19
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 68,
+   "name": "石泉浴房",
+   "position": [
+    -273,
+    51,
+    -385
+   ],
+   "size": [
+    27,
+    21
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 69,
+   "name": "竹西茶肆",
+   "position": [
+    -271,
+    55,
+    -347
+   ],
+   "size": [
+    23,
+    17
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 70,
+   "name": "梭云织坊",
+   "position": [
+    190,
+    67,
+    -396
+   ],
+   "size": [
+    25,
+    19
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 71,
+   "name": "溪东木作坊",
+   "position": [
+    201,
+    63,
+    -346
+   ],
+   "size": [
+    25,
+    19
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 72,
+   "name": "听竹客舍",
+   "position": [
+    227,
+    56,
+    -393
+   ],
+   "size": [
+    27,
+    19
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 73,
+   "name": "听涛茶肆",
+   "position": [
+    248,
+    58,
+    -333
+   ],
+   "size": [
+    23,
+    17
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 74,
+   "name": "东溪书院",
+   "position": [
+    269,
+    48,
+    -376
+   ],
+   "size": [
+    29,
+    19
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 75,
+   "name": "守山驿",
+   "position": [
+    173,
+    75,
+    -307
+   ],
+   "size": [
+    25,
+    19
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 76,
+   "name": "松风亭",
+   "position": [
+    216,
+    70,
+    -301
+   ],
+   "size": [
+    19,
+    17
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 77,
+   "name": "杏林药圃",
+   "position": [
+    -275,
+    48,
+    -414
+   ],
+   "size": [
+    23,
+    15
+   ],
+   "levels": 1,
+   "style": "home"
+  },
+  {
+   "number": 78,
+   "name": "绯云神樱",
+   "position": [
+    195,
+    79,
+    -193
+   ],
+   "size": [
+    44,
+    40
+   ],
+   "levels": 1,
+   "style": "blossom"
+  },
+  {
+   "number": 79,
+   "name": "书院春樱",
+   "position": [
+    163,
+    75,
+    -181
+   ],
+   "size": [
+    24,
+    22
+   ],
+   "levels": 1,
+   "style": "blossom"
+  },
+  {
+   "number": 80,
+   "name": "谷底垂樱",
+   "position": [
+    201,
+    49,
+    -247
+   ],
+   "size": [
+    25,
+    22
+   ],
+   "levels": 1,
+   "style": "blossom"
+  },
+  {
+   "number": 81,
+   "name": "听泉神樱",
+   "position": [
+    -168,
+    104,
+    -196
+   ],
+   "size": [
+    40,
+    36
+   ],
+   "levels": 1,
+   "style": "blossom"
+  },
+  {
+   "number": 82,
+   "name": "松径晚樱",
+   "position": [
+    -143,
+    79,
+    -254
+   ],
+   "size": [
+    27,
+    24
+   ],
+   "levels": 1,
+   "style": "blossom"
+  },
+  {
+   "number": 83,
+   "name": "西岭山樱",
+   "position": [
+    -173,
+    86,
+    -302
+   ],
+   "size": [
+    23,
+    21
+   ],
+   "levels": 1,
+   "style": "blossom"
   }
  ],
  "roofs": [

@@ -1,19 +1,19 @@
 {
- "source": "E:\\mcbuild\\ImperialGarden\\.local\\site36.npy",
- "world": "Qionghua36",
+ "source": "E:\\mcbuild\\ImperialGarden\\.local\\site45.npy",
+ "world": "Qionghua45",
  "tile_blocks": 64,
  "tiles": 225,
  "empty_tiles": 0,
- "quads": 4693600,
- "triangles": 9387200,
+ "quads": 5273979,
+ "triangles": 10547958,
  "layers_quads": {
-  "opaque": 3505441,
-  "cutout": 864043,
-  "glass": 43591,
-  "water": 280525
+  "opaque": 4014445,
+  "cutout": 931574,
+  "glass": 45984,
+  "water": 281976
  },
- "glb_bytes": 537388240,
- "seconds": 4.0,
+ "glb_bytes": 607566708,
+ "seconds": 4.2,
  "results": [
   {
    "tile": [
@@ -29,16 +29,16 @@
     912
    ],
    "layers": {
-    "opaque": 5608,
-    "cutout": 2943,
+    "opaque": 6464,
+    "cutout": 3066,
     "glass": 0,
-    "water": 0
+    "water": 206
    },
-   "quads": 8551,
-   "triangles": 17102,
-   "glb_bytes": 926212,
+   "quads": 9736,
+   "triangles": 19472,
+   "glb_bytes": 1054912,
    "file": "t00_00.glb",
-   "sec": 0.05
+   "sec": 0.06
   },
   {
    "tile": [
@@ -54,16 +54,16 @@
     912
    ],
    "layers": {
-    "opaque": 6477,
-    "cutout": 1966,
+    "opaque": 7764,
+    "cutout": 2703,
     "glass": 0,
-    "water": 0
+    "water": 113
    },
-   "quads": 8443,
-   "triangles": 16886,
-   "glb_bytes": 914548,
+   "quads": 10580,
+   "triangles": 21160,
+   "glb_bytes": 1146044,
    "file": "t00_01.glb",
-   "sec": 0.05
+   "sec": 0.07
   },
   {
    "tile": [
@@ -79,16 +79,16 @@
     912
    ],
    "layers": {
-    "opaque": 6332,
-    "cutout": 1609,
+    "opaque": 10566,
+    "cutout": 3388,
     "glass": 0,
-    "water": 0
+    "water": 358
    },
-   "quads": 7941,
-   "triangles": 15882,
-   "glb_bytes": 860336,
+   "quads": 14312,
+   "triangles": 28624,
+   "glb_bytes": 1549116,
    "file": "t00_02.glb",
-   "sec": 0.04
+   "sec": 0.07
   },
   {
    "tile": [
@@ -104,16 +104,16 @@
     912
    ],
    "layers": {
-    "opaque": 7767,
-    "cutout": 2466,
-    "glass": 0,
-    "water": 0
+    "opaque": 16140,
+    "cutout": 3356,
+    "glass": 244,
+    "water": 113
    },
-   "quads": 10233,
-   "triangles": 20466,
-   "glb_bytes": 1107876,
+   "quads": 19853,
+   "triangles": 39706,
+   "glb_bytes": 2148248,
    "file": "t00_03.glb",
-   "sec": 0.07
+   "sec": 0.14
   },
   {
    "tile": [
@@ -129,16 +129,16 @@
     912
    ],
    "layers": {
-    "opaque": 8396,
-    "cutout": 1974,
-    "glass": 0,
-    "water": 0
+    "opaque": 17493,
+    "cutout": 4857,
+    "glass": 204,
+    "water": 284
    },
-   "quads": 10370,
-   "triangles": 20740,
-   "glb_bytes": 1122672,
+   "quads": 22838,
+   "triangles": 45676,
+   "glb_bytes": 2680536,
    "file": "t00_04.glb",
-   "sec": 0.05
+   "sec": 0.17
   },
   {
    "tile": [
@@ -154,16 +154,16 @@
     912
    ],
    "layers": {
-    "opaque": 15365,
-    "cutout": 2180,
-    "glass": 240,
-    "water": 0
+    "opaque": 16705,
+    "cutout": 5459,
+    "glass": 156,
+    "water": 217
    },
-   "quads": 17785,
-   "triangles": 35570,
-   "glb_bytes": 1924188,
+   "quads": 22537,
+   "triangles": 45074,
+   "glb_bytes": 2638568,
    "file": "t00_05.glb",
-   "sec": 0.11
+   "sec": 0.19
   },
   {
    "tile": [
@@ -179,14 +179,14 @@
     912
    ],
    "layers": {
-    "opaque": 20865,
-    "cutout": 4863,
-    "glass": 298,
-    "water": 288
+    "opaque": 21460,
+    "cutout": 8164,
+    "glass": 226,
+    "water": 427
    },
-   "quads": 26314,
-   "triangles": 52628,
-   "glb_bytes": 3096420,
+   "quads": 30277,
+   "triangles": 60554,
+   "glb_bytes": 3531568,
    "file": "t00_06.glb",
    "sec": 0.12
   },
@@ -204,16 +204,16 @@
     912
    ],
    "layers": {
-    "opaque": 22042,
-    "cutout": 7212,
+    "opaque": 24015,
+    "cutout": 12761,
     "glass": 164,
-    "water": 536
+    "water": 865
    },
-   "quads": 29954,
-   "triangles": 59908,
-   "glb_bytes": 3503660,
+   "quads": 37805,
+   "triangles": 75610,
+   "glb_bytes": 4375252,
    "file": "t00_07.glb",
-   "sec": 0.15
+   "sec": 0.16
   },
   {
    "tile": [
@@ -229,16 +229,16 @@
     912
    ],
    "layers": {
-    "opaque": 12960,
-    "cutout": 2078,
-    "glass": 156,
-    "water": 0
+    "opaque": 11617,
+    "cutout": 7270,
+    "glass": 0,
+    "water": 116
    },
-   "quads": 15194,
-   "triangles": 30388,
-   "glb_bytes": 1644372,
+   "quads": 19003,
+   "triangles": 38006,
+   "glb_bytes": 2055736,
    "file": "t00_08.glb",
-   "sec": 0.12
+   "sec": 0.1
   },
   {
    "tile": [
@@ -254,16 +254,16 @@
     912
    ],
    "layers": {
-    "opaque": 7591,
-    "cutout": 1074,
-    "glass": 0,
-    "water": 0
+    "opaque": 17004,
+    "cutout": 3389,
+    "glass": 191,
+    "water": 246
    },
-   "quads": 8665,
-   "triangles": 17330,
-   "glb_bytes": 938528,
+   "quads": 20830,
+   "triangles": 41660,
+   "glb_bytes": 2457800,
    "file": "t00_09.glb",
-   "sec": 0.09
+   "sec": 0.15
   },
   {
    "tile": [
@@ -279,16 +279,16 @@
     912
    ],
    "layers": {
-    "opaque": 8117,
-    "cutout": 3195,
-    "glass": 0,
-    "water": 0
+    "opaque": 14527,
+    "cutout": 2803,
+    "glass": 169,
+    "water": 266
    },
-   "quads": 11312,
-   "triangles": 22624,
-   "glb_bytes": 1224412,
+   "quads": 17765,
+   "triangles": 35530,
+   "glb_bytes": 1922748,
    "file": "t00_10.glb",
-   "sec": 0.09
+   "sec": 0.1
   },
   {
    "tile": [
@@ -304,16 +304,16 @@
     912
    ],
    "layers": {
-    "opaque": 6969,
-    "cutout": 2599,
+    "opaque": 9234,
+    "cutout": 4440,
     "glass": 0,
-    "water": 0
+    "water": 115
    },
-   "quads": 9568,
-   "triangles": 19136,
-   "glb_bytes": 1036056,
+   "quads": 13789,
+   "triangles": 27578,
+   "glb_bytes": 1492624,
    "file": "t00_11.glb",
-   "sec": 0.05
+   "sec": 0.08
   },
   {
    "tile": [
@@ -329,16 +329,16 @@
     912
    ],
    "layers": {
-    "opaque": 6508,
-    "cutout": 3091,
+    "opaque": 7765,
+    "cutout": 4471,
     "glass": 0,
-    "water": 0
+    "water": 332
    },
-   "quads": 9599,
-   "triangles": 19198,
-   "glb_bytes": 1039404,
+   "quads": 12568,
+   "triangles": 25136,
+   "glb_bytes": 1360772,
    "file": "t00_12.glb",
-   "sec": 0.04
+   "sec": 0.05
   },
   {
    "tile": [
@@ -354,16 +354,16 @@
     912
    ],
    "layers": {
-    "opaque": 6083,
-    "cutout": 3178,
+    "opaque": 6894,
+    "cutout": 4351,
     "glass": 0,
-    "water": 43
+    "water": 128
    },
-   "quads": 9304,
-   "triangles": 18608,
-   "glb_bytes": 1008236,
+   "quads": 11373,
+   "triangles": 22746,
+   "glb_bytes": 1231692,
    "file": "t00_13.glb",
-   "sec": 0.04
+   "sec": 0.05
   },
   {
    "tile": [
@@ -379,14 +379,14 @@
     912
    ],
    "layers": {
-    "opaque": 1297,
+    "opaque": 1306,
     "cutout": 0,
     "glass": 0,
     "water": 132
    },
-   "quads": 1429,
-   "triangles": 2858,
-   "glb_bytes": 157024,
+   "quads": 1438,
+   "triangles": 2876,
+   "glb_bytes": 157996,
    "file": "t00_14.glb",
    "sec": 0.01
   },
@@ -413,7 +413,7 @@
    "triangles": 25328,
    "glb_bytes": 1370424,
    "file": "t01_00.glb",
-   "sec": 0.05
+   "sec": 0.08
   },
   {
    "tile": [
@@ -438,7 +438,7 @@
    "triangles": 32278,
    "glb_bytes": 1745728,
    "file": "t01_01.glb",
-   "sec": 0.08
+   "sec": 0.16
   },
   {
    "tile": [
@@ -454,16 +454,16 @@
     848
    ],
    "layers": {
-    "opaque": 8120,
-    "cutout": 8043,
-    "glass": 0,
-    "water": 0
+    "opaque": 14226,
+    "cutout": 6771,
+    "glass": 252,
+    "water": 62
    },
-   "quads": 16163,
-   "triangles": 32326,
-   "glb_bytes": 1748320,
+   "quads": 21311,
+   "triangles": 42622,
+   "glb_bytes": 2305700,
    "file": "t01_02.glb",
-   "sec": 0.13
+   "sec": 0.17
   },
   {
    "tile": [
@@ -479,16 +479,16 @@
     848
    ],
    "layers": {
-    "opaque": 8210,
-    "cutout": 10687,
-    "glass": 0,
+    "opaque": 17545,
+    "cutout": 6866,
+    "glass": 230,
     "water": 0
    },
-   "quads": 18897,
-   "triangles": 37794,
-   "glb_bytes": 2043596,
+   "quads": 24641,
+   "triangles": 49282,
+   "glb_bytes": 2875184,
    "file": "t01_03.glb",
-   "sec": 0.17
+   "sec": 0.21
   },
   {
    "tile": [
@@ -504,14 +504,14 @@
     848
    ],
    "layers": {
-    "opaque": 8672,
-    "cutout": 8380,
+    "opaque": 11479,
+    "cutout": 8743,
     "glass": 0,
     "water": 0
    },
-   "quads": 17052,
-   "triangles": 34104,
-   "glb_bytes": 1844336,
+   "quads": 20222,
+   "triangles": 40444,
+   "glb_bytes": 2186700,
    "file": "t01_04.glb",
    "sec": 0.17
   },
@@ -529,16 +529,16 @@
     848
    ],
    "layers": {
-    "opaque": 15590,
-    "cutout": 9215,
-    "glass": 84,
+    "opaque": 15581,
+    "cutout": 6294,
+    "glass": 156,
     "water": 0
    },
-   "quads": 24889,
-   "triangles": 49778,
-   "glb_bytes": 2691428,
+   "quads": 22031,
+   "triangles": 44062,
+   "glb_bytes": 2382764,
    "file": "t01_05.glb",
-   "sec": 0.23
+   "sec": 0.17
   },
   {
    "tile": [
@@ -554,16 +554,16 @@
     848
    ],
    "layers": {
-    "opaque": 29769,
-    "cutout": 10303,
-    "glass": 72,
+    "opaque": 25873,
+    "cutout": 12370,
+    "glass": 0,
     "water": 318
    },
-   "quads": 40462,
-   "triangles": 80924,
-   "glb_bytes": 4731252,
+   "quads": 38561,
+   "triangles": 77122,
+   "glb_bytes": 4478500,
    "file": "t01_06.glb",
-   "sec": 0.19
+   "sec": 0.23
   },
   {
    "tile": [
@@ -579,16 +579,16 @@
     848
    ],
    "layers": {
-    "opaque": 31606,
-    "cutout": 10063,
+    "opaque": 32240,
+    "cutout": 12269,
     "glass": 0,
-    "water": 455
+    "water": 452
    },
-   "quads": 42124,
-   "triangles": 84248,
-   "glb_bytes": 4932100,
+   "quads": 44961,
+   "triangles": 89922,
+   "glb_bytes": 5246104,
    "file": "t01_07.glb",
-   "sec": 0.22
+   "sec": 0.24
   },
   {
    "tile": [
@@ -604,16 +604,16 @@
     848
    ],
    "layers": {
-    "opaque": 18525,
-    "cutout": 4674,
-    "glass": 312,
+    "opaque": 15846,
+    "cutout": 6504,
+    "glass": 156,
     "water": 0
    },
-   "quads": 23511,
-   "triangles": 47022,
-   "glb_bytes": 2764908,
+   "quads": 22506,
+   "triangles": 45012,
+   "glb_bytes": 2434064,
    "file": "t01_08.glb",
-   "sec": 0.22
+   "sec": 0.25
   },
   {
    "tile": [
@@ -629,14 +629,14 @@
     848
    ],
    "layers": {
-    "opaque": 9555,
-    "cutout": 10420,
-    "glass": 0,
+    "opaque": 14934,
+    "cutout": 4887,
+    "glass": 168,
     "water": 0
    },
-   "quads": 19975,
-   "triangles": 39950,
-   "glb_bytes": 2160020,
+   "quads": 19989,
+   "triangles": 39978,
+   "glb_bytes": 2162232,
    "file": "t01_09.glb",
    "sec": 0.18
   },
@@ -654,16 +654,16 @@
     848
    ],
    "layers": {
-    "opaque": 8959,
-    "cutout": 10301,
-    "glass": 0,
+    "opaque": 18498,
+    "cutout": 6734,
+    "glass": 292,
     "water": 0
    },
-   "quads": 19260,
-   "triangles": 38520,
-   "glb_bytes": 2082800,
+   "quads": 25524,
+   "triangles": 51048,
+   "glb_bytes": 2981988,
    "file": "t01_10.glb",
-   "sec": 0.13
+   "sec": 0.18
   },
   {
    "tile": [
@@ -679,16 +679,16 @@
     848
    ],
    "layers": {
-    "opaque": 8252,
-    "cutout": 6839,
-    "glass": 0,
+    "opaque": 15136,
+    "cutout": 6374,
+    "glass": 168,
     "water": 0
    },
-   "quads": 15091,
-   "triangles": 30182,
-   "glb_bytes": 1632544,
+   "quads": 21678,
+   "triangles": 43356,
+   "glb_bytes": 2344636,
    "file": "t01_11.glb",
-   "sec": 0.09
+   "sec": 0.11
   },
   {
    "tile": [
@@ -738,7 +738,7 @@
    "triangles": 28786,
    "glb_bytes": 1557160,
    "file": "t01_13.glb",
-   "sec": 0.06
+   "sec": 0.07
   },
   {
    "tile": [
@@ -813,7 +813,7 @@
    "triangles": 46370,
    "glb_bytes": 2506700,
    "file": "t02_01.glb",
-   "sec": 0.16
+   "sec": 0.21
   },
   {
    "tile": [
@@ -838,7 +838,7 @@
    "triangles": 43776,
    "glb_bytes": 2366628,
    "file": "t02_02.glb",
-   "sec": 0.28
+   "sec": 0.26
   },
   {
    "tile": [
@@ -854,16 +854,16 @@
     784
    ],
    "layers": {
-    "opaque": 12513,
-    "cutout": 9345,
+    "opaque": 15820,
+    "cutout": 9283,
     "glass": 0,
     "water": 0
    },
-   "quads": 21858,
-   "triangles": 43716,
-   "glb_bytes": 2363388,
+   "quads": 25103,
+   "triangles": 50206,
+   "glb_bytes": 2713848,
    "file": "t02_03.glb",
-   "sec": 0.3
+   "sec": 0.29
   },
   {
    "tile": [
@@ -879,16 +879,16 @@
     784
    ],
    "layers": {
-    "opaque": 9477,
-    "cutout": 9982,
+    "opaque": 12230,
+    "cutout": 12631,
     "glass": 0,
     "water": 0
    },
-   "quads": 19459,
-   "triangles": 38918,
-   "glb_bytes": 2104296,
+   "quads": 24861,
+   "triangles": 49722,
+   "glb_bytes": 2687712,
    "file": "t02_04.glb",
-   "sec": 0.23
+   "sec": 0.26
   },
   {
    "tile": [
@@ -904,16 +904,16 @@
     784
    ],
    "layers": {
-    "opaque": 15168,
-    "cutout": 11726,
+    "opaque": 24806,
+    "cutout": 11846,
     "glass": 0,
     "water": 0
    },
-   "quads": 26894,
-   "triangles": 53788,
-   "glb_bytes": 2907276,
+   "quads": 36652,
+   "triangles": 73304,
+   "glb_bytes": 4258816,
    "file": "t02_05.glb",
-   "sec": 0.24
+   "sec": 0.26
   },
   {
    "tile": [
@@ -929,16 +929,16 @@
     784
    ],
    "layers": {
-    "opaque": 42629,
-    "cutout": 10403,
+    "opaque": 55934,
+    "cutout": 10888,
     "glass": 0,
-    "water": 1909
+    "water": 1882
    },
-   "quads": 54941,
-   "triangles": 109882,
-   "glb_bytes": 6448608,
+   "quads": 68704,
+   "triangles": 137408,
+   "glb_bytes": 8094672,
    "file": "t02_06.glb",
-   "sec": 0.19
+   "sec": 0.18
   },
   {
    "tile": [
@@ -954,16 +954,16 @@
     784
    ],
    "layers": {
-    "opaque": 46245,
-    "cutout": 11859,
-    "glass": 79,
-    "water": 3154
+    "opaque": 51990,
+    "cutout": 12290,
+    "glass": 88,
+    "water": 3120
    },
-   "quads": 61337,
-   "triangles": 122674,
-   "glb_bytes": 7183468,
+   "quads": 67488,
+   "triangles": 134976,
+   "glb_bytes": 7916716,
    "file": "t02_07.glb",
-   "sec": 0.17
+   "sec": 0.18
   },
   {
    "tile": [
@@ -979,16 +979,16 @@
     784
    ],
    "layers": {
-    "opaque": 22140,
-    "cutout": 8319,
+    "opaque": 38864,
+    "cutout": 8508,
     "glass": 0,
     "water": 47
    },
-   "quads": 30506,
-   "triangles": 61012,
-   "glb_bytes": 3563744,
+   "quads": 47419,
+   "triangles": 94838,
+   "glb_bytes": 5591044,
    "file": "t02_08.glb",
-   "sec": 0.31
+   "sec": 0.3
   },
   {
    "tile": [
@@ -1004,16 +1004,16 @@
     784
    ],
    "layers": {
-    "opaque": 10113,
-    "cutout": 9263,
-    "glass": 0,
+    "opaque": 15976,
+    "cutout": 8106,
+    "glass": 156,
     "water": 0
    },
-   "quads": 19376,
-   "triangles": 38752,
-   "glb_bytes": 2095332,
+   "quads": 24238,
+   "triangles": 48476,
+   "glb_bytes": 2621120,
    "file": "t02_09.glb",
-   "sec": 0.24
+   "sec": 0.28
   },
   {
    "tile": [
@@ -1029,16 +1029,16 @@
     784
    ],
    "layers": {
-    "opaque": 9195,
-    "cutout": 8576,
-    "glass": 0,
+    "opaque": 13311,
+    "cutout": 5326,
+    "glass": 24,
     "water": 0
    },
-   "quads": 17771,
-   "triangles": 35542,
-   "glb_bytes": 1921988,
+   "quads": 18661,
+   "triangles": 37322,
+   "glb_bytes": 2018792,
    "file": "t02_10.glb",
-   "sec": 0.16
+   "sec": 0.13
   },
   {
    "tile": [
@@ -1054,16 +1054,16 @@
     784
    ],
    "layers": {
-    "opaque": 12398,
-    "cutout": 9861,
+    "opaque": 12754,
+    "cutout": 9797,
     "glass": 0,
     "water": 0
    },
-   "quads": 22259,
-   "triangles": 44518,
-   "glb_bytes": 2406696,
+   "quads": 22551,
+   "triangles": 45102,
+   "glb_bytes": 2438232,
    "file": "t02_11.glb",
-   "sec": 0.19
+   "sec": 0.14
   },
   {
    "tile": [
@@ -1088,7 +1088,7 @@
    "triangles": 39232,
    "glb_bytes": 2121252,
    "file": "t02_12.glb",
-   "sec": 0.15
+   "sec": 0.11
   },
   {
    "tile": [
@@ -1113,7 +1113,7 @@
    "triangles": 28988,
    "glb_bytes": 1568072,
    "file": "t02_13.glb",
-   "sec": 0.13
+   "sec": 0.12
   },
   {
    "tile": [
@@ -1138,7 +1138,7 @@
    "triangles": 2980,
    "glb_bytes": 162928,
    "file": "t02_14.glb",
-   "sec": 0.01
+   "sec": 0.02
   },
   {
    "tile": [
@@ -1154,16 +1154,16 @@
     720
    ],
    "layers": {
-    "opaque": 11120,
-    "cutout": 6413,
+    "opaque": 27262,
+    "cutout": 4955,
     "glass": 0,
     "water": 0
    },
-   "quads": 17533,
-   "triangles": 35066,
-   "glb_bytes": 1896280,
+   "quads": 32217,
+   "triangles": 64434,
+   "glb_bytes": 3809304,
    "file": "t03_00.glb",
-   "sec": 0.18
+   "sec": 0.23
   },
   {
    "tile": [
@@ -1179,16 +1179,16 @@
     720
    ],
    "layers": {
-    "opaque": 16232,
-    "cutout": 8108,
+    "opaque": 17765,
+    "cutout": 8324,
     "glass": 0,
     "water": 0
    },
-   "quads": 24340,
-   "triangles": 48680,
-   "glb_bytes": 2631440,
+   "quads": 26089,
+   "triangles": 52178,
+   "glb_bytes": 3033516,
    "file": "t03_01.glb",
-   "sec": 0.47
+   "sec": 0.45
   },
   {
    "tile": [
@@ -1204,16 +1204,16 @@
     720
    ],
    "layers": {
-    "opaque": 44206,
-    "cutout": 2598,
+    "opaque": 44516,
+    "cutout": 2630,
     "glass": 448,
     "water": 0
    },
-   "quads": 47252,
-   "triangles": 94504,
-   "glb_bytes": 5637120,
+   "quads": 47594,
+   "triangles": 95188,
+   "glb_bytes": 5677776,
    "file": "t03_02.glb",
-   "sec": 0.5
+   "sec": 0.45
   },
   {
    "tile": [
@@ -1229,16 +1229,16 @@
     720
    ],
    "layers": {
-    "opaque": 18885,
-    "cutout": 10087,
+    "opaque": 22330,
+    "cutout": 10241,
     "glass": 0,
     "water": 484
    },
-   "quads": 29456,
-   "triangles": 58912,
-   "glb_bytes": 3411296,
+   "quads": 33055,
+   "triangles": 66110,
+   "glb_bytes": 3841332,
    "file": "t03_03.glb",
-   "sec": 0.46
+   "sec": 0.48
   },
   {
    "tile": [
@@ -1254,16 +1254,16 @@
     720
    ],
    "layers": {
-    "opaque": 16835,
-    "cutout": 8572,
+    "opaque": 20129,
+    "cutout": 14871,
     "glass": 0,
     "water": 0
    },
-   "quads": 25407,
-   "triangles": 50814,
-   "glb_bytes": 2948700,
+   "quads": 35000,
+   "triangles": 70000,
+   "glb_bytes": 4024272,
    "file": "t03_04.glb",
-   "sec": 0.35
+   "sec": 0.38
   },
   {
    "tile": [
@@ -1279,16 +1279,16 @@
     720
    ],
    "layers": {
-    "opaque": 27042,
-    "cutout": 7200,
+    "opaque": 27195,
+    "cutout": 7721,
     "glass": 0,
     "water": 0
    },
-   "quads": 34242,
-   "triangles": 68484,
-   "glb_bytes": 4025368,
+   "quads": 34916,
+   "triangles": 69832,
+   "glb_bytes": 4099996,
    "file": "t03_05.glb",
-   "sec": 0.39
+   "sec": 0.3
   },
   {
    "tile": [
@@ -1304,16 +1304,16 @@
     720
    ],
    "layers": {
-    "opaque": 38717,
-    "cutout": 3292,
+    "opaque": 39255,
+    "cutout": 3354,
     "glass": 0,
     "water": 30
    },
-   "quads": 42039,
-   "triangles": 84078,
-   "glb_bytes": 5008236,
+   "quads": 42639,
+   "triangles": 85278,
+   "glb_bytes": 5079492,
    "file": "t03_06.glb",
-   "sec": 0.4
+   "sec": 0.51
   },
   {
    "tile": [
@@ -1329,16 +1329,16 @@
     720
    ],
    "layers": {
-    "opaque": 28741,
-    "cutout": 4767,
+    "opaque": 29536,
+    "cutout": 4873,
     "glass": 0,
     "water": 0
    },
-   "quads": 33508,
-   "triangles": 67016,
-   "glb_bytes": 3966488,
+   "quads": 34409,
+   "triangles": 68818,
+   "glb_bytes": 4073336,
    "file": "t03_07.glb",
-   "sec": 0.31
+   "sec": 0.38
   },
   {
    "tile": [
@@ -1354,16 +1354,16 @@
     720
    ],
    "layers": {
-    "opaque": 30108,
-    "cutout": 4868,
-    "glass": 375,
+    "opaque": 33231,
+    "cutout": 5071,
+    "glass": 363,
     "water": 0
    },
-   "quads": 35351,
-   "triangles": 70702,
-   "glb_bytes": 4182632,
+   "quads": 38665,
+   "triangles": 77330,
+   "glb_bytes": 4578020,
    "file": "t03_08.glb",
-   "sec": 0.48
+   "sec": 0.4
   },
   {
    "tile": [
@@ -1379,16 +1379,16 @@
     720
    ],
    "layers": {
-    "opaque": 26823,
-    "cutout": 8833,
+    "opaque": 34348,
+    "cutout": 10124,
     "glass": 1547,
     "water": 0
    },
-   "quads": 37203,
-   "triangles": 74406,
-   "glb_bytes": 4343232,
+   "quads": 46019,
+   "triangles": 92038,
+   "glb_bytes": 5385660,
    "file": "t03_09.glb",
-   "sec": 0.34
+   "sec": 0.29
   },
   {
    "tile": [
@@ -1404,16 +1404,16 @@
     720
    ],
    "layers": {
-    "opaque": 34857,
-    "cutout": 7962,
+    "opaque": 40743,
+    "cutout": 13591,
     "glass": 739,
     "water": 0
    },
-   "quads": 43558,
-   "triangles": 87116,
-   "glb_bytes": 5125980,
+   "quads": 55073,
+   "triangles": 110146,
+   "glb_bytes": 6440232,
    "file": "t03_10.glb",
-   "sec": 0.22
+   "sec": 0.23
   },
   {
    "tile": [
@@ -1429,16 +1429,16 @@
     720
    ],
    "layers": {
-    "opaque": 29199,
-    "cutout": 7224,
+    "opaque": 31044,
+    "cutout": 7282,
     "glass": 548,
     "water": 0
    },
-   "quads": 36971,
-   "triangles": 73942,
-   "glb_bytes": 4346684,
+   "quads": 38874,
+   "triangles": 77748,
+   "glb_bytes": 4574348,
    "file": "t03_11.glb",
-   "sec": 0.43
+   "sec": 0.45
   },
   {
    "tile": [
@@ -1454,16 +1454,16 @@
     720
    ],
    "layers": {
-    "opaque": 34062,
-    "cutout": 5628,
-    "glass": 918,
-    "water": 5
+    "opaque": 37998,
+    "cutout": 5967,
+    "glass": 934,
+    "water": 24
    },
-   "quads": 40613,
-   "triangles": 81226,
-   "glb_bytes": 4799072,
+   "quads": 44923,
+   "triangles": 89846,
+   "glb_bytes": 5311784,
    "file": "t03_12.glb",
-   "sec": 0.56
+   "sec": 0.44
   },
   {
    "tile": [
@@ -1479,14 +1479,14 @@
     720
    ],
    "layers": {
-    "opaque": 24985,
-    "cutout": 8082,
+    "opaque": 26101,
+    "cutout": 8144,
     "glass": 0,
     "water": 0
    },
-   "quads": 33067,
-   "triangles": 66134,
-   "glb_bytes": 3873784,
+   "quads": 34245,
+   "triangles": 68490,
+   "glb_bytes": 4014400,
    "file": "t03_13.glb",
    "sec": 0.34
   },
@@ -1513,7 +1513,7 @@
    "triangles": 3668,
    "glb_bytes": 200080,
    "file": "t03_14.glb",
-   "sec": 0.02
+   "sec": 0.01
   },
   {
    "tile": [
@@ -1529,16 +1529,16 @@
     656
    ],
    "layers": {
-    "opaque": 14223,
-    "cutout": 8988,
+    "opaque": 47033,
+    "cutout": 5882,
     "glass": 0,
     "water": 0
    },
-   "quads": 23211,
-   "triangles": 46422,
-   "glb_bytes": 2509508,
+   "quads": 52915,
+   "triangles": 105830,
+   "glb_bytes": 6281940,
    "file": "t04_00.glb",
-   "sec": 0.29
+   "sec": 0.33
   },
   {
    "tile": [
@@ -1554,16 +1554,16 @@
     656
    ],
    "layers": {
-    "opaque": 31085,
-    "cutout": 6035,
+    "opaque": 37714,
+    "cutout": 6011,
     "glass": 168,
     "water": 0
    },
-   "quads": 37288,
-   "triangles": 74576,
-   "glb_bytes": 4403544,
+   "quads": 43893,
+   "triangles": 87786,
+   "glb_bytes": 5196432,
    "file": "t04_01.glb",
-   "sec": 0.38
+   "sec": 0.46
   },
   {
    "tile": [
@@ -1579,16 +1579,16 @@
     656
    ],
    "layers": {
-    "opaque": 39354,
-    "cutout": 5680,
+    "opaque": 41328,
+    "cutout": 5063,
     "glass": 434,
     "water": 0
    },
-   "quads": 45468,
-   "triangles": 90936,
-   "glb_bytes": 5386220,
+   "quads": 46825,
+   "triangles": 93650,
+   "glb_bytes": 5556464,
    "file": "t04_02.glb",
-   "sec": 0.31
+   "sec": 0.39
   },
   {
    "tile": [
@@ -1604,16 +1604,16 @@
     656
    ],
    "layers": {
-    "opaque": 30902,
-    "cutout": 3894,
-    "glass": 2247,
-    "water": 1129
+    "opaque": 37136,
+    "cutout": 3939,
+    "glass": 2183,
+    "water": 1086
    },
-   "quads": 38172,
-   "triangles": 76344,
-   "glb_bytes": 4497540,
+   "quads": 44344,
+   "triangles": 88688,
+   "glb_bytes": 5238924,
    "file": "t04_03.glb",
-   "sec": 0.37
+   "sec": 0.31
   },
   {
    "tile": [
@@ -1629,16 +1629,16 @@
     656
    ],
    "layers": {
-    "opaque": 35232,
-    "cutout": 9197,
-    "glass": 1598,
-    "water": 225
+    "opaque": 41301,
+    "cutout": 13974,
+    "glass": 1595,
+    "water": 137
    },
-   "quads": 46252,
-   "triangles": 92504,
-   "glb_bytes": 5422132,
+   "quads": 57007,
+   "triangles": 114014,
+   "glb_bytes": 6656508,
    "file": "t04_04.glb",
-   "sec": 0.34
+   "sec": 0.33
   },
   {
    "tile": [
@@ -1663,7 +1663,7 @@
    "triangles": 69226,
    "glb_bytes": 4054136,
    "file": "t04_05.glb",
-   "sec": 0.25
+   "sec": 0.3
   },
   {
    "tile": [
@@ -1679,16 +1679,16 @@
     656
    ],
    "layers": {
-    "opaque": 46222,
-    "cutout": 4064,
-    "glass": 262,
+    "opaque": 51918,
+    "cutout": 6234,
+    "glass": 597,
     "water": 0
    },
-   "quads": 50548,
-   "triangles": 101096,
-   "glb_bytes": 6017280,
+   "quads": 58749,
+   "triangles": 117498,
+   "glb_bytes": 6971336,
    "file": "t04_06.glb",
-   "sec": 0.29
+   "sec": 0.23
   },
   {
    "tile": [
@@ -1704,16 +1704,16 @@
     656
    ],
    "layers": {
-    "opaque": 64519,
-    "cutout": 2510,
-    "glass": 676,
+    "opaque": 74696,
+    "cutout": 7278,
+    "glass": 913,
     "water": 0
    },
-   "quads": 67705,
-   "triangles": 135410,
-   "glb_bytes": 8089808,
+   "quads": 82887,
+   "triangles": 165774,
+   "glb_bytes": 9851588,
    "file": "t04_07.glb",
-   "sec": 0.3
+   "sec": 0.34
   },
   {
    "tile": [
@@ -1729,16 +1729,16 @@
     656
    ],
    "layers": {
-    "opaque": 28407,
-    "cutout": 7120,
+    "opaque": 28409,
+    "cutout": 7123,
     "glass": 0,
     "water": 0
    },
-   "quads": 35527,
-   "triangles": 71054,
-   "glb_bytes": 4180528,
+   "quads": 35532,
+   "triangles": 71064,
+   "glb_bytes": 4181092,
    "file": "t04_08.glb",
-   "sec": 0.23
+   "sec": 0.26
   },
   {
    "tile": [
@@ -1754,16 +1754,16 @@
     656
    ],
    "layers": {
-    "opaque": 34079,
-    "cutout": 7087,
+    "opaque": 37218,
+    "cutout": 10963,
     "glass": 146,
     "water": 0
    },
-   "quads": 41312,
-   "triangles": 82624,
-   "glb_bytes": 4874064,
+   "quads": 48327,
+   "triangles": 96654,
+   "glb_bytes": 5669356,
    "file": "t04_09.glb",
-   "sec": 0.24
+   "sec": 0.23
   },
   {
    "tile": [
@@ -1779,16 +1779,16 @@
     656
    ],
    "layers": {
-    "opaque": 28333,
-    "cutout": 5507,
+    "opaque": 40082,
+    "cutout": 11660,
     "glass": 1535,
     "water": 0
    },
-   "quads": 35375,
-   "triangles": 70750,
-   "glb_bytes": 4163924,
+   "quads": 53277,
+   "triangles": 106554,
+   "glb_bytes": 6238344,
    "file": "t04_10.glb",
-   "sec": 0.24
+   "sec": 0.23
   },
   {
    "tile": [
@@ -1804,16 +1804,16 @@
     656
    ],
    "layers": {
-    "opaque": 56341,
-    "cutout": 5760,
-    "glass": 408,
+    "opaque": 59120,
+    "cutout": 5631,
+    "glass": 468,
     "water": 7
    },
-   "quads": 62516,
-   "triangles": 125032,
-   "glb_bytes": 7431936,
+   "quads": 65226,
+   "triangles": 130452,
+   "glb_bytes": 7757964,
    "file": "t04_11.glb",
-   "sec": 0.43
+   "sec": 0.37
   },
   {
    "tile": [
@@ -1829,16 +1829,16 @@
     656
    ],
    "layers": {
-    "opaque": 52434,
-    "cutout": 4672,
-    "glass": 734,
-    "water": 626
+    "opaque": 59272,
+    "cutout": 5201,
+    "glass": 513,
+    "water": 351
    },
-   "quads": 58466,
-   "triangles": 116932,
-   "glb_bytes": 6947676,
+   "quads": 65337,
+   "triangles": 130674,
+   "glb_bytes": 7771792,
    "file": "t04_12.glb",
-   "sec": 0.49
+   "sec": 0.51
   },
   {
    "tile": [
@@ -1854,16 +1854,16 @@
     656
    ],
    "layers": {
-    "opaque": 24465,
-    "cutout": 8125,
-    "glass": 322,
+    "opaque": 25995,
+    "cutout": 8267,
+    "glass": 310,
     "water": 0
    },
-   "quads": 32912,
-   "triangles": 65824,
-   "glb_bytes": 3851500,
+   "quads": 34572,
+   "triangles": 69144,
+   "glb_bytes": 4049144,
    "file": "t04_13.glb",
-   "sec": 0.33
+   "sec": 0.29
   },
   {
    "tile": [
@@ -1904,16 +1904,16 @@
     592
    ],
    "layers": {
-    "opaque": 13768,
-    "cutout": 6877,
+    "opaque": 21589,
+    "cutout": 6550,
     "glass": 0,
     "water": 0
    },
-   "quads": 20645,
-   "triangles": 41290,
-   "glb_bytes": 2232380,
+   "quads": 28139,
+   "triangles": 56278,
+   "glb_bytes": 3300800,
    "file": "t05_00.glb",
-   "sec": 0.15
+   "sec": 0.24
   },
   {
    "tile": [
@@ -1929,16 +1929,16 @@
     592
    ],
    "layers": {
-    "opaque": 14155,
-    "cutout": 10894,
+    "opaque": 40074,
+    "cutout": 8172,
     "glass": 0,
     "water": 0
    },
-   "quads": 25049,
-   "triangles": 50098,
-   "glb_bytes": 2708016,
+   "quads": 48246,
+   "triangles": 96492,
+   "glb_bytes": 5694184,
    "file": "t05_01.glb",
-   "sec": 0.1
+   "sec": 0.26
   },
   {
    "tile": [
@@ -1954,16 +1954,16 @@
     592
    ],
    "layers": {
-    "opaque": 54227,
-    "cutout": 6589,
+    "opaque": 57126,
+    "cutout": 5554,
     "glass": 507,
     "water": 0
    },
-   "quads": 61323,
-   "triangles": 122646,
-   "glb_bytes": 7277036,
+   "quads": 63187,
+   "triangles": 126374,
+   "glb_bytes": 7513136,
    "file": "t05_02.glb",
-   "sec": 0.22
+   "sec": 0.2
   },
   {
    "tile": [
@@ -1979,16 +1979,16 @@
     592
    ],
    "layers": {
-    "opaque": 35128,
-    "cutout": 5568,
+    "opaque": 39180,
+    "cutout": 6500,
     "glass": 2629,
-    "water": 1247
+    "water": 1280
    },
-   "quads": 44572,
-   "triangles": 89144,
-   "glb_bytes": 5239456,
+   "quads": 49589,
+   "triangles": 99178,
+   "glb_bytes": 5829916,
    "file": "t05_03.glb",
-   "sec": 0.14
+   "sec": 0.16
   },
   {
    "tile": [
@@ -2004,16 +2004,16 @@
     592
    ],
    "layers": {
-    "opaque": 51844,
-    "cutout": 6276,
+    "opaque": 52164,
+    "cutout": 6566,
     "glass": 1518,
     "water": 855
    },
-   "quads": 60493,
-   "triangles": 120986,
-   "glb_bytes": 7159508,
+   "quads": 61103,
+   "triangles": 122206,
+   "glb_bytes": 7229228,
    "file": "t05_04.glb",
-   "sec": 0.19
+   "sec": 0.23
   },
   {
    "tile": [
@@ -2029,16 +2029,16 @@
     592
    ],
    "layers": {
-    "opaque": 33982,
-    "cutout": 5892,
+    "opaque": 34306,
+    "cutout": 6148,
     "glass": 838,
     "water": 0
    },
-   "quads": 40712,
-   "triangles": 81424,
-   "glb_bytes": 4808108,
+   "quads": 41292,
+   "triangles": 82584,
+   "glb_bytes": 4874636,
    "file": "t05_05.glb",
-   "sec": 0.29
+   "sec": 0.27
   },
   {
    "tile": [
@@ -2054,16 +2054,16 @@
     592
    ],
    "layers": {
-    "opaque": 69713,
-    "cutout": 7797,
-    "glass": 4487,
+    "opaque": 69353,
+    "cutout": 7839,
+    "glass": 4485,
     "water": 0
    },
-   "quads": 81997,
-   "triangles": 163994,
-   "glb_bytes": 9695676,
+   "quads": 81677,
+   "triangles": 163354,
+   "glb_bytes": 9656796,
    "file": "t05_06.glb",
-   "sec": 0.29
+   "sec": 0.33
   },
   {
    "tile": [
@@ -2079,16 +2079,16 @@
     592
    ],
    "layers": {
-    "opaque": 80365,
-    "cutout": 9193,
-    "glass": 5410,
+    "opaque": 80411,
+    "cutout": 9393,
+    "glass": 5508,
     "water": 0
    },
-   "quads": 94968,
-   "triangles": 189936,
-   "glb_bytes": 11224380,
+   "quads": 95312,
+   "triangles": 190624,
+   "glb_bytes": 11262084,
    "file": "t05_07.glb",
-   "sec": 0.33
+   "sec": 0.28
   },
   {
    "tile": [
@@ -2104,16 +2104,16 @@
     592
    ],
    "layers": {
-    "opaque": 35490,
-    "cutout": 4237,
+    "opaque": 35628,
+    "cutout": 4708,
     "glass": 192,
-    "water": 0
+    "water": 133
    },
-   "quads": 39919,
-   "triangles": 79838,
-   "glb_bytes": 4740560,
+   "quads": 40661,
+   "triangles": 81322,
+   "glb_bytes": 4823044,
    "file": "t05_08.glb",
-   "sec": 0.26
+   "sec": 0.33
   },
   {
    "tile": [
@@ -2129,16 +2129,16 @@
     592
    ],
    "layers": {
-    "opaque": 32089,
-    "cutout": 5600,
+    "opaque": 33551,
+    "cutout": 6170,
     "glass": 454,
-    "water": 52
+    "water": 139
    },
-   "quads": 38195,
-   "triangles": 76390,
-   "glb_bytes": 4514248,
+   "quads": 40314,
+   "triangles": 80628,
+   "glb_bytes": 4760644,
    "file": "t05_09.glb",
-   "sec": 0.22
+   "sec": 0.28
   },
   {
    "tile": [
@@ -2154,16 +2154,16 @@
     592
    ],
    "layers": {
-    "opaque": 22583,
-    "cutout": 5355,
+    "opaque": 24382,
+    "cutout": 3907,
     "glass": 0,
-    "water": 2637
+    "water": 2525
    },
-   "quads": 30575,
-   "triangles": 61150,
-   "glb_bytes": 3576524,
+   "quads": 30814,
+   "triangles": 61628,
+   "glb_bytes": 3623924,
    "file": "t05_10.glb",
-   "sec": 0.16
+   "sec": 0.13
   },
   {
    "tile": [
@@ -2179,16 +2179,16 @@
     592
    ],
    "layers": {
-    "opaque": 32800,
-    "cutout": 4509,
-    "glass": 188,
+    "opaque": 37753,
+    "cutout": 4798,
+    "glass": 214,
     "water": 319
    },
-   "quads": 37816,
-   "triangles": 75632,
-   "glb_bytes": 4481856,
+   "quads": 43084,
+   "triangles": 86168,
+   "glb_bytes": 5110236,
    "file": "t05_11.glb",
-   "sec": 0.21
+   "sec": 0.29
   },
   {
    "tile": [
@@ -2204,16 +2204,16 @@
     592
    ],
    "layers": {
-    "opaque": 19645,
-    "cutout": 10808,
-    "glass": 0,
+    "opaque": 19529,
+    "cutout": 11182,
+    "glass": 207,
     "water": 0
    },
-   "quads": 30453,
-   "triangles": 60906,
-   "glb_bytes": 3527388,
+   "quads": 30918,
+   "triangles": 61836,
+   "glb_bytes": 3576912,
    "file": "t05_12.glb",
-   "sec": 0.28
+   "sec": 0.3
   },
   {
    "tile": [
@@ -2238,7 +2238,7 @@
    "triangles": 43028,
    "glb_bytes": 2326236,
    "file": "t05_13.glb",
-   "sec": 0.22
+   "sec": 0.15
   },
   {
    "tile": [
@@ -2263,7 +2263,7 @@
    "triangles": 4360,
    "glb_bytes": 237452,
    "file": "t05_14.glb",
-   "sec": 0.02
+   "sec": 0.01
   },
   {
    "tile": [
@@ -2279,16 +2279,16 @@
     528
    ],
    "layers": {
-    "opaque": 10222,
-    "cutout": 7565,
+    "opaque": 24547,
+    "cutout": 6706,
     "glass": 0,
     "water": 0
    },
-   "quads": 17787,
-   "triangles": 35574,
-   "glb_bytes": 1923712,
+   "quads": 31253,
+   "triangles": 62506,
+   "glb_bytes": 3672608,
    "file": "t06_00.glb",
-   "sec": 0.12
+   "sec": 0.13
   },
   {
    "tile": [
@@ -2304,16 +2304,16 @@
     528
    ],
    "layers": {
-    "opaque": 8148,
-    "cutout": 10074,
+    "opaque": 49543,
+    "cutout": 6811,
     "glass": 0,
-    "water": 408
+    "water": 398
    },
-   "quads": 18630,
-   "triangles": 37260,
-   "glb_bytes": 2015456,
+   "quads": 56752,
+   "triangles": 113504,
+   "glb_bytes": 6727160,
    "file": "t06_01.glb",
-   "sec": 0.11
+   "sec": 0.14
   },
   {
    "tile": [
@@ -2329,16 +2329,16 @@
     528
    ],
    "layers": {
-    "opaque": 35637,
-    "cutout": 3691,
+    "opaque": 36368,
+    "cutout": 3806,
     "glass": 0,
     "water": 2590
    },
-   "quads": 41918,
-   "triangles": 83836,
-   "glb_bytes": 4958228,
+   "quads": 42764,
+   "triangles": 85528,
+   "glb_bytes": 5058364,
    "file": "t06_02.glb",
-   "sec": 0.12
+   "sec": 0.14
   },
   {
    "tile": [
@@ -2354,16 +2354,16 @@
     528
    ],
    "layers": {
-    "opaque": 30880,
-    "cutout": 1505,
+    "opaque": 32682,
+    "cutout": 2226,
     "glass": 0,
     "water": 2459
    },
-   "quads": 34844,
-   "triangles": 69688,
-   "glb_bytes": 4137140,
+   "quads": 37367,
+   "triangles": 74734,
+   "glb_bytes": 4431252,
    "file": "t06_03.glb",
-   "sec": 0.11
+   "sec": 0.1
   },
   {
    "tile": [
@@ -2379,16 +2379,16 @@
     528
    ],
    "layers": {
-    "opaque": 30610,
-    "cutout": 5940,
+    "opaque": 30860,
+    "cutout": 6196,
     "glass": 666,
     "water": 214
    },
-   "quads": 37430,
-   "triangles": 74860,
-   "glb_bytes": 4413888,
+   "quads": 37936,
+   "triangles": 75872,
+   "glb_bytes": 4471536,
    "file": "t06_04.glb",
-   "sec": 0.15
+   "sec": 0.14
   },
   {
    "tile": [
@@ -2404,16 +2404,16 @@
     528
    ],
    "layers": {
-    "opaque": 40653,
+    "opaque": 41140,
     "cutout": 4878,
     "glass": 544,
     "water": 0
    },
-   "quads": 46075,
-   "triangles": 92150,
-   "glb_bytes": 5467368,
+   "quads": 46562,
+   "triangles": 93124,
+   "glb_bytes": 5525808,
    "file": "t06_05.glb",
-   "sec": 0.2
+   "sec": 0.23
   },
   {
    "tile": [
@@ -2429,16 +2429,16 @@
     528
    ],
    "layers": {
-    "opaque": 23010,
-    "cutout": 1671,
-    "glass": 472,
+    "opaque": 22998,
+    "cutout": 1681,
+    "glass": 454,
     "water": 0
    },
-   "quads": 25153,
-   "triangles": 50306,
-   "glb_bytes": 2996076,
+   "quads": 25133,
+   "triangles": 50266,
+   "glb_bytes": 2993772,
    "file": "t06_06.glb",
-   "sec": 0.19
+   "sec": 0.22
   },
   {
    "tile": [
@@ -2454,16 +2454,16 @@
     528
    ],
    "layers": {
-    "opaque": 25195,
-    "cutout": 1766,
-    "glass": 622,
+    "opaque": 25162,
+    "cutout": 1798,
+    "glass": 640,
     "water": 0
    },
-   "quads": 27583,
-   "triangles": 55166,
-   "glb_bytes": 3284732,
+   "quads": 27600,
+   "triangles": 55200,
+   "glb_bytes": 3286176,
    "file": "t06_07.glb",
-   "sec": 0.17
+   "sec": 0.21
   },
   {
    "tile": [
@@ -2479,16 +2479,16 @@
     528
    ],
    "layers": {
-    "opaque": 34538,
-    "cutout": 2801,
+    "opaque": 35081,
+    "cutout": 2728,
     "glass": 221,
-    "water": 0
+    "water": 1
    },
-   "quads": 37560,
-   "triangles": 75120,
-   "glb_bytes": 4474364,
+   "quads": 38031,
+   "triangles": 76062,
+   "glb_bytes": 4532424,
    "file": "t06_08.glb",
-   "sec": 0.16
+   "sec": 0.2
   },
   {
    "tile": [
@@ -2504,16 +2504,16 @@
     528
    ],
    "layers": {
-    "opaque": 46000,
-    "cutout": 4737,
+    "opaque": 49780,
+    "cutout": 4348,
     "glass": 188,
     "water": 0
    },
-   "quads": 50925,
-   "triangles": 101850,
-   "glb_bytes": 6055320,
+   "quads": 54316,
+   "triangles": 108632,
+   "glb_bytes": 6466908,
    "file": "t06_09.glb",
-   "sec": 0.18
+   "sec": 0.17
   },
   {
    "tile": [
@@ -2529,16 +2529,16 @@
     528
    ],
    "layers": {
-    "opaque": 28915,
-    "cutout": 5460,
+    "opaque": 30566,
+    "cutout": 8667,
     "glass": 292,
-    "water": 25
+    "water": 10
    },
-   "quads": 34692,
-   "triangles": 69384,
-   "glb_bytes": 4097832,
+   "quads": 39535,
+   "triangles": 79070,
+   "glb_bytes": 4640684,
    "file": "t06_10.glb",
-   "sec": 0.18
+   "sec": 0.19
   },
   {
    "tile": [
@@ -2554,16 +2554,16 @@
     528
    ],
    "layers": {
-    "opaque": 19657,
-    "cutout": 5868,
+    "opaque": 23006,
+    "cutout": 8889,
     "glass": 164,
     "water": 80
    },
-   "quads": 25769,
-   "triangles": 51538,
-   "glb_bytes": 3023048,
+   "quads": 32139,
+   "triangles": 64278,
+   "glb_bytes": 3751200,
    "file": "t06_11.glb",
-   "sec": 0.11
+   "sec": 0.16
   },
   {
    "tile": [
@@ -2579,16 +2579,16 @@
     528
    ],
    "layers": {
-    "opaque": 14617,
-    "cutout": 8175,
+    "opaque": 15690,
+    "cutout": 7005,
     "glass": 0,
     "water": 2
    },
-   "quads": 22794,
-   "triangles": 45588,
-   "glb_bytes": 2465152,
+   "quads": 22697,
+   "triangles": 45394,
+   "glb_bytes": 2454676,
    "file": "t06_12.glb",
-   "sec": 0.1
+   "sec": 0.07
   },
   {
    "tile": [
@@ -2605,15 +2605,15 @@
    ],
    "layers": {
     "opaque": 13460,
-    "cutout": 10958,
+    "cutout": 10780,
     "glass": 0,
     "water": 0
    },
-   "quads": 24418,
-   "triangles": 48836,
-   "glb_bytes": 2639868,
+   "quads": 24240,
+   "triangles": 48480,
+   "glb_bytes": 2620644,
    "file": "t06_13.glb",
-   "sec": 0.18
+   "sec": 0.14
   },
   {
    "tile": [
@@ -2654,16 +2654,16 @@
     464
    ],
    "layers": {
-    "opaque": 9410,
-    "cutout": 9472,
+    "opaque": 32235,
+    "cutout": 7688,
     "glass": 0,
     "water": 0
    },
-   "quads": 18882,
-   "triangles": 37764,
-   "glb_bytes": 2041972,
+   "quads": 39923,
+   "triangles": 79846,
+   "glb_bytes": 4701244,
    "file": "t07_00.glb",
-   "sec": 0.09
+   "sec": 0.15
   },
   {
    "tile": [
@@ -2679,16 +2679,16 @@
     464
    ],
    "layers": {
-    "opaque": 9699,
-    "cutout": 8407,
+    "opaque": 25671,
+    "cutout": 7151,
     "glass": 0,
-    "water": 1686
+    "water": 1454
    },
-   "quads": 19792,
-   "triangles": 39584,
-   "glb_bytes": 2140956,
+   "quads": 34276,
+   "triangles": 68552,
+   "glb_bytes": 4013284,
    "file": "t07_01.glb",
-   "sec": 0.06
+   "sec": 0.09
   },
   {
    "tile": [
@@ -2704,16 +2704,16 @@
     464
    ],
    "layers": {
-    "opaque": 15939,
+    "opaque": 15828,
     "cutout": 216,
     "glass": 0,
     "water": 3496
    },
-   "quads": 19651,
-   "triangles": 39302,
-   "glb_bytes": 2125736,
+   "quads": 19540,
+   "triangles": 39080,
+   "glb_bytes": 2113748,
    "file": "t07_02.glb",
-   "sec": 0.07
+   "sec": 0.08
   },
   {
    "tile": [
@@ -2729,16 +2729,16 @@
     464
    ],
    "layers": {
-    "opaque": 18699,
-    "cutout": 2189,
+    "opaque": 18714,
+    "cutout": 2217,
     "glass": 0,
     "water": 2972
    },
-   "quads": 23860,
-   "triangles": 47720,
-   "glb_bytes": 2804700,
+   "quads": 23903,
+   "triangles": 47806,
+   "glb_bytes": 2809524,
    "file": "t07_03.glb",
-   "sec": 0.07
+   "sec": 0.09
   },
   {
    "tile": [
@@ -2754,16 +2754,16 @@
     464
    ],
    "layers": {
-    "opaque": 31286,
-    "cutout": 1661,
+    "opaque": 34054,
+    "cutout": 1821,
     "glass": 0,
-    "water": 3182
+    "water": 3176
    },
-   "quads": 36129,
-   "triangles": 72258,
-   "glb_bytes": 4280796,
+   "quads": 39051,
+   "triangles": 78102,
+   "glb_bytes": 4629592,
    "file": "t07_04.glb",
-   "sec": 0.11
+   "sec": 0.12
   },
   {
    "tile": [
@@ -2779,16 +2779,16 @@
     464
    ],
    "layers": {
-    "opaque": 46767,
-    "cutout": 3865,
+    "opaque": 46978,
+    "cutout": 4025,
     "glass": 671,
     "water": 407
    },
-   "quads": 51710,
-   "triangles": 103420,
-   "glb_bytes": 6150020,
+   "quads": 52081,
+   "triangles": 104162,
+   "glb_bytes": 6192620,
    "file": "t07_05.glb",
-   "sec": 0.15
+   "sec": 0.14
   },
   {
    "tile": [
@@ -2813,7 +2813,7 @@
    "triangles": 70020,
    "glb_bytes": 4171652,
    "file": "t07_06.glb",
-   "sec": 0.19
+   "sec": 0.17
   },
   {
    "tile": [
@@ -2838,7 +2838,7 @@
    "triangles": 75414,
    "glb_bytes": 4493528,
    "file": "t07_07.glb",
-   "sec": 0.17
+   "sec": 0.16
   },
   {
    "tile": [
@@ -2854,16 +2854,16 @@
     464
    ],
    "layers": {
-    "opaque": 46792,
-    "cutout": 4152,
+    "opaque": 46209,
+    "cutout": 4250,
     "glass": 671,
     "water": 0
    },
-   "quads": 51615,
-   "triangles": 103230,
-   "glb_bytes": 6139352,
+   "quads": 51130,
+   "triangles": 102260,
+   "glb_bytes": 6079976,
    "file": "t07_08.glb",
-   "sec": 0.18
+   "sec": 0.19
   },
   {
    "tile": [
@@ -2879,16 +2879,16 @@
     464
    ],
    "layers": {
-    "opaque": 15217,
-    "cutout": 1173,
+    "opaque": 16255,
+    "cutout": 2359,
     "glass": 0,
     "water": 3054
    },
-   "quads": 19444,
-   "triangles": 38888,
-   "glb_bytes": 2103372,
+   "quads": 21668,
+   "triangles": 43336,
+   "glb_bytes": 2343564,
    "file": "t07_09.glb",
-   "sec": 0.06
+   "sec": 0.07
   },
   {
    "tile": [
@@ -2904,16 +2904,16 @@
     464
    ],
    "layers": {
-    "opaque": 29463,
-    "cutout": 2704,
+    "opaque": 32279,
+    "cutout": 13942,
     "glass": 0,
     "water": 924
    },
-   "quads": 33091,
-   "triangles": 66182,
-   "glb_bytes": 3930812,
+   "quads": 47145,
+   "triangles": 94290,
+   "glb_bytes": 5482440,
    "file": "t07_10.glb",
-   "sec": 0.09
+   "sec": 0.1
   },
   {
    "tile": [
@@ -2929,16 +2929,16 @@
     464
    ],
    "layers": {
-    "opaque": 11698,
-    "cutout": 1688,
+    "opaque": 12218,
+    "cutout": 12220,
     "glass": 0,
     "water": 3060
    },
-   "quads": 16446,
-   "triangles": 32892,
-   "glb_bytes": 1779592,
+   "quads": 27498,
+   "triangles": 54996,
+   "glb_bytes": 2973212,
    "file": "t07_11.glb",
-   "sec": 0.07
+   "sec": 0.08
   },
   {
    "tile": [
@@ -2954,16 +2954,16 @@
     464
    ],
    "layers": {
-    "opaque": 16756,
-    "cutout": 2875,
+    "opaque": 18687,
+    "cutout": 3247,
     "glass": 0,
     "water": 1850
    },
-   "quads": 21481,
-   "triangles": 42962,
-   "glb_bytes": 2524444,
+   "quads": 23784,
+   "triangles": 47568,
+   "glb_bytes": 2796344,
    "file": "t07_12.glb",
-   "sec": 0.07
+   "sec": 0.08
   },
   {
    "tile": [
@@ -2988,7 +2988,7 @@
    "triangles": 41136,
    "glb_bytes": 2224068,
    "file": "t07_13.glb",
-   "sec": 0.11
+   "sec": 0.12
   },
   {
    "tile": [
@@ -3013,7 +3013,7 @@
    "triangles": 5374,
    "glb_bytes": 292208,
    "file": "t07_14.glb",
-   "sec": 0.02
+   "sec": 0.01
   },
   {
    "tile": [
@@ -3029,16 +3029,16 @@
     400
    ],
    "layers": {
-    "opaque": 9205,
-    "cutout": 7934,
+    "opaque": 28742,
+    "cutout": 5685,
     "glass": 0,
     "water": 0
    },
-   "quads": 17139,
-   "triangles": 34278,
-   "glb_bytes": 1853724,
+   "quads": 34427,
+   "triangles": 68854,
+   "glb_bytes": 4065744,
    "file": "t08_00.glb",
-   "sec": 0.1
+   "sec": 0.11
   },
   {
    "tile": [
@@ -3054,16 +3054,16 @@
     400
    ],
    "layers": {
-    "opaque": 8957,
-    "cutout": 5153,
+    "opaque": 18952,
+    "cutout": 3888,
     "glass": 0,
     "water": 1413
    },
-   "quads": 15523,
-   "triangles": 31046,
-   "glb_bytes": 1679900,
+   "quads": 24253,
+   "triangles": 48506,
+   "glb_bytes": 2850168,
    "file": "t08_01.glb",
-   "sec": 0.06
+   "sec": 0.08
   },
   {
    "tile": [
@@ -3080,15 +3080,15 @@
    ],
    "layers": {
     "opaque": 14142,
-    "cutout": 3365,
+    "cutout": 3364,
     "glass": 0,
     "water": 2939
    },
-   "quads": 20446,
-   "triangles": 40892,
-   "glb_bytes": 2211592,
+   "quads": 20445,
+   "triangles": 40890,
+   "glb_bytes": 2211484,
    "file": "t08_02.glb",
-   "sec": 0.07
+   "sec": 0.08
   },
   {
    "tile": [
@@ -3104,16 +3104,16 @@
     400
    ],
    "layers": {
-    "opaque": 9814,
-    "cutout": 48,
+    "opaque": 10066,
+    "cutout": 53,
     "glass": 0,
-    "water": 3642
+    "water": 3637
    },
-   "quads": 13504,
-   "triangles": 27008,
-   "glb_bytes": 1461840,
+   "quads": 13756,
+   "triangles": 27512,
+   "glb_bytes": 1489060,
    "file": "t08_03.glb",
-   "sec": 0.05
+   "sec": 0.07
   },
   {
    "tile": [
@@ -3138,7 +3138,7 @@
    "triangles": 64906,
    "glb_bytes": 3833116,
    "file": "t08_04.glb",
-   "sec": 0.1
+   "sec": 0.11
   },
   {
    "tile": [
@@ -3163,7 +3163,7 @@
    "triangles": 72556,
    "glb_bytes": 4302048,
    "file": "t08_05.glb",
-   "sec": 0.09
+   "sec": 0.12
   },
   {
    "tile": [
@@ -3179,16 +3179,16 @@
     400
    ],
    "layers": {
-    "opaque": 47097,
-    "cutout": 3517,
+    "opaque": 47121,
+    "cutout": 3476,
     "glass": 1373,
     "water": 0
    },
-   "quads": 51987,
-   "triangles": 103974,
-   "glb_bytes": 6183200,
+   "quads": 51970,
+   "triangles": 103940,
+   "glb_bytes": 6181648,
    "file": "t08_06.glb",
-   "sec": 0.15
+   "sec": 0.17
   },
   {
    "tile": [
@@ -3204,16 +3204,16 @@
     400
    ],
    "layers": {
-    "opaque": 49699,
-    "cutout": 3807,
-    "glass": 2029,
+    "opaque": 49700,
+    "cutout": 3798,
+    "glass": 2051,
     "water": 0
    },
-   "quads": 55535,
-   "triangles": 111070,
-   "glb_bytes": 6597600,
+   "quads": 55549,
+   "triangles": 111098,
+   "glb_bytes": 6599124,
    "file": "t08_07.glb",
-   "sec": 0.14
+   "sec": 0.15
   },
   {
    "tile": [
@@ -3229,16 +3229,16 @@
     400
    ],
    "layers": {
-    "opaque": 41159,
-    "cutout": 5961,
+    "opaque": 40902,
+    "cutout": 6059,
     "glass": 465,
     "water": 267
    },
-   "quads": 47852,
-   "triangles": 95704,
-   "glb_bytes": 5666048,
+   "quads": 47693,
+   "triangles": 95386,
+   "glb_bytes": 5645792,
    "file": "t08_08.glb",
-   "sec": 0.14
+   "sec": 0.13
   },
   {
    "tile": [
@@ -3254,14 +3254,14 @@
     400
    ],
    "layers": {
-    "opaque": 7711,
-    "cutout": 2460,
+    "opaque": 8133,
+    "cutout": 1319,
     "glass": 0,
     "water": 3619
    },
-   "quads": 13790,
-   "triangles": 27580,
-   "glb_bytes": 1492740,
+   "quads": 13071,
+   "triangles": 26142,
+   "glb_bytes": 1415084,
    "file": "t08_09.glb",
    "sec": 0.05
   },
@@ -3279,14 +3279,14 @@
     400
    ],
    "layers": {
-    "opaque": 17728,
-    "cutout": 1336,
+    "opaque": 18283,
+    "cutout": 1352,
     "glass": 0,
     "water": 3600
    },
-   "quads": 22664,
-   "triangles": 45328,
-   "glb_bytes": 2663868,
+   "quads": 23235,
+   "triangles": 46470,
+   "glb_bytes": 2732196,
    "file": "t08_10.glb",
    "sec": 0.06
   },
@@ -3304,14 +3304,14 @@
     400
    ],
    "layers": {
-    "opaque": 40823,
-    "cutout": 2865,
+    "opaque": 41218,
+    "cutout": 3055,
     "glass": 853,
     "water": 2170
    },
-   "quads": 46711,
-   "triangles": 93422,
-   "glb_bytes": 5538800,
+   "quads": 47296,
+   "triangles": 94592,
+   "glb_bytes": 5606720,
    "file": "t08_11.glb",
    "sec": 0.13
   },
@@ -3329,16 +3329,16 @@
     400
    ],
    "layers": {
-    "opaque": 9732,
+    "opaque": 9729,
     "cutout": 4758,
     "glass": 0,
     "water": 2386
    },
-   "quads": 16876,
-   "triangles": 33752,
-   "glb_bytes": 1826028,
+   "quads": 16873,
+   "triangles": 33746,
+   "glb_bytes": 1825704,
    "file": "t08_12.glb",
-   "sec": 0.04
+   "sec": 0.05
   },
   {
    "tile": [
@@ -3363,7 +3363,7 @@
    "triangles": 33620,
    "glb_bytes": 1818200,
    "file": "t08_13.glb",
-   "sec": 0.04
+   "sec": 0.06
   },
   {
    "tile": [
@@ -3413,7 +3413,7 @@
    "triangles": 28498,
    "glb_bytes": 1542296,
    "file": "t09_00.glb",
-   "sec": 0.05
+   "sec": 0.06
   },
   {
    "tile": [
@@ -3429,14 +3429,14 @@
     336
    ],
    "layers": {
-    "opaque": 12027,
-    "cutout": 5758,
+    "opaque": 12317,
+    "cutout": 5783,
     "glass": 160,
     "water": 238
    },
-   "quads": 18183,
-   "triangles": 36366,
-   "glb_bytes": 1967872,
+   "quads": 18498,
+   "triangles": 36996,
+   "glb_bytes": 2001892,
    "file": "t09_01.glb",
    "sec": 0.08
   },
@@ -3454,16 +3454,16 @@
     336
    ],
    "layers": {
-    "opaque": 15681,
-    "cutout": 670,
-    "glass": 200,
-    "water": 3190
+    "opaque": 26148,
+    "cutout": 1359,
+    "glass": 222,
+    "water": 2789
    },
-   "quads": 19741,
-   "triangles": 39482,
-   "glb_bytes": 2136148,
+   "quads": 30518,
+   "triangles": 61036,
+   "glb_bytes": 3613848,
    "file": "t09_02.glb",
-   "sec": 0.1
+   "sec": 0.12
   },
   {
    "tile": [
@@ -3479,16 +3479,16 @@
     336
    ],
    "layers": {
-    "opaque": 4922,
-    "cutout": 214,
-    "glass": 0,
-    "water": 3960
+    "opaque": 13981,
+    "cutout": 835,
+    "glass": 49,
+    "water": 3424
    },
-   "quads": 9096,
-   "triangles": 18192,
-   "glb_bytes": 985768,
+   "quads": 18289,
+   "triangles": 36578,
+   "glb_bytes": 1979328,
    "file": "t09_03.glb",
-   "sec": 0.03
+   "sec": 0.07
   },
   {
    "tile": [
@@ -3513,7 +3513,7 @@
    "triangles": 20554,
    "glb_bytes": 1113324,
    "file": "t09_04.glb",
-   "sec": 0.03
+   "sec": 0.04
   },
   {
    "tile": [
@@ -3554,16 +3554,16 @@
     336
    ],
    "layers": {
-    "opaque": 20646,
+    "opaque": 20615,
     "cutout": 3487,
     "glass": 146,
     "water": 0
    },
-   "quads": 24279,
-   "triangles": 48558,
-   "glb_bytes": 2873304,
+   "quads": 24248,
+   "triangles": 48496,
+   "glb_bytes": 2869584,
    "file": "t09_06.glb",
-   "sec": 0.09
+   "sec": 0.11
   },
   {
    "tile": [
@@ -3579,14 +3579,14 @@
     336
    ],
    "layers": {
-    "opaque": 23008,
+    "opaque": 23023,
     "cutout": 1589,
     "glass": 346,
     "water": 0
    },
-   "quads": 24943,
-   "triangles": 49886,
-   "glb_bytes": 2973368,
+   "quads": 24958,
+   "triangles": 49916,
+   "glb_bytes": 2975168,
    "file": "t09_07.glb",
    "sec": 0.1
   },
@@ -3613,7 +3613,7 @@
    "triangles": 42912,
    "glb_bytes": 2522560,
    "file": "t09_08.glb",
-   "sec": 0.07
+   "sec": 0.08
   },
   {
    "tile": [
@@ -3629,14 +3629,14 @@
     336
    ],
    "layers": {
-    "opaque": 22358,
-    "cutout": 996,
-    "glass": 416,
+    "opaque": 25580,
+    "cutout": 1154,
+    "glass": 412,
     "water": 2584
    },
-   "quads": 26354,
-   "triangles": 52708,
-   "glb_bytes": 3118660,
+   "quads": 29730,
+   "triangles": 59460,
+   "glb_bytes": 3521936,
    "file": "t09_09.glb",
    "sec": 0.09
   },
@@ -3654,16 +3654,16 @@
     336
    ],
    "layers": {
-    "opaque": 18117,
+    "opaque": 19342,
     "cutout": 1625,
     "glass": 196,
     "water": 3227
    },
-   "quads": 23165,
-   "triangles": 46330,
-   "glb_bytes": 2723344,
+   "quads": 24390,
+   "triangles": 48780,
+   "glb_bytes": 2870344,
    "file": "t09_10.glb",
-   "sec": 0.08
+   "sec": 0.07
   },
   {
    "tile": [
@@ -3688,7 +3688,7 @@
    "triangles": 35830,
    "glb_bytes": 1938240,
    "file": "t09_11.glb",
-   "sec": 0.06
+   "sec": 0.05
   },
   {
    "tile": [
@@ -3713,7 +3713,7 @@
    "triangles": 22750,
    "glb_bytes": 1231912,
    "file": "t09_12.glb",
-   "sec": 0.03
+   "sec": 0.04
   },
   {
    "tile": [
@@ -3738,7 +3738,7 @@
    "triangles": 32438,
    "glb_bytes": 1754368,
    "file": "t09_13.glb",
-   "sec": 0.06
+   "sec": 0.05
   },
   {
    "tile": [
@@ -3788,7 +3788,7 @@
    "triangles": 26716,
    "glb_bytes": 1446072,
    "file": "t10_00.glb",
-   "sec": 0.04
+   "sec": 0.07
   },
   {
    "tile": [
@@ -3813,7 +3813,7 @@
    "triangles": 29998,
    "glb_bytes": 1622608,
    "file": "t10_01.glb",
-   "sec": 0.05
+   "sec": 0.07
   },
   {
    "tile": [
@@ -3829,16 +3829,16 @@
     272
    ],
    "layers": {
-    "opaque": 5779,
+    "opaque": 5845,
     "cutout": 5331,
     "glass": 0,
-    "water": 839
+    "water": 826
    },
-   "quads": 11949,
-   "triangles": 23898,
-   "glb_bytes": 1293908,
+   "quads": 12002,
+   "triangles": 24004,
+   "glb_bytes": 1299628,
    "file": "t10_02.glb",
-   "sec": 0.04
+   "sec": 0.05
   },
   {
    "tile": [
@@ -3854,16 +3854,16 @@
     272
    ],
    "layers": {
-    "opaque": 5707,
+    "opaque": 5726,
     "cutout": 5116,
     "glass": 0,
-    "water": 1022
+    "water": 1019
    },
-   "quads": 11845,
-   "triangles": 23690,
-   "glb_bytes": 1282676,
+   "quads": 11861,
+   "triangles": 23722,
+   "glb_bytes": 1284404,
    "file": "t10_03.glb",
-   "sec": 0.03
+   "sec": 0.05
   },
   {
    "tile": [
@@ -3888,7 +3888,7 @@
    "triangles": 17922,
    "glb_bytes": 970500,
    "file": "t10_04.glb",
-   "sec": 0.03
+   "sec": 0.04
   },
   {
    "tile": [
@@ -3913,7 +3913,7 @@
    "triangles": 17394,
    "glb_bytes": 941988,
    "file": "t10_05.glb",
-   "sec": 0.03
+   "sec": 0.04
   },
   {
    "tile": [
@@ -3963,7 +3963,7 @@
    "triangles": 31804,
    "glb_bytes": 1720844,
    "file": "t10_07.glb",
-   "sec": 0.05
+   "sec": 0.07
   },
   {
    "tile": [
@@ -3988,7 +3988,7 @@
    "triangles": 18816,
    "glb_bytes": 1019472,
    "file": "t10_08.glb",
-   "sec": 0.02
+   "sec": 0.03
   },
   {
    "tile": [
@@ -4013,7 +4013,7 @@
    "triangles": 19716,
    "glb_bytes": 1068072,
    "file": "t10_09.glb",
-   "sec": 0.03
+   "sec": 0.04
   },
   {
    "tile": [
@@ -4163,7 +4163,7 @@
    "triangles": 15652,
    "glb_bytes": 847912,
    "file": "t11_00.glb",
-   "sec": 0.03
+   "sec": 0.05
   },
   {
    "tile": [
@@ -4188,7 +4188,7 @@
    "triangles": 22618,
    "glb_bytes": 1224784,
    "file": "t11_01.glb",
-   "sec": 0.04
+   "sec": 0.06
   },
   {
    "tile": [
@@ -4213,7 +4213,7 @@
    "triangles": 21944,
    "glb_bytes": 1188388,
    "file": "t11_02.glb",
-   "sec": 0.04
+   "sec": 0.05
   },
   {
    "tile": [
@@ -4238,7 +4238,7 @@
    "triangles": 19382,
    "glb_bytes": 1050036,
    "file": "t11_03.glb",
-   "sec": 0.04
+   "sec": 0.06
   },
   {
    "tile": [
@@ -4288,7 +4288,7 @@
    "triangles": 18124,
    "glb_bytes": 981408,
    "file": "t11_05.glb",
-   "sec": 0.03
+   "sec": 0.04
   },
   {
    "tile": [
@@ -4313,7 +4313,7 @@
    "triangles": 20350,
    "glb_bytes": 1101616,
    "file": "t11_06.glb",
-   "sec": 0.03
+   "sec": 0.05
   },
   {
    "tile": [
@@ -4338,7 +4338,7 @@
    "triangles": 24766,
    "glb_bytes": 1340080,
    "file": "t11_07.glb",
-   "sec": 0.04
+   "sec": 0.05
   },
   {
    "tile": [
@@ -4413,7 +4413,7 @@
    "triangles": 16064,
    "glb_bytes": 870852,
    "file": "t11_10.glb",
-   "sec": 0.02
+   "sec": 0.04
   },
   {
    "tile": [
@@ -4538,7 +4538,7 @@
    "triangles": 18634,
    "glb_bytes": 1008940,
    "file": "t12_00.glb",
-   "sec": 0.03
+   "sec": 0.05
   },
   {
    "tile": [
@@ -4563,7 +4563,7 @@
    "triangles": 16728,
    "glb_bytes": 906020,
    "file": "t12_01.glb",
-   "sec": 0.03
+   "sec": 0.05
   },
   {
    "tile": [
@@ -4588,7 +4588,7 @@
    "triangles": 16926,
    "glb_bytes": 916716,
    "file": "t12_02.glb",
-   "sec": 0.03
+   "sec": 0.04
   },
   {
    "tile": [
@@ -4613,7 +4613,7 @@
    "triangles": 18570,
    "glb_bytes": 1005492,
    "file": "t12_03.glb",
-   "sec": 0.03
+   "sec": 0.04
   },
   {
    "tile": [
@@ -4638,7 +4638,7 @@
    "triangles": 18198,
    "glb_bytes": 985404,
    "file": "t12_04.glb",
-   "sec": 0.03
+   "sec": 0.05
   },
   {
    "tile": [
@@ -4663,7 +4663,7 @@
    "triangles": 18304,
    "glb_bytes": 991124,
    "file": "t12_05.glb",
-   "sec": 0.03
+   "sec": 0.04
   },
   {
    "tile": [
@@ -4688,7 +4688,7 @@
    "triangles": 19596,
    "glb_bytes": 1060896,
    "file": "t12_06.glb",
-   "sec": 0.03
+   "sec": 0.04
   },
   {
    "tile": [
@@ -4713,7 +4713,7 @@
    "triangles": 19142,
    "glb_bytes": 1036380,
    "file": "t12_07.glb",
-   "sec": 0.03
+   "sec": 0.04
   },
   {
    "tile": [
@@ -4738,7 +4738,7 @@
    "triangles": 16746,
    "glb_bytes": 906992,
    "file": "t12_08.glb",
-   "sec": 0.02
+   "sec": 0.03
   },
   {
    "tile": [
@@ -4763,7 +4763,7 @@
    "triangles": 18114,
    "glb_bytes": 980868,
    "file": "t12_09.glb",
-   "sec": 0.02
+   "sec": 0.03
   },
   {
    "tile": [
@@ -4813,7 +4813,7 @@
    "triangles": 17882,
    "glb_bytes": 968340,
    "file": "t12_11.glb",
-   "sec": 0.02
+   "sec": 0.03
   },
   {
    "tile": [
@@ -4863,7 +4863,7 @@
    "triangles": 18024,
    "glb_bytes": 976008,
    "file": "t12_13.glb",
-   "sec": 0.02
+   "sec": 0.03
   },
   {
    "tile": [
@@ -4913,7 +4913,7 @@
    "triangles": 18232,
    "glb_bytes": 987232,
    "file": "t13_00.glb",
-   "sec": 0.03
+   "sec": 0.05
   },
   {
    "tile": [
@@ -4938,7 +4938,7 @@
    "triangles": 18046,
    "glb_bytes": 977192,
    "file": "t13_01.glb",
-   "sec": 0.04
+   "sec": 0.05
   },
   {
    "tile": [
@@ -4963,7 +4963,7 @@
    "triangles": 17748,
    "glb_bytes": 961100,
    "file": "t13_02.glb",
-   "sec": 0.03
+   "sec": 0.05
   },
   {
    "tile": [
@@ -4988,7 +4988,7 @@
    "triangles": 18304,
    "glb_bytes": 991124,
    "file": "t13_03.glb",
-   "sec": 0.03
+   "sec": 0.04
   },
   {
    "tile": [
@@ -5013,7 +5013,7 @@
    "triangles": 18460,
    "glb_bytes": 999548,
    "file": "t13_04.glb",
-   "sec": 0.03
+   "sec": 0.05
   },
   {
    "tile": [
@@ -5038,7 +5038,7 @@
    "triangles": 17948,
    "glb_bytes": 971900,
    "file": "t13_05.glb",
-   "sec": 0.03
+   "sec": 0.04
   },
   {
    "tile": [
@@ -5063,7 +5063,7 @@
    "triangles": 17854,
    "glb_bytes": 966824,
    "file": "t13_06.glb",
-   "sec": 0.03
+   "sec": 0.04
   },
   {
    "tile": [
@@ -5088,7 +5088,7 @@
    "triangles": 18240,
    "glb_bytes": 987668,
    "file": "t13_07.glb",
-   "sec": 0.03
+   "sec": 0.04
   },
   {
    "tile": [
@@ -5113,7 +5113,7 @@
    "triangles": 18198,
    "glb_bytes": 985400,
    "file": "t13_08.glb",
-   "sec": 0.02
+   "sec": 0.03
   },
   {
    "tile": [
@@ -5138,7 +5138,7 @@
    "triangles": 17994,
    "glb_bytes": 974384,
    "file": "t13_09.glb",
-   "sec": 0.02
+   "sec": 0.03
   },
   {
    "tile": [
@@ -5163,7 +5163,7 @@
    "triangles": 18398,
    "glb_bytes": 996200,
    "file": "t13_10.glb",
-   "sec": 0.03
+   "sec": 0.04
   },
   {
    "tile": [
@@ -5213,7 +5213,7 @@
    "triangles": 18430,
    "glb_bytes": 997928,
    "file": "t13_12.glb",
-   "sec": 0.02
+   "sec": 0.03
   },
   {
    "tile": [

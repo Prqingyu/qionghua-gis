@@ -43,7 +43,8 @@ def main():
     stats = json.loads((DATA / "build_stats.json").read_text(encoding="utf8"))
     mat = enu_to_ecef_matrix(lat, lon, h)
     # 3D Tiles z-up local ENU: E=east, N=north, U=up.
-    U0, U1 = 1.0, 261.0
+    depth = int(meta["array_shape_yzx"][0])
+    U0, U1 = 1.0, float(depth + 1)
     uc, uh = (U0 + U1) / 2, (U1 - U0) / 2
     children = []
     for r in stats["results"]:

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Qionghua36 单色园林总平面设计图（叠加等高线）
+"""Qionghua{N} 单色园林总平面设计图（叠加等高线）
 
-Reads the latest Qionghua36 voxel snapshot from E:\\mcbuild\\ImperialGarden and produces an
+Reads the selected/latest Qionghua voxel snapshot from E:\\mcbuild\\ImperialGarden and produces an
 A1 landscape monochrome master-plan sheet (PNG + PDF) plus a contour GeoJSON in local metres.
 
 The base plan is simplified from the top visible semantic classes of the voxel world:
@@ -18,11 +18,14 @@ not any water block anywhere below. This keeps bridge decks, water-side walkways
 ridges continuous instead of drawing rows of isolated lamp cells over water. Main-hall
 roof and main-level detail plans are on the separate L-02 sheet.
 
-Usage:  E:\\mcbuild\\ImperialGarden\\.venv\\Scripts\\python.exe make_qionghua36_monochrome_plan.py
+Usage:  set QIONGHUA_VERSION=45 (or leave unset for the latest complete snapshot)
+        E:\\mcbuild\\ImperialGarden\\.venv\\Scripts\\python.exe make_qionghua36_monochrome_plan.py
 """
 from __future__ import annotations
 import json
 import math
+import os
+import sys
 from pathlib import Path
 
 import cv2
@@ -42,18 +45,22 @@ ROOT = HERE.parent
 SRC = Path(r"E:\mcbuild\ImperialGarden")
 DATA = HERE / "_data"
 DATA.mkdir(exist_ok=True)
-AUDIT = SRC / "outputs/Tianque36/audit.json"
-SITE = SRC / ".local/site36.npy"
-BUILDINGS_JSON = SRC / "outputs/atlas29/buildings.json"
-VERSION = "QIONGHUA 36"
+sys.path.insert(0, str(ROOT))
+from automation import qsave
+
+VERSION_NUM = int(os.environ.get("QIONGHUA_VERSION") or qsave.latest(SRC))
+AUDIT = SRC / f"outputs/Tianque{VERSION_NUM}/audit.json"
+SITE = SRC / f".local/site{VERSION_NUM}.npy"
+VERSION = f"QIONGHUA {VERSION_NUM}"
 AUTHOR = "Prqingyu"
-OUT_BASE = "Prqingyu_琼华宫36_单色园林设计图"
+OUT_BASE = f"Prqingyu_琼华宫{VERSION_NUM}_单色园林设计图"
 MM = 1.0 / 25.4
 INK = "#181715"
 PAPER = "#fbfaf5"
 
-# ---------- semantic surface classes from Qionghua36 ----------
+# ---------- semantic surface classes from the selected Qionghua snapshot ----------
 audit = json.loads(AUDIT.read_text(encoding="utf8"))
+BUILDINGS = qsave.normalise_buildings(audit)
 PAL = audit["palette"]
 BASE = [m.split("[")[0] for m in PAL]
 NAMES_SET = lambda s: set(s.split())
@@ -110,7 +117,8 @@ for y in range(grid.shape[0]):
     top_h[surf] = y
     topid[surf] = row[surf]
     gm = is_nat[row] & vis
-    ground_h[gm] = y
+    # The save array starts at world Y=-63 (world index K = worldY+63).
+    ground_h[gm] = y - 63
 # Water is a *sampled surface class*, not "a water block exists anywhere below".
 # The old any-depth test erased every bridge/pier column that crosses a pond and
 # left only the lamp/fence columns as built cells (the dotted water-walk bug).
@@ -127,7 +135,9 @@ filled[~land] = ground_h[tuple(ind[:, ~land])]
 filled = np.where(np.isfinite(filled), filled, np.nanmedian(filled))
 DEM_SIGMA = 3.5
 dem = gaussian_filter(filled, DEM_SIGMA)  # MC Y in metres (H = MC Y)
-LEVELS = np.arange(5, 240, 5)
+lev_lo = int(math.floor(float(np.nanmin(dem)) / 5.0) * 5)
+lev_hi = int(math.ceil(float(np.nanmax(dem)) / 5.0) * 5)
+LEVELS = np.arange(lev_lo, lev_hi + 1, 5)
 INDEX = [int(v) for v in LEVELS if v % 25 == 0]
 
 # ---------- monochrome hatched base raster, at 4 px/block (3648 x 3648) ----------
@@ -168,7 +178,7 @@ draw_outlines(waterU, 3, 30, min_area=3, smooth=0.8)
 draw_outlines(vegU, 1, 190, min_area=2)
 # thin frame inside the map field
 cv2.rectangle(base_img, (0, 0), (Wp - 1, Hp - 1), 35, 4)
-cv2.imwrite(str(DATA / "qionghua36_base_plan.png"), base_img)
+cv2.imwrite(str(DATA / f"qionghua{VERSION_NUM}_base_plan.png"), base_img)
 
 # ---------- tree crowns: local maxima of canopy distance transform ----------
 dist = distance_transform_edt(veg)
@@ -177,7 +187,7 @@ py, px = np.where(peaks)
 tr_radii = np.clip(dist[py, px] * 0.85, 2.6, 5.8)
 
 # ---------- buildings ----------
-buildings = json.loads(BUILDINGS_JSON.read_text(encoding="utf8"))
+buildings = [{"id": int(b["number"]), "name": b["name"], "x": b["position"][0], "z": b["position"][2]} for b in BUILDINGS]
 # convert MC (x, z) to local east/north in metres: E = x + 456, N = 456 - z
 for b in buildings:
     b["E"] = b["x"] + 456.0
@@ -277,7 +287,7 @@ for m in range(0, 201, 50):
     page.text(sb_x + m * mmPerM, sb_y - 1.7, str(m), ha="center", va="top", color=INK, fontproperties=fp(FONT_SANS, 6.0), zorder=25)
 page.text(sb_x + 200 * mmPerM + 3.0, sb_y + 0.2, "m", ha="left", va="center", color=INK, fontproperties=fp(FONT_SANS, 6.0), zorder=25)
 page.text(PLAN_LEFT + PLAN_SIZE, 53.8, "图界：912 × 912 m 设计网格   ·   上北下南", ha="right", va="baseline", color=INK, fontproperties=fp(FONT_SANS, 7.2), zorder=25)
-page.text(PLAN_LEFT + PLAN_SIZE, 46.0, "等高线：Qionghua36 地表高程，等高距 5 m，计曲线 25 m；水面处不绘线。", ha="right", va="baseline", color=INK, fontproperties=fp(FONT_SANS, 6.6), zorder=25)
+page.text(PLAN_LEFT + PLAN_SIZE, 46.0, f"等高线：Qionghua{VERSION_NUM} 地表高程，等高距 5 m，计曲线 25 m；水面处不绘线。", ha="right", va="baseline", color=INK, fontproperties=fp(FONT_SANS, 6.6), zorder=25)
 
 # ---------- right column: north arrow ----------
 na_x, na_y = 795.0, 548.0
@@ -321,45 +331,51 @@ page.add_patch(Circle((710.5, leg_y), 4.0, facecolor=PAPER, edgecolor=INK, lw=0.
 page.text(710.5, leg_y - 0.15, "08", ha="center", va="center", color=INK, fontproperties=fp(FONT_SANS_B, 4.9), zorder=26)
 page.text(721, leg_y, "建筑编号（对应索引）", fontproperties=fp(FONT_SANS, 7.8), color=INK, va="center", zorder=25)
 
-# ---------- building index: two columns, 28 rows each ----------
+# ---------- building index: 2–3 columns depending on building count ----------
 idx_title_y = 441.0
 page.text(RX, idx_title_y, "建筑索引  /  BUILDING KEY", fontproperties=fp(FONT_SERIF, 13.0), color=INK, va="baseline", zorder=25)
-page.text(820, idx_title_y, "共 56 处", ha="right", fontproperties=fp(FONT_SANS, 7.8), color=INK, va="baseline", zorder=25)
+page.text(820, idx_title_y, f"共 {len(buildings)} 处", ha="right", fontproperties=fp(FONT_SANS, 7.8), color=INK, va="baseline", zorder=25)
 page.plot([RX, 820], [idx_title_y - 5.0, idx_title_y - 5.0], color=INK, lw=0.55, zorder=25)
-col_x = [RX, RX + 145.0]
+index_cols = 3 if len(buildings) > 56 else 2
+per_col = math.ceil(len(buildings) / index_cols)
+index_left, index_right = RX, 820.0
+col_step = (index_right - index_left) / index_cols
+if index_cols == 3:
+    col_x = [index_left + ci * col_step for ci in range(index_cols)]
+    dx_name, dx_x, dx_z, f_name, f_idx, f_coord = 12.0, 68.0, 91.0, 7.0, 6.8, 5.9
+else:
+    col_x = [index_left, index_left + 145.0]
+    dx_name, dx_x, dx_z, f_name, f_idx, f_coord = 13.0, 104.0, 138.0, 6.85, 6.85, 5.8
 row_y0 = idx_title_y - 22.0
 row_step = 5.45
-for ci in range(2):
+for ci in range(index_cols):
     cx = col_x[ci]
-    page.text(cx, row_y0 + 6.3, "编号", fontproperties=fp(FONT_SANS, 6.2), color=INK, zorder=25)
-    page.text(cx + 13.0, row_y0 + 6.3, "名称", fontproperties=fp(FONT_SANS, 6.2), color=INK, zorder=25)
-    page.text(cx + 104.0, row_y0 + 6.3, "X", fontproperties=fp(FONT_SANS, 6.2), color=INK, ha="right", zorder=25)
-    page.text(cx + 138.0, row_y0 + 6.3, "Z", fontproperties=fp(FONT_SANS, 6.2), color=INK, ha="right", zorder=25)
-    page.plot([cx, cx + 138.0], [row_y0 + 4.8, row_y0 + 4.8], color=INK, lw=0.35, zorder=25)
+    page.text(cx, row_y0 + 6.3, "编号", fontproperties=fp(FONT_SANS, 6.0), color=INK, zorder=25)
+    page.text(cx + dx_name, row_y0 + 6.3, "名称", fontproperties=fp(FONT_SANS, 6.0), color=INK, zorder=25)
+    page.text(cx + dx_x, row_y0 + 6.3, "X", fontproperties=fp(FONT_SANS, 6.0), color=INK, ha="right", zorder=25)
+    page.text(cx + dx_z, row_y0 + 6.3, "Z", fontproperties=fp(FONT_SANS, 6.0), color=INK, ha="right", zorder=25)
+    page.plot([cx, cx + dx_z], [row_y0 + 4.8, row_y0 + 4.8], color=INK, lw=0.35, zorder=25)
 for i, b in enumerate(buildings):
-    ci = 0 if i < 28 else 1
-    ri = i if i < 28 else i - 28
+    ci, ri = divmod(i, per_col)
     cx = col_x[ci]
     yy_ = row_y0 - ri * row_step
-    if i % 2 == 0:
-        pass
-    page.text(cx, yy_, f"{int(b['id']):02d}", fontproperties=fp(FONT_SANS, 6.85), color=INK, va="top", zorder=25)
-    page.text(cx + 13.0, yy_, b["name"], fontproperties=fp(FONT_SANS, 6.85), color=INK, va="top", zorder=25)
-    page.text(cx + 104.0, yy_, str(b["x"]), fontproperties=fp(FONT_MONO, 5.8), color=INK, va="top", ha="right", zorder=25)
-    page.text(cx + 138.0, yy_, str(b["z"]), fontproperties=fp(FONT_MONO, 5.8), color=INK, va="top", ha="right", zorder=25)
-last_y = row_y0 - 27 * row_step - 3.0
+    page.text(cx, yy_, f"{int(b['id']):02d}", fontproperties=fp(FONT_SANS, f_idx), color=INK, va="top", zorder=25)
+    page.text(cx + dx_name, yy_, b["name"], fontproperties=fp(FONT_SANS, f_name), color=INK, va="top", zorder=25)
+    page.text(cx + dx_x, yy_, str(b["x"]), fontproperties=fp(FONT_MONO, f_coord), color=INK, va="top", ha="right", zorder=25)
+    page.text(cx + dx_z, yy_, str(b["z"]), fontproperties=fp(FONT_MONO, f_coord), color=INK, va="top", ha="right", zorder=25)
+last_y = row_y0 - (per_col - 1) * row_step - 3.0
 page.plot([RX, 820], [last_y - 4.0, last_y - 4.0], color=INK, lw=0.45, zorder=25)
 
 # ---------- notes ----------
 note_y = last_y - 13.0
 page.text(RX, note_y, "图纸说明  /  NOTES", fontproperties=fp(FONT_SERIF, 12.0), color=INK, va="baseline", zorder=25)
 notes = [
-    "1. 本图依据 Qionghua36 设计快照绘制；平面范围 912 × 912 m，图面为上北下南、X 向东、Z 向南。",
-    "2. 等高线由 Qionghua36 可见地表（地面与铺装顶层）平滑提取；高程 H = Minecraft Y（m），",
+    f"1. 本图依据 Qionghua{VERSION_NUM} 设计快照绘制；平面范围 912 × 912 m，图面为上北下南、X 向东、Z 向南。",
+    f"2. 等高线由 Qionghua{VERSION_NUM} 可见地表（地面与铺装顶层）平滑提取；高程 H = Minecraft Y（m），",
     "    等高距 5 m，计曲线 25 m 注记。",
     "3. 建筑、平台与道路按顶层实体表面采样（剔除灯、链、栏等薄附着件）；斜线为建筑与硬质平台，",
     "    细横线为水体，点纹为植被；树冠圆仅示意冠幅。",
-    "4. 水面处不绘制等高线；建筑编号对应上方索引。图例与线型按风景园林总平面图习惯简化，",
+    f"4. 水面处不绘制等高线；{len(buildings)} 处建筑编号对应上方索引。图例与线型按风景园林总平面图习惯简化，",
     "    不替代施工图或实测地形。",
 ]
 ty = note_y - 10.0
@@ -380,12 +396,12 @@ page.text(TB_X + TB_W - 7.0, TB_Y + 75.0, "MASTER PLAN", ha="right", fontpropert
 page.text(TB_X + 7.0, TB_Y + 58.0, f"制图  {AUTHOR}", fontproperties=fp(FONT_SANS, 8.2), color=INK, va="baseline", zorder=31)
 page.text(TB_X + 151.0, TB_Y + 58.0, "图号  L-01", fontproperties=fp(FONT_SANS, 8.2), color=INK, va="baseline", zorder=31)
 page.text(TB_X + 7.0, TB_Y + 35.0, "比例  1:2000（A1 图纸）", fontproperties=fp(FONT_SANS, 8.2), color=INK, va="baseline", zorder=31)
-page.text(TB_X + 151.0, TB_Y + 35.0, "版本  QIONGHUA 36", fontproperties=fp(FONT_SANS, 8.2), color=INK, va="baseline", zorder=31)
+page.text(TB_X + 151.0, TB_Y + 35.0, f"版本  {VERSION}", fontproperties=fp(FONT_SANS, 8.2), color=INK, va="baseline", zorder=31)
 page.text(TB_X + 7.0, TB_Y + 13.5, "等高距  5 m　·　计曲线  25 m", fontproperties=fp(FONT_SANS, 7.6), color=INK, va="baseline", zorder=31)
 page.text(TB_X + 151.0, TB_Y + 13.5, "高程基准  H = MC Y (m)", fontproperties=fp(FONT_SANS, 7.6), color=INK, va="baseline", zorder=31)
 
 # ---------- footer left ----------
-page.text(50, 29.5, "QIONGHUA 36  ·  数字园林图志  /  MONOCHROME LANDSCAPE MASTER PLAN", fontproperties=fp(FONT_SANS, 6.0), color=INK, va="baseline", zorder=25)
+page.text(50, 29.5, f"{VERSION}  ·  数字园林图志  /  MONOCHROME LANDSCAPE MASTER PLAN", fontproperties=fp(FONT_SANS, 6.0), color=INK, va="baseline", zorder=25)
 page.text(50, 23.0, "比例 1:2000  ·  1 m = 0.5 mm（A1 原幅）  ·  单色图墨线版", fontproperties=fp(FONT_SANS, 6.0), color=INK, va="baseline", zorder=25)
 
 # save
@@ -407,6 +423,6 @@ for li, level in enumerate(cs.levels):
     if lines:
         features.append({"type": "Feature", "properties": {"elevation_m": float(level), "index_contour": bool(int(round(level)) % 25 == 0), "interval_m": 5, "elevation_datum": "Minecraft Y in metres; local grid E=x+456, N=456-z"},
                          "geometry": {"type": "MultiLineString", "coordinates": lines}})
-gj = {"type": "FeatureCollection", "name": "Qionghua36_topographic_contours", "metadata": {"source": "Qionghua36 voxel snapshot; ground/paver top surface; Gaussian sigma 3.5 m; water masked", "interval_m": 5, "index_interval_m": 25, "grid": "912 x 912 m local design grid; E=x+456, N=456-z", "horizontal_datum": "nominal 1 voxel = 1 m", "elevation_datum": "H = Minecraft Y (metres)", "note": "Illustrative topographic overlay for the monochrome landscape master plan, not surveyed terrain."}, "features": features}
-( HERE / "Qionghua36_contours.geojson").write_text(json.dumps(gj, ensure_ascii=False), encoding="utf8")
+gj = {"type": "FeatureCollection", "name": f"Qionghua{VERSION_NUM}_topographic_contours", "metadata": {"source": f"Qionghua{VERSION_NUM} voxel snapshot; ground/paver top surface; Gaussian sigma 3.5 m; water masked", "interval_m": 5, "index_interval_m": 25, "grid": "912 x 912 m local design grid; E=x+456, N=456-z", "horizontal_datum": "nominal 1 voxel = 1 m", "elevation_datum": "H = Minecraft Y (metres; save-array y index minus 63)", "note": "Illustrative topographic overlay for the monochrome landscape master plan, not surveyed terrain."}, "features": features}
+( HERE / f"Qionghua{VERSION_NUM}_contours.geojson").write_text(json.dumps(gj, ensure_ascii=False), encoding="utf8")
 print(json.dumps({"png": str(png), "pdf": str(pdf), "size_px": [int(841 * 220 / 25.4), int(594 * 220 / 25.4)], "levels": len(LEVELS), "index_levels": INDEX, "contour_features": len(features), "tree_symbols": len(px), "built_share": float(built.mean()), "water_share": float(water.mean()), "veg_share": float(veg.mean()), "ground_minmax_m": [float(ground_h.min()), float(ground_h.max())], "smoothed_dem_minmax_m": [float(dem.min()), float(dem.max())]}, ensure_ascii=False, indent=1))

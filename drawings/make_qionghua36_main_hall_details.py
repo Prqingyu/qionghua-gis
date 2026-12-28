@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Qionghua36 main halls: roof-level and main-level plans (L-02, A1, 1:500).
+"""Qionghua{N} main halls: roof-level and main-level plans (L-02, A1, 1:500).
 
 The four main halls with explicit roof records in audit.json (IDs 01, 02, 05, 08)
 are drawn twice: the roof plan uses the sampled top visible roof surface, the
@@ -9,11 +9,13 @@ thin-fitting filter as the revised L-01 master plan (lanterns, chains, fences an
 trapdoors are not surfaces).
 
 Outputs:
-  Prqingyu_琼华宫36_主建筑屋顶层与主层平面.png
-  Prqingyu_琼华宫36_主建筑屋顶层与主层平面.pdf
+  Prqingyu_琼华宫{N}_主建筑屋顶层与主层平面.png
+  Prqingyu_琼华宫{N}_主建筑屋顶层与主层平面.pdf
 """
 from __future__ import annotations
 import json
+import os
+import sys
 from pathlib import Path
 import cv2
 import numpy as np
@@ -24,11 +26,16 @@ from matplotlib import font_manager
 from matplotlib.patches import Rectangle, Circle, Polygon
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 SRC = Path(r"E:\mcbuild\ImperialGarden")
-AUDIT = SRC / "outputs/Tianque36/audit.json"
-SITE = SRC / ".local/site36.npy"
-BUILDINGS = SRC / "outputs/atlas29/buildings.json"
-OUT_BASE = "Prqingyu_琼华宫36_主建筑屋顶层与主层平面"
+sys.path.insert(0, str(ROOT))
+from automation import qsave
+
+VERSION_NUM = int(os.environ.get("QIONGHUA_VERSION") or qsave.latest(SRC))
+AUDIT = SRC / f"outputs/Tianque{VERSION_NUM}/audit.json"
+SITE = SRC / f".local/site{VERSION_NUM}.npy"
+VERSION = f"QIONGHUA {VERSION_NUM}"
+OUT_BASE = f"Prqingyu_琼华宫{VERSION_NUM}_主建筑屋顶层与主层平面"
 MM = 1 / 25.4
 INK = "#181715"
 PAPER = "#fbfaf5"
@@ -39,18 +46,11 @@ SCALE_MM_PER_M = 2.0   # 1:500
 a = json.loads(AUDIT.read_text(encoding="utf8"))
 PAL = a["palette"]
 BASE = [m.split("[")[0] for m in PAL]
-B_JSON = json.loads(BUILDINGS.read_text(encoding="utf8"))
-B_AUDIT = {int(b["number"]): b for b in a["buildings"]}
 B_BY_ID = {}
-for _b in B_JSON:
-    _id = int(_b["id"])
-    _aud = B_AUDIT[_id]
-    _merged = dict(_b)
-    _merged["y"] = _aud["position"][1]
-    _merged["position"] = _aud["position"]
-    if "size" in _aud:
-        _merged["size"] = _aud["size"]
-    B_BY_ID[_id] = _merged
+for _b in qsave.normalise_buildings(a):
+    _id = int(_b["number"])
+    _b["x"], _b["y"], _b["z"] = _b["position"]
+    B_BY_ID[_id] = _b
 ROOFS = a["roofs"]
 IDS = [1, 2, 5, 8]
 
@@ -214,7 +214,7 @@ page.add_patch(Rectangle((18, 18), 805, 560, fill=False, ec=INK, lw=0.25, zorder
 
 # heading
 page.text(31, 561, "琼华宫 · 主建筑屋顶层与主层平面", fontproperties=fp(FONT_SERIF, 34), color=INK, va="baseline", zorder=21)
-page.text(32, 542, "QIONGHUA 36  ·  MAIN HALLS — ROOF PLAN & MAIN-LEVEL PLAN  ·  1:500", fontproperties=fp(FONT_SANS, 8.4), color=INK, va="baseline", zorder=21)
+page.text(32, 542, f"{VERSION}  ·  MAIN HALLS — ROOF PLAN & MAIN-LEVEL PLAN  ·  1:500", fontproperties=fp(FONT_SANS, 8.4), color=INK, va="baseline", zorder=21)
 page.text(821, 561, "景  /  L-02", fontproperties=fp(FONT_SERIF, 15), color=INK, ha="right", va="baseline", zorder=21)
 page.text(821, 542, "屋顶层 — 主层对照平面", fontproperties=fp(FONT_SANS, 8.0), color=INK, ha="right", va="baseline", zorder=21)
 
@@ -363,10 +363,10 @@ page.plot([TB_X + 570, TB_X + 570], [TB_Y + 20, TB_Y + 38], color=INK, lw=0.5, z
 page.plot([TB_X + 135, TB_X + 135, TB_X + 135], [TB_Y, TB_Y + 20, TB_Y + 20], color=INK, lw=0.5, zorder=30)
 page.plot([TB_X + 380, TB_X + 380], [TB_Y, TB_Y + 20], color=INK, lw=0.5, zorder=30)
 page.text(TB_X + 6, TB_Y + 43.5, "琼华宫 · 主建筑屋顶层与主层平面", fontproperties=fp(FONT_SERIF, 16.5), color=INK, va="baseline", zorder=31)
-page.text(TB_X + TB_W - 6, TB_Y + 44.0, "QIONGHUA 36  /  MAIN HALLS — LAYER PLANS", ha="right", va="baseline", fontproperties=fp(FONT_SANS, 6.9), color=INK, zorder=31)
+page.text(TB_X + TB_W - 6, TB_Y + 44.0, f"{VERSION}  /  MAIN HALLS — LAYER PLANS", ha="right", va="baseline", fontproperties=fp(FONT_SANS, 6.9), color=INK, zorder=31)
 page.text(TB_X + 6, TB_Y + 30.0, "制图  Prqingyu", fontproperties=fp(FONT_SANS, 8.0), color=INK, va="baseline", zorder=31)
 page.text(TB_X + 366, TB_Y + 30.0, "图号  L-02　·　屋顶层 / 主层平面", fontproperties=fp(FONT_SANS, 8.0), color=INK, va="baseline", zorder=31)
-page.text(TB_X + 576, TB_Y + 30.0, "版本  QIONGHUA 36", fontproperties=fp(FONT_SANS, 8.0), color=INK, va="baseline", zorder=31)
+page.text(TB_X + 576, TB_Y + 30.0, f"版本  {VERSION}", fontproperties=fp(FONT_SANS, 8.0), color=INK, va="baseline", zorder=31)
 page.text(TB_X + 6, TB_Y + 10.5, "屋顶层：顶层可见方块（剔除灯、链、栏杆等薄附着件）", fontproperties=fp(FONT_SANS, 7.1), color=INK, va="baseline", zorder=31)
 page.text(TB_X + 141, TB_Y + 10.5, "比例 1:500（A1 原幅）　·　上北下南", fontproperties=fp(FONT_SANS, 7.1), color=INK, va="baseline", zorder=31)
 page.text(TB_X + 386, TB_Y + 10.5, "主层楼面 y = position　·　墙柱剖切 y + 4 m", fontproperties=fp(FONT_SANS, 7.1), color=INK, va="baseline", zorder=31)

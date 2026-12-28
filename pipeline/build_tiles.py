@@ -110,28 +110,29 @@ def new_accum():
 
 def mesh_tile(a, cls_arr, compiled, tz, tx, dry=False):
     """Mesh one square tile; returns (glb_bytes or None, stats dict)."""
-    Z0 = tz * TILE_BLOCKS; Z1 = min(H, Z0 + TILE_BLOCKS)
-    X0 = tx * TILE_BLOCKS; X1 = min(W, X0 + TILE_BLOCKS)
+    D, HH, WW = a.shape
+    Z0 = tz * TILE_BLOCKS; Z1 = min(HH, Z0 + TILE_BLOCKS)
+    X0 = tx * TILE_BLOCKS; X1 = min(WW, X0 + TILE_BLOCKS)
     h = Z1 - Z0; w = X1 - X0
-    sub = np.array(a[:, Z0:Z1, X0:X1])           # (260, h, w) uint8 copy (~1 MB)
+    sub = np.array(a[:, Z0:Z1, X0:X1])           # (depth, h, w) uint8 copy
     idx_nz = np.argwhere(sub > 0)                  # (M,3) [iy, lz, lx]
     if idx_nz.size == 0:
         return None, {"tile": [tz, tx], "quads": 0, "triangles": 0}
     vals = sub[idx_nz[:, 0], idx_nz[:, 1], idx_nz[:, 2]]
     # padded neighbour-class volume for this tile; outside world = opaque, above world top = air
-    pad = np.ones((DEPTH + 2, h + 2, w + 2), dtype=np.uint8)
-    pad[1:DEPTH + 1, 1:h + 1, 1:w + 1] = cls_arr[sub]
-    pad[DEPTH + 1, :, :] = 0
+    pad = np.ones((D + 2, h + 2, w + 2), dtype=np.uint8)
+    pad[1:D + 1, 1:h + 1, 1:w + 1] = cls_arr[sub]
+    pad[D + 1, :, :] = 0
     # z borders
     if Z0 > 0:
-        pad[1:DEPTH + 1, 0, 1:w + 1] = cls_arr[np.array(a[:, Z0 - 1, X0:X1])]
-    if Z1 < H:
-        pad[1:DEPTH + 1, h + 1, 1:w + 1] = cls_arr[np.array(a[:, Z1, X0:X1])]
+        pad[1:D + 1, 0, 1:w + 1] = cls_arr[np.array(a[:, Z0 - 1, X0:X1])]
+    if Z1 < HH:
+        pad[1:D + 1, h + 1, 1:w + 1] = cls_arr[np.array(a[:, Z1, X0:X1])]
     # x borders
     if X0 > 0:
-        pad[1:DEPTH + 1, 1:h + 1, 0] = cls_arr[np.array(a[:, Z0:Z1, X0 - 1])]
-    if X1 < W:
-        pad[1:DEPTH + 1, 1:h + 1, w + 1] = cls_arr[np.array(a[:, Z0:Z1, X1])]
+        pad[1:D + 1, 1:h + 1, 0] = cls_arr[np.array(a[:, Z0:Z1, X0 - 1])]
+    if X1 < WW:
+        pad[1:D + 1, 1:h + 1, w + 1] = cls_arr[np.array(a[:, Z0:Z1, X1])]
     del sub
 
     acc = {name: new_accum() for name in LAYERS}
@@ -150,7 +151,7 @@ def mesh_tile(a, cls_arr, compiled, tz, tx, dry=False):
             continue
         items = compiled[str(s)]
         occ = np.array(OCCLUDERS.get(c, [1]), dtype=np.uint8)
-        gx = X0 + P[:, 2]; gy = P[:, 0] + 1; gz = Z0 + P[:, 1] - 912
+        gx = X0 + P[:, 2]; gy = P[:, 0] + 1; gz = Z0 + P[:, 1] - HH
         for qi, it in enumerate(items):
             cull = it["cull"]
             if cull is None:
@@ -183,7 +184,7 @@ def mesh_tile(a, cls_arr, compiled, tz, tx, dry=False):
             pat = np.array([0, 1, 2, 0, 2, 3], dtype=np.uint32)
             L["idx"].append((base[:, None] + pat[None, :]).ravel())
             L["nquad"] += nq
-    stats = {"tile": [tz, tx], "bounds_blocks_e": [int(X0), int(X1)], "bounds_blocks_n_equiv": [int(912 - Z1), int(912 - Z0)], "layers": {}, "quads": 0}
+    stats = {"tile": [tz, tx], "bounds_blocks_e": [int(X0), int(X1)], "bounds_blocks_n_equiv": [int(HH - Z1), int(HH - Z0)], "layers": {}, "quads": 0}
     for name in LAYERS:
         L = acc[name]
         stats["layers"][name] = int(L["nquad"])
@@ -250,7 +251,7 @@ def main():
     compiled = prepare_compiled()
     TILES.mkdir(exist_ok=True)
     Path(args.out).mkdir(parents=True, exist_ok=True)
-    nt = math.ceil(W / TILE_BLOCKS)
+    nt = math.ceil(meta["array_shape_yzx"][2] / TILE_BLOCKS)
     tiles = [(tz, tx) for tz in range(nt) for tx in range(nt)]
     if args.only:
         tz, tx = [int(x) for x in args.only.split(",")]
