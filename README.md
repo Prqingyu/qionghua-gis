@@ -44,7 +44,7 @@ ArcScene 10.8 不能读 3D Tiles / glTF，另外做了一份 ArcGIS 原生兼容
 | [`exports/qionghua_buildings.geojson`](exports/qionghua_buildings.geojson) | 83 处建筑的 WGS84 点要素（含 MC/本地坐标、尺寸、层数），可直接进 QGIS / ArcGIS |
 | [`exports/qionghua_palette.csv`](exports/qionghua_palette.csv) | 255 个调色板条目：状态字符串、渲染类别、体素计数 |
 | [`reports/实测报告.md`](reports/实测报告.md) | 数据规模、网格结果、浏览器实测与限制 |
-| [`reports/shots/`](reports/shots) | Qionghua45 实测截图：`qionghua45-overview.png`（总览）、`qionghua45-index.png`（83 处索引与 45 西上院）、`qionghua45-online.png`（线上验证） |
+| [`reports/shots/`](reports/shots) | Qionghua45 实测截图：`qionghua45-overview.png`（总览）、`qionghua45-index.png`（83 处索引与 78 绯云神樱）、`qionghua45-atlas.png`（互动图志） |
 | [`arcgis/Qionghua_ArcScene10.8.gdb`](arcgis/Qionghua_ArcScene10.8.gdb) | ArcScene 10.8 用 MultiPatch 文件地理数据库：25 个分区要素类，437.0 MB（416.8 MiB，含 1024² 贴图） |
 | [`arcgis/README.md`](arcgis/README.md) | ArcScene 加载步骤、分区索引、坐标公式、渲染修复记录与保真差异 |
 | [`arcgis/zones_guide.png`](arcgis/zones_guide.png) · [`arcgis/zones_index.csv`](arcgis/zones_index.csv) | 5×5 分区图与各区三角数、坐标范围、建筑名单 |
