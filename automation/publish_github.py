@@ -91,7 +91,11 @@ def publish(workdir: Path, owner: str, repo: str, branch: str, message: str, tok
     print(f"{owner}/{repo}@{branch}: {len(changed)} changed, {len(deleted)} deleted", flush=True)
     entries = []
     for p in changed:
-        b = (workdir / p).read_bytes()
+        # Upload the exact blob stored in the local commit, not the working-tree
+        # bytes: on Windows core.autocrlf may turn LF blobs into CRLF on disk,
+        # which would make the remote SHA differ forever and re-upload text files
+        # on every run.
+        b = subprocess.check_output(["git", "-C", str(workdir), "cat-file", "blob", f"HEAD:{p}"])
         # retry happens inside api()
         blob = api(token_value, "POST", f"/repos/{owner}/{repo}/git/blobs",
                    {"content": __import__("base64").b64encode(b).decode(), "encoding": "base64"}, tries=5)
