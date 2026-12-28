@@ -36,7 +36,7 @@ def main():
     args = ap.parse_args()
     georef = json.loads((DATA / "georef.json").read_text(encoding="utf8"))
     meta = json.loads((DATA / "world_meta.json").read_text(encoding="utf8"))
-    world = meta.get("world", "Qionghua36")
+    world = meta.get("world", "Qionghua45")
     lat = args.lat if args.lat is not None else georef["latitude_deg"]
     lon = args.lon if args.lon is not None else georef["longitude_deg"]
     h = args.height if args.height is not None else georef["height_m"]
