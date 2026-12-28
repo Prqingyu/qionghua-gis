@@ -26,9 +26,9 @@ ArcScene 10.8 不能读 3D Tiles / glTF，另外做了一份 ArcGIS 原生兼容
 
 ![总览](reports/shots/overview.png)
 
-## 存档自动同步
+## 存档重建（按需手动）
 
-本目录的 `automation\sync_latest.py` 会在 `E:\mcbuild\ImperialGarden` 出现新的完整 Qionghua 快照时，一次重建三套成果：单色设计图 L-01/L-02、互动二维图志源码资产、Cesium 三维站点的 GLB/图集/建筑索引/查看器，并把三个发布分支同步到 GitHub。Windows 计划任务 **Qionghua Auto Sync** 每 5 分钟检查一次；本版 `Qionghua45` 于 2026-12-28 首次跑通。无新版本会直接跳过，失败不会推进版本号，下一轮自动重试。运行状态、日志、手动命令与方法见 [`automation/README.md`](automation/README.md)。
+当前没有常驻自动同步，也没有注册计划任务（原来的 `Qionghua Auto Sync` 已于 2026-12-29 删除，不会再周期性弹窗）。需要从新存档重建时，手动运行 `automation\sync_latest.py`：它会识别最新完整 Qionghua 快照，一次重建单色设计图 L-01/L-02、互动二维图志和 Cesium 三维站点，并同步发布分支。最近一次同步是 `Qionghua45`；手动命令和实现说明见 [`automation/README.md`](automation/README.md)。
 
 ## 交付清单
 

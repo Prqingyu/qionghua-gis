@@ -127,6 +127,47 @@ veg = is_veg[topid] & ~water & (top_h > -999)
 nat = is_nat[topid] & ~water & ~veg
 built = ~(water | veg | nat)
 
+# ---------- road / paved-path layer from audit route records ----------
+# Do not infer roads from one fixed elevation slice: routes climb stairs, cross
+# bridges, change level at gates and pass under roofs.  The design audit records
+# every route cell together with its actual Y.  Union those cells in plan, then
+# compare the highest recorded route Y with the sampled top surface so a road is
+# shown only where it is actually exposed (not through a roof or deep inside a
+# tunnel).  This keeps stepped and ramped roads continuous across height changes.
+def _route_cells(aud):
+    cells = {}
+    def addp(p):
+        if not isinstance(p, (list, tuple)) or len(p) < 3:
+            return
+        try:
+            x, y, z = int(p[0]), int(p[1]), int(p[2])
+        except (TypeError, ValueError):
+            return
+        if -W // 2 <= x < W // 2 and -H // 2 <= z < H // 2:
+            key = (z + H // 2, x + W // 2)
+            if y > cells.get(key, -9999):
+                cells[key] = y
+    for key in ("routes", "villagePaths", "frontierPaths", "saddlePaths", "mountainLanes", "westWalk"):
+        for item in aud.get(key, []) or []:
+            if not isinstance(item, (list, tuple)) or not item:
+                continue
+            if isinstance(item[0], (list, tuple)):
+                # routes: list of ordered [x,y,z] chains
+                for p in item:
+                    addp(p)
+            else:
+                addp(item)
+    return cells
+
+route_y = np.full((H, W), -9999, np.int16)
+for (zz, xx_), yy_ in _route_cells(audit).items():
+    route_y[zz, xx_] = yy_
+# Route records use the same array-row Y as top_h (world Y = route Y - 63).
+# Compare in that row datum: only top-exposed (within 3 rows) route cells are
+# drawn; covered tunnels, under-gallery walks and canopy-covered paths stay off.
+route_gap = top_h.astype(np.int16) - route_y
+road = (route_y > -9999) & ~water & ~veg & (route_gap >= -1) & (route_gap <= 3)
+
 # ---------- elevation field: fill water with nearest land for continuity, then mask water ----------
 land = ~water
 ind = distance_transform_edt(~land, return_distances=False, return_indices=True)
@@ -145,6 +186,7 @@ S = 4
 Wp, Hp = W * S, H * S
 up = lambda m: cv2.resize(m.astype(np.uint8), (Wp, Hp), interpolation=cv2.INTER_NEAREST).astype(bool)
 waterU, vegU, builtU = up(water), up(veg), up(built)
+roadU = up(road)
 natU = ~(waterU | vegU | builtU)
 yy, xx = np.mgrid[0:Hp, 0:Wp]
 base_img = np.full((Hp, Wp), 252, np.uint8)
@@ -161,6 +203,10 @@ base_img[builtU & ((xx - yy) % 7 == 0)] = 197
 base_img[vegU] = 248
 base_img[vegU & (xx % 5 == 0) & (yy % 5 == 0)] = 175
 base_img[vegU & (xx % 5 == 2) & (yy % 5 == 4)] = 199
+# road / paved path: lighter dot-grid paving, outlined separately from buildings
+base_img[roadU] = 236
+base_img[roadU & (xx % 4 == 1) & (yy % 4 == 1)] = 130
+base_img[roadU & ((xx + yy) % 11 == 0)] = 205
 
 def draw_outlines(mask, thickness, colour, min_area=0, smooth=0.0):
     cs, _ = cv2.findContours(mask.astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
@@ -176,6 +222,7 @@ def draw_outlines(mask, thickness, colour, min_area=0, smooth=0.0):
 draw_outlines(builtU, 3, 24, min_area=3, smooth=0.8)
 draw_outlines(waterU, 3, 30, min_area=3, smooth=0.8)
 draw_outlines(vegU, 1, 190, min_area=2)
+draw_outlines(roadU, 1, 75, min_area=2, smooth=0.7)
 # thin frame inside the map field
 cv2.rectangle(base_img, (0, 0), (Wp - 1, Hp - 1), 35, 4)
 cv2.imwrite(str(DATA / f"qionghua{VERSION_NUM}_base_plan.png"), base_img)
@@ -331,6 +378,16 @@ page.add_patch(Circle((710.5, leg_y), 4.0, facecolor=PAPER, edgecolor=INK, lw=0.
 page.text(710.5, leg_y - 0.15, "08", ha="center", va="center", color=INK, fontproperties=fp(FONT_SANS_B, 4.9), zorder=26)
 page.text(721, leg_y, "建筑编号（对应索引）", fontproperties=fp(FONT_SANS, 7.8), color=INK, va="center", zorder=25)
 
+# road / paved path legend
+leg_road_y = 461.0
+page.add_patch(Rectangle((RX, leg_road_y - 4), 12, 8, facecolor="#ecece8", edgecolor=INK, lw=0.45, zorder=25))
+for jj in range(3):
+    for ii in range(6):
+        page.plot([RX + 1.2 + ii * 1.9 + (jj % 2) * 0.5], [leg_road_y - 2.6 + jj * 2.2],
+                  marker=".", ms=0.55, color=INK, zorder=26)
+page.text(RX + 16, leg_road_y, "道路 / 铺装（点网纹）",
+          fontproperties=fp(FONT_SANS, 7.2), color=INK, va="center", zorder=25)
+
 # ---------- building index: 2–3 columns depending on building count ----------
 idx_title_y = 441.0
 page.text(RX, idx_title_y, "建筑索引  /  BUILDING KEY", fontproperties=fp(FONT_SERIF, 13.0), color=INK, va="baseline", zorder=25)
@@ -425,4 +482,4 @@ for li, level in enumerate(cs.levels):
                          "geometry": {"type": "MultiLineString", "coordinates": lines}})
 gj = {"type": "FeatureCollection", "name": f"Qionghua{VERSION_NUM}_topographic_contours", "metadata": {"source": f"Qionghua{VERSION_NUM} voxel snapshot; ground/paver top surface; Gaussian sigma 3.5 m; water masked", "interval_m": 5, "index_interval_m": 25, "grid": "912 x 912 m local design grid; E=x+456, N=456-z", "horizontal_datum": "nominal 1 voxel = 1 m", "elevation_datum": "H = Minecraft Y (metres; save-array y index minus 63)", "note": "Illustrative topographic overlay for the monochrome landscape master plan, not surveyed terrain."}, "features": features}
 ( HERE / f"Qionghua{VERSION_NUM}_contours.geojson").write_text(json.dumps(gj, ensure_ascii=False), encoding="utf8")
-print(json.dumps({"png": str(png), "pdf": str(pdf), "size_px": [int(841 * 220 / 25.4), int(594 * 220 / 25.4)], "levels": len(LEVELS), "index_levels": INDEX, "contour_features": len(features), "tree_symbols": len(px), "built_share": float(built.mean()), "water_share": float(water.mean()), "veg_share": float(veg.mean()), "ground_minmax_m": [float(ground_h.min()), float(ground_h.max())], "smoothed_dem_minmax_m": [float(dem.min()), float(dem.max())]}, ensure_ascii=False, indent=1))
+print(json.dumps({"png": str(png), "pdf": str(pdf), "size_px": [int(841 * 220 / 25.4), int(594 * 220 / 25.4)], "levels": len(LEVELS), "index_levels": INDEX, "contour_features": len(features), "tree_symbols": len(px), "road_cells": int(road.sum()), "route_cells": int((route_y > -9999).sum()), "road_minus_top": [int(route_gap[route_y > -9999].min()), int(route_gap[route_y > -9999].max())], "built_share": float(built.mean()), "water_share": float(water.mean()), "veg_share": float(veg.mean()), "ground_minmax_m": [float(ground_h.min()), float(ground_h.max())], "smoothed_dem_minmax_m": [float(dem.min()), float(dem.max())]}, ensure_ascii=False, indent=1))

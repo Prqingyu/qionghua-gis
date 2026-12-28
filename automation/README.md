@@ -1,30 +1,23 @@
-# 存档自动同步
+# 存档重建流水线（按需手动）
 
-每次 `E:\mcbuild\ImperialGarden` 出现新的完整 Qionghua 快照（`.local/siteN.npy` 与 `outputs/TianqueN/audit.json` 同时存在），本目录的流水线自动重建并发布三套成果：
+本目录的流水线可按需重建并发布三套成果。它使用 `E:\mcbuild\ImperialGarden` 中最新的完整 Qionghua 快照（`.local/siteN.npy` 与 `outputs/TianqueN/audit.json` 同时存在）：
 
 1. 单色设计图 L-01（含等高线 GeoJSON）与 L-02（四处主建筑屋顶/主层平面）；
 2. `https://prqingyu.github.io/qionghua-atlas/` 互动二维图志（map/plan/buildings/names/index）；
 3. `https://prqingyu.github.io/qionghua-gis/` Cesium 三维站点（所有 GLB、atlas、world_meta、viewer、建筑索引与图纸入口）。
 
-## 日常运行
+## 运行方式
 
-- Windows 计划任务 **`Qionghua Auto Sync`** 每 5 分钟调用一次 `automation\run_sync.cmd`；没有新版本时几秒内退出并记录 `no newer complete snapshot; skip`。
-- 新版本出现后：自动识别最新 `TianqueN`（按版本号，而不是修改时间），重建、提交本地仓库，再通过 GitHub Git Data API 推送三个线上仓库。网络不稳定时每个请求会重试；成功后才把 `last_version` 写入 `automation/state.json`。失败则下一轮继续重试，不会把半成品标记为完成。
-- 状态与日志：`automation/state.json`、`automation/logs/sync.log`、`automation/logs/sync_task.log`。
-- 手动立即检查/强制重建：
+- 当前**没有安装任何计划任务或常驻监听**。原来的 `Qionghua Auto Sync` 计划任务已在 2026-12-29 按本人要求删除，不会再周期性弹窗；`run_sync.cmd` 也不再需要。
+- 需要重建时手动运行：
 
 ```powershell
 & 'E:\mcbuild\ImperialGarden\.venv\Scripts\python.exe' 'automation\sync_latest.py' --check
 & 'E:\mcbuild\ImperialGarden\.venv\Scripts\python.exe' 'automation\sync_latest.py' --force
 ```
 
-- 查看/暂停任务：
-
-```powershell
-schtasks /Query /TN "Qionghua Auto Sync" /V /FO LIST
-schtasks /Change /TN "Qionghua Auto Sync" /DISABLE
-schtasks /Change /TN "Qionghua Auto Sync" /ENABLE
-```
+- 手动运行时会识别最新 `TianqueN`（按版本号，而不是修改时间），重建、提交本地仓库，再通过 GitHub Git Data API 推送三个线上仓库；成功后把 `last_version` 写入 `automation/state.json`。
+- 状态与日志：`automation/state.json`、`automation/logs/sync.log`。
 
 ## 关键实现
 
@@ -39,4 +32,4 @@ schtasks /Change /TN "Qionghua Auto Sync" /ENABLE
 - 绘制与网格 Python：`E:\mcbuild\ImperialGarden\.venv\Scripts\python.exe`
 - 源工程只读根目录：`E:\mcbuild\ImperialGarden`
 - 三个本地发布工作树：`_gh\qionghua-atlas`（main）、`_gh\qionghua-gis`（main）、`_gh\pages-site`（gh-pages）
-- GitHub 认证由本机 `gh auth token` 提供；计划任务以当前 Windows 用户运行。
+- GitHub 认证由本机 `gh auth token` 提供。
